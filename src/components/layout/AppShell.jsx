@@ -40,28 +40,19 @@ import {
   ExternalLink,
   Minimize2,
   Maximize2,
-  Menu
+  Menu,
+  Sun,
+  Moon
 } from 'lucide-react';
 import { MOCK_NOTIFICATIONS } from '../../data/mockData';
 import FloatingAIAssistant from '../ui/FloatingAIAssistant';
 import WhatIfSimulatorModal from '../ui/WhatIfSimulatorModal';
 import Modal from '../ui/Modal';
+import { useProject } from '../../context/ProjectContext';
 
 /* ============================================================
-   ORGANIZATIONS & PROJECTS DATA
+   PORTAL ROLES CONFIGURATION
    ============================================================ */
-const ORGANIZATIONS = [
-  { id: 'org-1', name: 'GreenChem Industries Pvt Ltd', division: 'Nagpur Manufacturing Division' },
-  { id: 'org-2', name: 'Sahyadri Energy Solutions Ltd', division: 'Pune Clean Mobility Division' },
-  { id: 'org-3', name: 'Marathwada Bio-Refineries Corp', division: 'Chhatrapati Sambhajinagar Unit' }
-];
-
-const PROJECTS = [
-  { id: 'proj-1', name: 'GreenChem Chemical Plant', location: 'Nagpur MIDC', health: 92, status: 'On-Track' },
-  { id: 'proj-2', name: 'Sahyadri Battery Gigafactory', location: 'MIDC Chakan Phase II, Pune', health: 96, status: 'On-Track' },
-  { id: 'proj-3', name: 'Marathwada Agro-Biotech Hub', location: 'Shendra DMIC Smart City', health: 84, status: 'Review' }
-];
-
 const PORTAL_ROLES = [
   { role: 'entrepreneur', label: 'Entrepreneur', fullLabel: 'Entrepreneur / Unit Owner', title: 'Vikram Joshi', roleTitle: 'Director, GreenChem', sub: 'Nagpur MIDC • Red Category Unit', avatar: 'VJ', defaultPath: '/dashboard' },
   { role: 'officer', label: 'Scrutiny Officer', fullLabel: 'Government Scrutiny Officer', title: 'Rajendra Joshi', roleTitle: 'Joint Director DISH', sub: 'DISH & MPCB Scrutiny Taskforce', avatar: 'RJ', defaultPath: '/officer' },
@@ -214,8 +205,15 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
   const location = useLocation();
   const navigate = useNavigate();
 
-  const [selectedOrg, setSelectedOrg] = useState(ORGANIZATIONS[0]);
-  const [selectedProj, setSelectedProj] = useState(PROJECTS[0]);
+  const {
+    organizations,
+    selectedOrg,
+    setSelectedOrg,
+    availableProjects,
+    activeProject,
+    setActiveProject
+  } = useProject();
+
   const [orgDropdownOpen, setOrgDropdownOpen] = useState(false);
   const [projDropdownOpen, setProjDropdownOpen] = useState(false);
 
@@ -274,7 +272,7 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
                 ORGANIZATION
               </div>
               <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-primary)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
-                {selectedOrg.name}
+                {selectedOrg?.name}
               </div>
             </div>
             <ChevronDown size={14} color="var(--color-text-secondary)" style={{ flexShrink: 0 }} />
@@ -299,7 +297,7 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
               <div style={{ padding: '6px 8px', fontSize: '10px', fontWeight: 700, color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-mono)' }}>
                 SWITCH ORGANIZATION
               </div>
-              {ORGANIZATIONS.map((org) => (
+              {organizations.map((org) => (
                 <div
                   key={org.id}
                   onClick={() => { setSelectedOrg(org); setOrgDropdownOpen(false); }}
@@ -307,8 +305,8 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
                     padding: '8px 10px',
                     borderRadius: '6px',
                     cursor: 'pointer',
-                    backgroundColor: selectedOrg.id === org.id ? 'var(--color-accent-light)' : 'transparent',
-                    color: selectedOrg.id === org.id ? 'var(--color-accent)' : 'var(--color-text-primary)',
+                    backgroundColor: selectedOrg?.id === org.id ? 'var(--color-accent-light)' : 'transparent',
+                    color: selectedOrg?.id === org.id ? 'var(--color-accent)' : 'var(--color-text-primary)',
                     fontSize: '12px',
                     fontWeight: 500,
                     marginBottom: '2px'
@@ -345,15 +343,17 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
                 <span style={{ fontSize: '10px', fontWeight: 700, color: 'var(--color-accent)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
                   ACTIVE PROJECT
                 </span>
-                <span style={{ fontSize: '10px', fontWeight: 600, color: '#16A34A', backgroundColor: '#F0FDF4', padding: '1px 6px', borderRadius: '4px' }}>
-                  {selectedProj.health}% Health
-                </span>
+                {activeProject && (
+                  <span style={{ fontSize: '10px', fontWeight: 600, color: '#16A34A', backgroundColor: '#F0FDF4', padding: '1px 6px', borderRadius: '4px' }}>
+                    {activeProject.health}% Health
+                  </span>
+                )}
               </div>
               <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--color-text-primary)', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden', marginTop: '2px' }}>
-                {selectedProj.name}
+                {activeProject?.name || 'No Project Selected'}
               </div>
               <div style={{ fontSize: '10px', color: 'var(--color-text-secondary)', fontFamily: 'var(--font-mono)' }}>
-                {selectedProj.location}
+                {activeProject?.location}
               </div>
             </div>
             <ChevronDown size={14} color="var(--color-text-secondary)" style={{ flexShrink: 0 }} />
@@ -376,18 +376,18 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
               }}
             >
               <div style={{ padding: '6px 8px', fontSize: '10px', fontWeight: 700, color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-mono)' }}>
-                SWITCH ACTIVE PROJECT
+                PROJECTS ({selectedOrg?.name.split(' ')[0]})
               </div>
-              {PROJECTS.map((proj) => (
+              {availableProjects.map((proj) => (
                 <div
                   key={proj.id}
-                  onClick={() => { setSelectedProj(proj); setProjDropdownOpen(false); }}
+                  onClick={() => { setActiveProject(proj); setProjDropdownOpen(false); }}
                   style={{
                     padding: '8px 10px',
                     borderRadius: '6px',
                     cursor: 'pointer',
-                    backgroundColor: selectedProj.id === proj.id ? 'var(--color-accent-light)' : 'transparent',
-                    color: selectedProj.id === proj.id ? 'var(--color-accent)' : 'var(--color-text-primary)',
+                    backgroundColor: activeProject?.id === proj.id ? 'var(--color-accent-light)' : 'transparent',
+                    color: activeProject?.id === proj.id ? 'var(--color-accent)' : 'var(--color-text-primary)',
                     fontSize: '12px',
                     fontWeight: 500,
                     marginBottom: '2px'
@@ -400,6 +400,26 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
                   <div style={{ fontSize: '10px', color: 'var(--color-text-secondary)' }}>{proj.location}</div>
                 </div>
               ))}
+
+              <div
+                onClick={() => { setProjDropdownOpen(false); navigate('/projects'); }}
+                style={{
+                  padding: '8px 10px',
+                  borderRadius: '6px',
+                  cursor: 'pointer',
+                  color: 'var(--color-accent)',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                  borderTop: '1px solid var(--color-border)',
+                  marginTop: '4px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px'
+                }}
+              >
+                <Plus size={12} />
+                <span>Register New Unit / View All</span>
+              </div>
             </div>
           )}
         </div>
@@ -734,7 +754,9 @@ export function TopNav({
   onWhatIfOpen,
   portal = 'entrepreneur',
   onPortalChange,
-  onMobileMenuToggle
+  onMobileMenuToggle,
+  theme = 'light',
+  onThemeToggle
 }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -800,8 +822,18 @@ export function TopNav({
         <span className="topbar-kbd">Ctrl K</span>
       </button>
 
-      {/* 3. Right: What-If, Notifications & Profile Menu */}
+      {/* 3. Right: Theme Toggle, Notifications, What-If & Profile Menu */}
       <div className="topbar-actions" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {/* Theme Toggle Button (Dark / Light Mode) */}
+        <button
+          className="topbar-icon-btn"
+          onClick={onThemeToggle}
+          title={theme === 'dark' ? 'Switch to Light Theme' : 'Switch to Dark Theme'}
+          style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+        >
+          {theme === 'dark' ? <Sun size={18} color="#F59E0B" /> : <Moon size={18} strokeWidth={1.75} />}
+        </button>
+
         {/* Notifications Bell */}
         <button className="topbar-icon-btn" onClick={onNotifOpen} title="Notifications">
           <Bell size={18} strokeWidth={1.75} />
@@ -1073,6 +1105,21 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
   const [commandOpen, setCommandOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [whatIfOpen, setWhatIfOpen] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('udyam-theme') || 'light';
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('udyam-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   useEffect(() => {
     const handleResize = () => {
@@ -1133,6 +1180,8 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
           portal={portal}
           onPortalChange={onPortalChange}
           onMobileMenuToggle={() => setMobileOpen(prev => !prev)}
+          theme={theme}
+          onThemeToggle={toggleTheme}
         />
 
         {/* Content Workspace */}

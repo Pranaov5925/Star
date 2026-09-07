@@ -24,6 +24,7 @@ import PageContainer from '../../components/layout/PageContainer';
 import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
 import Modal from '../../components/ui/Modal';
+import { useProject } from '../../context/ProjectContext';
 
 const ALL_PROJECTS = [
   {
@@ -78,7 +79,16 @@ const ALL_PROJECTS = [
 
 export default function ProjectsPage(props) {
   const navigate = useNavigate();
-  const [projectsList, setProjectsList] = useState(ALL_PROJECTS);
+  const {
+    selectedOrg,
+    projects,
+    availableProjects,
+    activeProject,
+    setActiveProject,
+    addProject
+  } = useProject();
+
+  const [filterByOrg, setFilterByOrg] = useState(true);
   const [viewMode, setViewMode] = useState('grid');
   const [wizardOpen, setWizardOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -99,10 +109,9 @@ export default function ProjectsPage(props) {
   };
 
   const handleCreateProject = () => {
-    const newProj = {
-      id: `proj-${Date.now()}`,
-      name: formData.name || 'New Maharashtra Industrial Unit',
-      org: 'Enterprise Unit Pvt Ltd',
+    const created = addProject({
+      name: formData.name || 'New Industrial Unit',
+      orgId: selectedOrg?.id || 'org-1',
       location: `${formData.midc}, ${formData.district}`,
       district: formData.district,
       sector: formData.sector,
@@ -114,16 +123,16 @@ export default function ProjectsPage(props) {
       totalApprovals: 12,
       complianceScore: 100,
       status: 'in-progress'
-    };
-    setProjectsList([newProj, ...projectsList]);
+    });
     setWizardOpen(false);
-    showToast(`Project "${newProj.name}" created with automated statutory clearance roadmap!`);
+    showToast(`Project "${created.name}" created under ${selectedOrg?.name}!`);
   };
 
-  const filteredProjects = projectsList.filter((p) =>
+  const baseList = filterByOrg ? availableProjects : projects;
+  const filteredProjects = baseList.filter((p) =>
     p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    p.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    p.sector.toLowerCase().includes(searchQuery.toLowerCase())
+    (p.location && p.location.toLowerCase().includes(searchQuery.toLowerCase())) ||
+    (p.sector && p.sector.toLowerCase().includes(searchQuery.toLowerCase()))
   );
 
   return (
@@ -169,23 +178,60 @@ export default function ProjectsPage(props) {
 
         {/* SEARCH & VIEW TOGGLE BAR */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginTop: '8px' }}>
-          <div style={{ position: 'relative', width: '340px' }}>
-            <Search size={15} color="#64748B" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
-            <input
-              type="text"
-              placeholder="Search by project name, MIDC, or sector..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: '100%',
-                padding: '8px 12px 8px 36px',
-                fontSize: '13px',
-                borderRadius: '8px',
-                border: '1px solid #CBD5E1',
-                backgroundColor: '#FFFFFF',
-                outline: 'none'
-              }}
-            />
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap' }}>
+            <div style={{ position: 'relative', width: '320px' }}>
+              <Search size={15} color="#64748B" style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)' }} />
+              <input
+                type="text"
+                placeholder="Search by project name, MIDC, or sector..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                style={{
+                  width: '100%',
+                  padding: '8px 12px 8px 36px',
+                  fontSize: '13px',
+                  borderRadius: '8px',
+                  border: '1px solid #CBD5E1',
+                  backgroundColor: '#FFFFFF',
+                  outline: 'none'
+                }}
+              />
+            </div>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: '#F1F5F9', padding: '3px', borderRadius: '8px' }}>
+              <button
+                onClick={() => setFilterByOrg(true)}
+                style={{
+                  padding: '5px 10px',
+                  fontSize: '12px',
+                  fontWeight: filterByOrg ? 600 : 500,
+                  border: 'none',
+                  borderRadius: '6px',
+                  backgroundColor: filterByOrg ? '#FFFFFF' : 'transparent',
+                  color: filterByOrg ? '#2563EB' : '#64748B',
+                  boxShadow: filterByOrg ? '0 1px 2px rgba(0,0,0,0.05)' : 'none',
+                  cursor: 'pointer'
+                }}
+              >
+                {selectedOrg?.name?.split(' ')[0] || 'Current Org'} ({availableProjects.length})
+              </button>
+              <button
+                onClick={() => setFilterByOrg(false)}
+                style={{
+                  padding: '5px 10px',
+                  fontSize: '12px',
+                  fontWeight: !filterByOrg ? 600 : 500,
+                  border: 'none',
+                  borderRadius: '6px',
+                  backgroundColor: !filterByOrg ? '#FFFFFF' : 'transparent',
+                  color: !filterByOrg ? '#2563EB' : '#64748B',
+                  boxShadow: !filterByOrg ? '0 1px 2px rgba(0,0,0,0.05)' : 'none',
+                  cursor: 'pointer'
+                }}
+              >
+                All Organizations ({projects.length})
+              </button>
+            </div>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -233,76 +279,103 @@ export default function ProjectsPage(props) {
         {/* 1. GRID VIEW */}
         {viewMode === 'grid' && (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '20px', marginTop: '14px' }}>
-            {filteredProjects.map((p) => (
-              <div
-                key={p.id}
-                style={{
-                  backgroundColor: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
-                  borderRadius: '16px',
-                  padding: '24px',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '16px',
-                  boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
-                  transition: 'border-color 150ms ease, box-shadow 150ms ease'
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.borderColor = '#2563EB';
-                  e.currentTarget.style.boxShadow = '0 6px 16px rgba(37, 99, 235, 0.08)';
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.borderColor = '#E2E8F0';
-                  e.currentTarget.style.boxShadow = '0 1px 3px rgba(15, 23, 42, 0.04)';
-                }}
-              >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
-                    {p.id.toUpperCase()}
-                  </span>
-                  <StatusChip status={p.status} size="sm" />
-                </div>
+            {filteredProjects.map((p) => {
+              const isActive = activeProject?.id === p.id;
+              return (
+                <div
+                  key={p.id}
+                  style={{
+                    backgroundColor: '#FFFFFF',
+                    border: isActive ? '2px solid #2563EB' : '1px solid #E2E8F0',
+                    borderRadius: '16px',
+                    padding: '24px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '16px',
+                    boxShadow: isActive ? '0 4px 14px rgba(37, 99, 235, 0.12)' : '0 1px 3px rgba(15, 23, 42, 0.04)',
+                    transition: 'border-color 150ms ease, box-shadow 150ms ease'
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isActive) {
+                      e.currentTarget.style.borderColor = '#2563EB';
+                      e.currentTarget.style.boxShadow = '0 6px 16px rgba(37, 99, 235, 0.08)';
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isActive) {
+                      e.currentTarget.style.borderColor = '#E2E8F0';
+                      e.currentTarget.style.boxShadow = '0 1px 3px rgba(15, 23, 42, 0.04)';
+                    }
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                        {p.id.toUpperCase()}
+                      </span>
+                      {isActive && (
+                        <span
+                          style={{
+                            fontSize: '10px',
+                            fontWeight: 700,
+                            padding: '2px 8px',
+                            borderRadius: 9999,
+                            backgroundColor: '#EFF6FF',
+                            color: '#2563EB',
+                            border: '1px solid #BFDBFE'
+                          }}
+                        >
+                          ✓ ACTIVE PROJECT
+                        </span>
+                      )}
+                    </div>
+                    <StatusChip status={p.status} size="sm" />
+                  </div>
 
-                <div>
-                  <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#0F172A', lineHeight: 1.3, margin: 0 }}>
-                    {p.name}
-                  </h3>
-                  <div style={{ fontSize: '12px', color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '6px' }}>
-                    <MapPin size={13} color="#94A3B8" />
-                    <span>{p.location}</span>
+                  <div>
+                    <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#0F172A', lineHeight: 1.3, margin: 0 }}>
+                      {p.name}
+                    </h3>
+                    <div style={{ fontSize: '12px', color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px', marginTop: '6px' }}>
+                      <MapPin size={13} color="#94A3B8" />
+                      <span>{p.location}</span>
+                    </div>
                   </div>
-                </div>
 
-                <div style={{ padding: '12px', borderRadius: '10px', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(80px, 1fr))', gap: '8px', fontSize: '11px' }}>
-                  <div>
-                    <div style={{ color: '#64748B' }}>CAPEX</div>
-                    <div style={{ fontWeight: 700, color: '#0F172A', marginTop: '2px' }}>{p.investment}</div>
+                  <div style={{ padding: '12px', borderRadius: '10px', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(80px, 1fr))', gap: '8px', fontSize: '11px' }}>
+                    <div>
+                      <div style={{ color: '#64748B' }}>CAPEX</div>
+                      <div style={{ fontWeight: 700, color: '#0F172A', marginTop: '2px' }}>{p.investment}</div>
+                    </div>
+                    <div>
+                      <div style={{ color: '#64748B' }}>CLEARANCES</div>
+                      <div style={{ fontWeight: 700, color: '#2563EB', marginTop: '2px' }}>{p.approvalsCompleted}/{p.totalApprovals}</div>
+                    </div>
+                    <div>
+                      <div style={{ color: '#64748B' }}>HEALTH</div>
+                      <div style={{ fontWeight: 700, color: '#16A34A', marginTop: '2px' }}>{p.complianceScore || p.health || 90}/100</div>
+                    </div>
                   </div>
-                  <div>
-                    <div style={{ color: '#64748B' }}>CLEARANCES</div>
-                    <div style={{ fontWeight: 700, color: '#2563EB', marginTop: '2px' }}>{p.approvalsCompleted}/{p.totalApprovals}</div>
-                  </div>
-                  <div>
-                    <div style={{ color: '#64748B' }}>HEALTH</div>
-                    <div style={{ fontWeight: 700, color: '#16A34A', marginTop: '2px' }}>{p.health}/100</div>
-                  </div>
-                </div>
 
-                <div style={{ marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '11px', color: '#2563EB', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
-                    {p.stage}
-                  </span>
-                  <button
-                    onClick={() => navigate('/dashboard')}
-                    className="btn btn-secondary btn-sm"
-                    style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}
-                  >
-                    <span>Open Dashboard</span>
-                    <ArrowRight size={13} />
-                  </button>
+                  <div style={{ marginTop: 'auto', paddingTop: '12px', borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span style={{ fontSize: '11px', color: '#2563EB', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
+                      {p.stage}
+                    </span>
+                    <button
+                      onClick={() => {
+                        setActiveProject(p);
+                        navigate('/dashboard');
+                      }}
+                      className={isActive ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm"}
+                      style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                    >
+                      <span>{isActive ? 'View Dashboard' : 'Switch & Open'}</span>
+                      <ArrowRight size={13} />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
 
@@ -322,21 +395,40 @@ export default function ProjectsPage(props) {
                 </tr>
               </thead>
               <tbody>
-                {filteredProjects.map((p) => (
-                  <tr key={p.id} style={{ borderBottom: '1px solid #F1F5F9', fontSize: '13px' }}>
-                    <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0F172A' }}>{p.name}</td>
-                    <td style={{ padding: '12px 16px', color: '#64748B' }}>{p.location}</td>
-                    <td style={{ padding: '12px 16px', fontWeight: 700, color: '#0F172A', fontFamily: 'var(--font-mono)' }}>{p.investment}</td>
-                    <td style={{ padding: '12px 16px', color: '#2563EB', fontWeight: 500 }}>{p.stage}</td>
-                    <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0F172A', fontFamily: 'var(--font-mono)' }}>{p.approvalsCompleted}/{p.totalApprovals}</td>
-                    <td style={{ padding: '12px 16px' }}><StatusChip status={p.status} size="sm" /></td>
-                    <td style={{ padding: '12px 16px' }}>
-                      <button onClick={() => navigate('/dashboard')} className="btn btn-secondary btn-sm" style={{ fontSize: '11px', padding: '4px 10px' }}>
-                        View
-                      </button>
-                    </td>
-                  </tr>
-                ))}
+                {filteredProjects.map((p) => {
+                  const isActive = activeProject?.id === p.id;
+                  return (
+                    <tr key={p.id} style={{ borderBottom: '1px solid #F1F5F9', fontSize: '13px', backgroundColor: isActive ? '#F8FAFC' : 'transparent' }}>
+                      <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0F172A' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                          <span>{p.name}</span>
+                          {isActive && (
+                            <span style={{ fontSize: '10px', color: '#2563EB', fontWeight: 700, backgroundColor: '#EFF6FF', padding: '1px 6px', borderRadius: 9999 }}>
+                              Active
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td style={{ padding: '12px 16px', color: '#64748B' }}>{p.location}</td>
+                      <td style={{ padding: '12px 16px', fontWeight: 700, color: '#0F172A', fontFamily: 'var(--font-mono)' }}>{p.investment}</td>
+                      <td style={{ padding: '12px 16px', color: '#2563EB', fontWeight: 500 }}>{p.stage}</td>
+                      <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0F172A', fontFamily: 'var(--font-mono)' }}>{p.approvalsCompleted}/{p.totalApprovals}</td>
+                      <td style={{ padding: '12px 16px' }}><StatusChip status={p.status} size="sm" /></td>
+                      <td style={{ padding: '12px 16px' }}>
+                        <button
+                          onClick={() => {
+                            setActiveProject(p);
+                            navigate('/dashboard');
+                          }}
+                          className={isActive ? "btn btn-primary btn-sm" : "btn btn-secondary btn-sm"}
+                          style={{ fontSize: '11px', padding: '4px 10px' }}
+                        >
+                          {isActive ? 'View' : 'Switch'}
+                        </button>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

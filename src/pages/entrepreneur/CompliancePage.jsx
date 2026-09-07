@@ -25,6 +25,7 @@ import PageContainer from '../../components/layout/PageContainer';
 import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
 import EnterpriseTable from '../../components/ui/EnterpriseTable';
+import { useProject } from '../../context/ProjectContext';
 
 /* ============================================================
    DATA REGISTERS: FILINGS, LICENCES, RENEWALS, RISK MATRIX
@@ -167,11 +168,100 @@ const RISK_CATEGORIES = [
   }
 ];
 
+const QUARTERS = [
+  {
+    id: 'Q1',
+    name: 'Q1 2026',
+    stage: 'Pre-Establishment Clearances',
+    status: 'completed',
+    statutes: 'MIDC Allotment & Fire Provisional NOC',
+    pct: '100%',
+    days: 'Completed'
+  },
+  {
+    id: 'Q2',
+    name: 'Q2 2026',
+    stage: 'Civil Sanctions & Environmental CTE',
+    status: 'active',
+    statutes: 'MPCB CTE (Red Category) & DISH Plan',
+    pct: '75%',
+    days: 'Current Phase'
+  },
+  {
+    id: 'Q3',
+    name: 'Q3 2026',
+    stage: 'Plant Erection & Joint Audit',
+    status: 'upcoming',
+    statutes: 'Single-Window Joint Audit & 33kV Sanction',
+    pct: '30%',
+    days: 'Scheduled Oct 2026'
+  },
+  {
+    id: 'Q4',
+    name: 'Q4 2026',
+    stage: 'Commercial Commissioning',
+    status: 'upcoming',
+    statutes: 'Consent to Operate (CTO) & Form 4 License',
+    pct: '0%',
+    days: 'Target Q1 2027'
+  }
+];
+
+const MATRIX_RISKS = [
+  {
+    id: 'RSK-01',
+    title: 'Hazardous Waste Manifest Form 10 Filing',
+    dept: 'MPCB',
+    impact: 'High',
+    probability: 'Medium',
+    penalty: '₹1,00,000 / Day + CTO Cancellation Notice',
+    statute: 'Hazardous Waste Management Rules 2016 (Rule 19)',
+    mitigation: 'Manifest draft pre-generated from Weighbridge slip. Desk Officer query answered.',
+    actionLabel: 'Sign & File Form 10 Now'
+  },
+  {
+    id: 'RSK-02',
+    title: 'Worker Safety Exit Photoluminescent Signage',
+    dept: 'DISH',
+    impact: 'Medium',
+    probability: 'High',
+    penalty: 'Inspection Query Notice under Sec 38',
+    statute: 'Maharashtra Factory Rules 1963 (Rule 73-J)',
+    mitigation: 'Electrical vendor dispatched to replace auxiliary battery packs before Joint Audit on 10 Sep.',
+    actionLabel: 'Upload Electrical Invoice'
+  },
+  {
+    id: 'RSK-03',
+    title: 'Fire Hydrant Secondary Ring Pressure Drop',
+    dept: 'FIRE',
+    impact: 'High',
+    probability: 'Low',
+    penalty: '₹50,000 + Provisional NOC Suspension',
+    statute: 'Maharashtra Fire Prevention Act 2006 (Form B)',
+    mitigation: 'Underground static tank (350k L) verified. Pressure logs synchronized to SCADA.',
+    actionLabel: 'View Sensor Telemetry'
+  },
+  {
+    id: 'RSK-04',
+    title: 'Transformer Dielectric Oil Breakdown Test',
+    dept: 'MSEDCL',
+    impact: 'Low',
+    probability: 'Low',
+    penalty: 'Feeder energization delayed by 3 days',
+    statute: 'MERC Electricity Supply Code 2021',
+    mitigation: 'Breakdown test completed on 18 Aug with 68 kV rating (Standard >50 kV). Verified.',
+    actionLabel: 'Download Test Report'
+  }
+];
+
 export default function CompliancePage({ defaultTab = 'filings', ...props }) {
+  const { activeProject, selectedOrg } = useProject();
   const [searchParams, setSearchParams] = useSearchParams();
   const urlTab = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(urlTab || defaultTab);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedRisk, setSelectedRisk] = useState(MATRIX_RISKS[0]);
+  const [selectedQuarter, setSelectedQuarter] = useState(null);
   const [feedbackToast, setFeedbackToast] = useState(null);
 
   const showToast = (msg) => {
@@ -317,7 +407,7 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
   ];
 
   return (
-    <AppShell breadcrumbs={['Project Command', 'Compliance & Licences Hub']} portal="entrepreneur" {...props}>
+    <AppShell breadcrumbs={['Project Command', activeProject?.name || 'Compliance Hub']} portal="entrepreneur" {...props}>
       <PageContainer>
         {/* TOAST NOTIFICATION */}
         {feedbackToast && (
@@ -346,9 +436,9 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
 
         {/* HEADER */}
         <PageHeader
-          badge="STATUTORY GOVERNANCE & OPERATING PERMITS"
+          badge={`${selectedOrg?.name?.toUpperCase() || 'STATUTORY RADAR'} • ${activeProject?.name?.toUpperCase() || 'ACTIVE UNIT'}`}
           title="Compliance, Licences & Renewals Hub"
-          description="Unified register for periodic statutory returns, verified digital operating certificates, and automated 90-day renewal tracking."
+          description={`Unified register for periodic statutory returns, verified digital operating certificates, and automated 90-day renewal tracking for ${activeProject?.name || 'Active Project'}.`}
           primaryAction={{
             label: 'Export Compliance Dossier',
             icon: ShieldCheck,
@@ -377,6 +467,131 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
             <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>NEXT RENEWAL</div>
             <div style={{ fontSize: '22px', fontWeight: 700, color: '#EA580C', fontFamily: 'var(--font-mono)', marginTop: 4 }}>334 Days</div>
             <div style={{ fontSize: '12px', color: '#64748B', marginTop: 2 }}>Provisional Fire NOC</div>
+          </div>
+        </div>
+
+        {/* 4-QUARTER STATUTORY COMPLIANCE TIMELINE RADAR */}
+        <div
+          style={{
+            backgroundColor: '#FFFFFF',
+            border: '1px solid #E2E8F0',
+            borderRadius: '16px',
+            padding: '20px 24px',
+            marginBottom: '24px',
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)'
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                <span style={{ fontSize: '14px', fontWeight: 600, color: '#0F172A' }}>
+                  4-Quarter Statutory Horizon Timeline Radar
+                </span>
+                <span
+                  style={{
+                    fontSize: '11px',
+                    padding: '2px 8px',
+                    borderRadius: 9999,
+                    backgroundColor: '#EFF6FF',
+                    color: '#2563EB',
+                    fontWeight: 700,
+                    fontFamily: 'var(--font-mono)'
+                  }}
+                >
+                  LIVE TRACKING
+                </span>
+              </div>
+              <p style={{ fontSize: '12px', color: '#64748B', margin: '2px 0 0 0' }}>
+                Statutory clearances mapped sequentially across the industrial lifecycle phases.
+              </p>
+            </div>
+            <div style={{ fontSize: '12px', color: '#16A34A', fontWeight: 600 }}>
+              Overall Regulatory Progress: 68%
+            </div>
+          </div>
+
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+              gap: '12px',
+              position: 'relative'
+            }}
+          >
+            {QUARTERS.map((q) => {
+              const isSelected = selectedQuarter === q.id;
+              const isCompleted = q.status === 'completed';
+              const isActive = q.status === 'active';
+
+              return (
+                <div
+                  key={q.id}
+                  onClick={() => setSelectedQuarter(isSelected ? null : q.id)}
+                  style={{
+                    padding: '14px 16px',
+                    borderRadius: '12px',
+                    border: isSelected
+                      ? '2px solid #2563EB'
+                      : isActive
+                      ? '1.5px solid #93C5FD'
+                      : '1px solid #E2E8F0',
+                    backgroundColor: isSelected
+                      ? '#EFF6FF'
+                      : isActive
+                      ? '#F0F7FF'
+                      : '#FFFFFF',
+                    cursor: 'pointer',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '6px',
+                    transition: 'all 150ms ease'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                      {q.name}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '10px',
+                        padding: '1px 6px',
+                        borderRadius: 4,
+                        backgroundColor: isCompleted ? '#DCFCE7' : isActive ? '#DBEAFE' : '#F1F5F9',
+                        color: isCompleted ? '#166534' : isActive ? '#1E40AF' : '#64748B',
+                        fontWeight: 600
+                      }}
+                    >
+                      {q.days}
+                    </span>
+                  </div>
+
+                  <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>
+                    {q.stage}
+                  </div>
+
+                  <div style={{ fontSize: '11px', color: '#64748B', lineHeight: 1.3 }}>
+                    {q.statutes}
+                  </div>
+
+                  <div style={{ marginTop: 'auto', paddingTop: '6px' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '10px', color: '#64748B', marginBottom: '3px' }}>
+                      <span>Progress</span>
+                      <span style={{ fontWeight: 700, color: isCompleted ? '#16A34A' : '#2563EB' }}>{q.pct}</span>
+                    </div>
+                    <div style={{ height: 4, backgroundColor: '#E2E8F0', borderRadius: 2, overflow: 'hidden' }}>
+                      <div
+                        style={{
+                          height: '100%',
+                          width: q.pct,
+                          backgroundColor: isCompleted ? '#16A34A' : '#2563EB',
+                          borderRadius: 2
+                        }}
+                      />
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -618,64 +833,445 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
             </div>
           )}
 
-          {/* TAB 4: ENVIRONMENTAL & SAFETY RISK MATRIX */}
+          {/* TAB 4: INTERACTIVE 3X3 RISK HEATMAP MATRIX & EXPOSURE DOSSIER */}
           {activeTab === 'risk' && (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }}>
-              {RISK_CATEGORIES.map((cat, idx) => (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+              {/* Top: 3x3 Matrix Grid & Active Risk Dossier */}
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))',
+                  gap: '20px',
+                  alignItems: 'start'
+                }}
+              >
+                {/* 3x3 Heatmap Grid */}
                 <div
-                  key={idx}
                   style={{
                     backgroundColor: '#FFFFFF',
                     border: '1px solid #E2E8F0',
                     borderRadius: '14px',
-                    padding: '20px',
+                    padding: '18px',
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: '12px',
-                    boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)'
+                    gap: '12px'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>
-                      {cat.domain}
-                    </span>
-                    <span
-                      style={{
-                        fontSize: '11px',
-                        fontWeight: 700,
-                        padding: '2px 8px',
-                        borderRadius: 9999,
-                        backgroundColor: '#ECFDF5',
-                        color: cat.color,
-                        fontFamily: 'var(--font-mono)'
-                      }}
-                    >
-                      {cat.score}/100 • {cat.rating}
+                    <div>
+                      <div style={{ fontSize: '13px', fontWeight: 700, color: '#0F172A' }}>
+                        3×3 STATUTORY RISK HEATMAP
+                      </div>
+                      <div style={{ fontSize: '11px', color: '#64748B' }}>
+                        Severity (Y-Axis: Impact) vs Probability (X-Axis)
+                      </div>
+                    </div>
+                    <span style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>
+                      4 ACTIVE RISKS
                     </span>
                   </div>
 
-                  <p style={{ fontSize: '12px', color: '#64748B', lineHeight: 1.5, margin: 0 }}>
-                    {cat.details}
-                  </p>
+                  {/* 3x3 Heatmap Cells */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
+                    {/* Column Headers: Low, Medium, High */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr 1fr 1fr', gap: '6px', textAlign: 'center', fontSize: '10px', fontWeight: 700, color: '#64748B' }}>
+                      <span />
+                      <span>PROB: LOW</span>
+                      <span>PROB: MED</span>
+                      <span>PROB: HIGH</span>
+                    </div>
 
-                  <div
-                    style={{
-                      padding: '8px 12px',
-                      borderRadius: '8px',
-                      backgroundColor: '#FFFBEB',
-                      border: '1px solid #FEF3C7',
-                      fontSize: '11px',
-                      color: '#92400E',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '6px'
-                    }}
-                  >
-                    <AlertCircle size={13} color="#D97706" style={{ flexShrink: 0 }} />
-                    <span>{cat.pendingAction}</span>
+                    {/* Row 1: High Impact */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr 1fr 1fr', gap: '6px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', fontSize: '10px', fontWeight: 700, color: '#DC2626' }}>
+                        HIGH IMP.
+                      </div>
+                      {/* High Imp, Low Prob (RSK-03) */}
+                      <div
+                        style={{
+                          backgroundColor: '#FFFBEB',
+                          border: '1px solid #FDE68A',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          minHeight: '70px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '4px'
+                        }}
+                      >
+                        {MATRIX_RISKS.filter((r) => r.impact === 'High' && r.probability === 'Low').map((r) => (
+                          <div
+                            key={r.id}
+                            onClick={() => setSelectedRisk(r)}
+                            style={{
+                              padding: '4px 6px',
+                              borderRadius: '6px',
+                              backgroundColor: selectedRisk.id === r.id ? '#D97706' : '#FFFFFF',
+                              color: selectedRisk.id === r.id ? '#FFFFFF' : '#92400E',
+                              border: '1px solid #F59E0B',
+                              fontSize: '10px',
+                              fontWeight: 600,
+                              cursor: 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between'
+                            }}
+                          >
+                            <span>{r.id} ({r.dept})</span>
+                            <span style={{ fontSize: '8px' }}>●</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* High Imp, Med Prob (RSK-01) */}
+                      <div
+                        style={{
+                          backgroundColor: '#FEF2F2',
+                          border: '1px solid #FECACA',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          minHeight: '70px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '4px'
+                        }}
+                      >
+                        {MATRIX_RISKS.filter((r) => r.impact === 'High' && r.probability === 'Medium').map((r) => (
+                          <div
+                            key={r.id}
+                            onClick={() => setSelectedRisk(r)}
+                            style={{
+                              padding: '4px 6px',
+                              borderRadius: '6px',
+                              backgroundColor: selectedRisk.id === r.id ? '#DC2626' : '#FFFFFF',
+                              color: selectedRisk.id === r.id ? '#FFFFFF' : '#B91C1C',
+                              border: '1px solid #EF4444',
+                              fontSize: '10px',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between'
+                            }}
+                          >
+                            <span>{r.id} ({r.dept})</span>
+                            <span style={{ fontSize: '8px' }}>⚡</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* High Imp, High Prob (None) */}
+                      <div
+                        style={{
+                          backgroundColor: '#FEE2E2',
+                          border: '1px dashed #FCA5A5',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          minHeight: '70px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '10px',
+                          color: '#94A3B8'
+                        }}
+                      >
+                        0 Critical
+                      </div>
+                    </div>
+
+                    {/* Row 2: Medium Impact */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr 1fr 1fr', gap: '6px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', fontSize: '10px', fontWeight: 700, color: '#D97706' }}>
+                        MED IMP.
+                      </div>
+                      {/* Med Imp, Low Prob */}
+                      <div
+                        style={{
+                          backgroundColor: '#F0FDF4',
+                          border: '1px solid #BBF7D0',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          minHeight: '65px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '10px',
+                          color: '#94A3B8'
+                        }}
+                      >
+                        0 Low
+                      </div>
+
+                      {/* Med Imp, Med Prob */}
+                      <div
+                        style={{
+                          backgroundColor: '#FEFCE8',
+                          border: '1px solid #FEF08A',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          minHeight: '65px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '10px',
+                          color: '#94A3B8'
+                        }}
+                      >
+                        0 Med
+                      </div>
+
+                      {/* Med Imp, High Prob (RSK-02) */}
+                      <div
+                        style={{
+                          backgroundColor: '#FFF7ED',
+                          border: '1px solid #FED7AA',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          minHeight: '65px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '4px'
+                        }}
+                      >
+                        {MATRIX_RISKS.filter((r) => r.impact === 'Medium' && r.probability === 'High').map((r) => (
+                          <div
+                            key={r.id}
+                            onClick={() => setSelectedRisk(r)}
+                            style={{
+                              padding: '4px 6px',
+                              borderRadius: '6px',
+                              backgroundColor: selectedRisk.id === r.id ? '#EA580C' : '#FFFFFF',
+                              color: selectedRisk.id === r.id ? '#FFFFFF' : '#C2410C',
+                              border: '1px solid #F97316',
+                              fontSize: '10px',
+                              fontWeight: 600,
+                              cursor: 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between'
+                            }}
+                          >
+                            <span>{r.id} ({r.dept})</span>
+                            <span style={{ fontSize: '8px' }}>●</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Row 3: Low Impact */}
+                    <div style={{ display: 'grid', gridTemplateColumns: '60px 1fr 1fr 1fr', gap: '6px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', fontSize: '10px', fontWeight: 700, color: '#16A34A' }}>
+                        LOW IMP.
+                      </div>
+                      {/* Low Imp, Low Prob (RSK-04) */}
+                      <div
+                        style={{
+                          backgroundColor: '#F0FDF4',
+                          border: '1px solid #BBF7D0',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          minHeight: '65px',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '4px'
+                        }}
+                      >
+                        {MATRIX_RISKS.filter((r) => r.impact === 'Low' && r.probability === 'Low').map((r) => (
+                          <div
+                            key={r.id}
+                            onClick={() => setSelectedRisk(r)}
+                            style={{
+                              padding: '4px 6px',
+                              borderRadius: '6px',
+                              backgroundColor: selectedRisk.id === r.id ? '#16A34A' : '#FFFFFF',
+                              color: selectedRisk.id === r.id ? '#FFFFFF' : '#15803D',
+                              border: '1px solid #22C55E',
+                              fontSize: '10px',
+                              fontWeight: 600,
+                              cursor: 'pointer',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between'
+                            }}
+                          >
+                            <span>{r.id} ({r.dept})</span>
+                            <span style={{ fontSize: '8px' }}>✓</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {/* Low Imp, Med Prob */}
+                      <div
+                        style={{
+                          backgroundColor: '#F8FAFC',
+                          border: '1px solid #E2E8F0',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          minHeight: '65px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '10px',
+                          color: '#94A3B8'
+                        }}
+                      >
+                        0 Low
+                      </div>
+
+                      {/* Low Imp, High Prob */}
+                      <div
+                        style={{
+                          backgroundColor: '#F8FAFC',
+                          border: '1px solid #E2E8F0',
+                          borderRadius: '8px',
+                          padding: '8px',
+                          minHeight: '65px',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '10px',
+                          color: '#94A3B8'
+                        }}
+                      >
+                        0 Low
+                      </div>
+                    </div>
                   </div>
                 </div>
-              ))}
+
+                {/* Selected Risk Exposure & Action Dossier */}
+                {selectedRisk && (
+                  <div
+                    style={{
+                      backgroundColor: '#FFFFFF',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '14px',
+                      padding: '20px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '12px'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                          {selectedRisk.id} • {selectedRisk.dept}
+                        </span>
+                        <span
+                          style={{
+                            fontSize: '10px',
+                            padding: '1px 6px',
+                            borderRadius: 4,
+                            backgroundColor: selectedRisk.impact === 'High' ? '#FEF2F2' : '#FFFBEB',
+                            color: selectedRisk.impact === 'High' ? '#DC2626' : '#D97706',
+                            fontWeight: 700
+                          }}
+                        >
+                          {selectedRisk.impact} Impact / {selectedRisk.probability} Prob
+                        </span>
+                      </div>
+                    </div>
+
+                    <h4 style={{ fontSize: '14px', fontWeight: 600, color: '#0F172A', margin: 0 }}>
+                      {selectedRisk.title}
+                    </h4>
+
+                    {/* Penalty Exposure */}
+                    <div style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: '#FEF2F2', border: '1px solid #FCA5A5' }}>
+                      <div style={{ fontSize: '10px', fontWeight: 700, color: '#DC2626', fontFamily: 'var(--font-mono)' }}>
+                        POTENTIAL STATUTORY PENALTY EXPOSURE
+                      </div>
+                      <div style={{ fontSize: '12px', fontWeight: 600, color: '#991B1B', marginTop: 2 }}>
+                        {selectedRisk.penalty}
+                      </div>
+                    </div>
+
+                    {/* Statute & Rule */}
+                    <div style={{ fontSize: '11px', color: '#64748B' }}>
+                      <strong>Statute:</strong> {selectedRisk.statute}
+                    </div>
+
+                    {/* Mitigation Protocol */}
+                    <div style={{ padding: '10px 12px', borderRadius: '8px', backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0' }}>
+                      <div style={{ fontSize: '10px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)' }}>
+                        VERIFIED MITIGATION PROTOCOL
+                      </div>
+                      <div style={{ fontSize: '12px', color: '#166534', marginTop: 2, lineHeight: 1.4 }}>
+                        {selectedRisk.mitigation}
+                      </div>
+                    </div>
+
+                    {/* Action Button */}
+                    <button
+                      onClick={() => showToast(`Initiated action: ${selectedRisk.actionLabel}`)}
+                      className="btn btn-primary btn-sm"
+                      style={{ marginTop: '4px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
+                    >
+                      <Sparkles size={14} />
+                      <span>{selectedRisk.actionLabel}</span>
+                    </button>
+                  </div>
+                )}
+              </div>
+
+              {/* Bottom: Domain Risk Breakdown Cards */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px' }}>
+                {RISK_CATEGORIES.map((cat, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      backgroundColor: '#FFFFFF',
+                      border: '1px solid #E2E8F0',
+                      borderRadius: '12px',
+                      padding: '16px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '10px',
+                      boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)'
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <span style={{ fontSize: '12px', fontWeight: 600, color: '#0F172A' }}>
+                        {cat.domain.split('(')[0]}
+                      </span>
+                      <span
+                        style={{
+                          fontSize: '10px',
+                          fontWeight: 700,
+                          padding: '1px 6px',
+                          borderRadius: 9999,
+                          backgroundColor: '#ECFDF5',
+                          color: cat.color,
+                          fontFamily: 'var(--font-mono)'
+                        }}
+                      >
+                        {cat.score}/100
+                      </span>
+                    </div>
+
+                    <p style={{ fontSize: '11px', color: '#64748B', lineHeight: 1.4, margin: 0 }}>
+                      {cat.details}
+                    </p>
+
+                    <div
+                      style={{
+                        padding: '6px 10px',
+                        borderRadius: '6px',
+                        backgroundColor: '#FFFBEB',
+                        border: '1px solid #FEF3C7',
+                        fontSize: '11px',
+                        color: '#92400E',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px'
+                      }}
+                    >
+                      <AlertCircle size={12} color="#D97706" style={{ flexShrink: 0 }} />
+                      <span>{cat.pendingAction}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>

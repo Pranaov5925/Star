@@ -25,6 +25,7 @@ import AppShell from '../../components/layout/AppShell';
 import PageContainer from '../../components/layout/PageContainer';
 import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
+import { useProject } from '../../context/ProjectContext';
 
 const DOC_CATEGORIES = [
   { id: 'all', label: 'All Documents', count: 18 },
@@ -119,6 +120,7 @@ const VAULT_DOCUMENTS = [
 
 export default function DocumentVaultPage(props) {
   const navigate = useNavigate();
+  const { activeProject, selectedOrg } = useProject();
   const [activeCategory, setActiveCategory] = useState('all');
   const [selectedDoc, setSelectedDoc] = useState(VAULT_DOCUMENTS[1]); // Default to ZLD doc
   const [searchQuery, setSearchQuery] = useState('');
@@ -147,7 +149,7 @@ export default function DocumentVaultPage(props) {
   });
 
   return (
-    <AppShell breadcrumbs={['Project Command', 'Document Vault']} portal="entrepreneur" {...props}>
+    <AppShell breadcrumbs={['Project Command', activeProject?.name || 'Document Vault']} portal="entrepreneur" {...props}>
       <PageContainer>
         {/* TOAST NOTIFICATION */}
         {feedbackToast && (
@@ -176,9 +178,9 @@ export default function DocumentVaultPage(props) {
 
         {/* HEADER */}
         <PageHeader
-          badge="TAMPER-PROOF REPOSITORY & DIGILOCKER GATEWAY"
+          badge={`${selectedOrg?.name?.toUpperCase() || 'DOCUMENT VAULT'} • ${activeProject?.name?.toUpperCase() || 'PROJECT DOSSIER'}`}
           title="Single-Window Document Vault"
-          description="Upload engineering drawings, land titles, and environmental assessments once. Pre-verified through automated OCR and securely shared across Maharashtra statutory departments."
+          description={`Unified statutory repository for ${activeProject?.name || 'GreenChem Manufacturing Plant'} (${activeProject?.location || 'Nagpur MIDC'}). Upload engineering drawings, land titles, and environmental assessments once with cross-departmental sharing.`}
           primaryAction={{
             label: 'Upload New Dossier',
             icon: UploadCloud,
@@ -190,7 +192,9 @@ export default function DocumentVaultPage(props) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '20px' }}>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>TOTAL DOSSIERS</div>
-            <div style={{ fontSize: '20px', fontWeight: 700, color: '#0F172A', fontFamily: 'var(--font-mono)', marginTop: 4 }}>18 Files</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#0F172A', fontFamily: 'var(--font-mono)', marginTop: 4 }}>
+              {activeProject?.documentsCount || 18} Files
+            </div>
             <div style={{ fontSize: '11px', color: '#64748B', marginTop: 2 }}>Shared with 6 Departments</div>
           </div>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
@@ -449,6 +453,161 @@ export default function DocumentVaultPage(props) {
                 <span style={{ fontSize: '13px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)' }}>
                   {selectedDoc.confidence}
                 </span>
+              </div>
+
+              {/* 4-STAGE STATUTORY VERIFICATION PIPELINE */}
+              <div
+                style={{
+                  padding: '14px',
+                  borderRadius: '10px',
+                  backgroundColor: '#F8FAFC',
+                  border: '1px solid #E2E8F0',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '12px'
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    color: '#64748B',
+                    fontFamily: 'var(--font-mono)',
+                    textTransform: 'uppercase',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between'
+                  }}
+                >
+                  <span>4-STAGE VERIFICATION PIPELINE</span>
+                  <span style={{ color: selectedDoc.status === 'verified' ? '#16A34A' : '#2563EB', fontWeight: 700 }}>
+                    {selectedDoc.status === 'verified' ? 'Stage 4 of 4 Complete' : 'Stage 3 of 4: In Scrutiny'}
+                  </span>
+                </div>
+
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', position: 'relative' }}>
+                  {/* Stage 1 */}
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                    <div
+                      style={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: '50%',
+                        backgroundColor: '#DCFCE7',
+                        border: '2px solid #16A34A',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        marginTop: 1
+                      }}
+                    >
+                      <Check size={12} color="#16A34A" strokeWidth={3} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '12px', fontWeight: 600, color: '#0F172A' }}>
+                        1. Ingestion & Cryptographic Hash
+                      </div>
+                      <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>
+                        SHA-256 Checksum: a4f8e2...c9d1 (Tamper-evident)
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Stage 2 */}
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                    <div
+                      style={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: '50%',
+                        backgroundColor: '#DCFCE7',
+                        border: '2px solid #16A34A',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        marginTop: 1
+                      }}
+                    >
+                      <Check size={12} color="#16A34A" strokeWidth={3} />
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '12px', fontWeight: 600, color: '#0F172A' }}>
+                        2. AI OCR Pre-Scrutiny
+                      </div>
+                      <div style={{ fontSize: '11px', color: '#64748B' }}>
+                        Parsed 4 attributes with {selectedDoc.confidence} confidence
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Stage 3 */}
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                    <div
+                      style={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: '50%',
+                        backgroundColor: selectedDoc.status === 'verified' ? '#DCFCE7' : '#EFF6FF',
+                        border: selectedDoc.status === 'verified' ? '2px solid #16A34A' : '2px solid #2563EB',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        marginTop: 1
+                      }}
+                    >
+                      {selectedDoc.status === 'verified' ? (
+                        <Check size={12} color="#16A34A" strokeWidth={3} />
+                      ) : (
+                        <Clock size={12} color="#2563EB" />
+                      )}
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '12px', fontWeight: 600, color: '#0F172A' }}>
+                        3. Inter-Departmental Scrutiny Desk
+                      </div>
+                      <div style={{ fontSize: '11px', color: '#64748B' }}>
+                        Routed to {selectedDoc.deptShared}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Stage 4 */}
+                  <div style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
+                    <div
+                      style={{
+                        width: 22,
+                        height: 22,
+                        borderRadius: '50%',
+                        backgroundColor: selectedDoc.status === 'verified' ? '#DCFCE7' : '#F1F5F9',
+                        border: selectedDoc.status === 'verified' ? '2px solid #16A34A' : '2px solid #CBD5E1',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0,
+                        marginTop: 1
+                      }}
+                    >
+                      {selectedDoc.status === 'verified' ? (
+                        <ShieldCheck size={12} color="#16A34A" />
+                      ) : (
+                        <span style={{ fontSize: '10px', color: '#94A3B8', fontWeight: 700 }}>4</span>
+                      )}
+                    </div>
+                    <div>
+                      <div style={{ fontSize: '12px', fontWeight: 600, color: '#0F172A' }}>
+                        4. Digital Sovereign Stamp Issued
+                      </div>
+                      <div style={{ fontSize: '11px', color: '#64748B' }}>
+                        {selectedDoc.status === 'verified'
+                          ? 'Certified Sovereign e-Seal (Sec 65B Indian Evidence Act)'
+                          : 'Awaiting desk officer biometric sign-off'}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               {/* Verified Extracted Fields */}

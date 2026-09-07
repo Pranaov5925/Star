@@ -192,6 +192,107 @@ export default function InspectionsPage(props) {
                 </div>
               </div>
 
+              {/* 5-STAGE JOINT INSPECTION PIPELINE */}
+              <div
+                style={{
+                  padding: '14px 16px',
+                  borderRadius: '12px',
+                  backgroundColor: '#F8FAFC',
+                  border: '1px solid #E2E8F0',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px'
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
+                    CONSOLIDATED JOINT INSPECTION PIPELINE
+                  </span>
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: insp.status === 'completed' ? '#16A34A' : '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                    {insp.status === 'completed' ? 'STAGE 5/5: ALL SIGN-OFFS COMPLETE' : 'STAGE 3/5: ON-SITE SCRUTINY ACTIVE'}
+                  </span>
+                </div>
+
+                {/* Pipeline Step Track */}
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+                    gap: '8px',
+                    position: 'relative'
+                  }}
+                >
+                  {[
+                    { num: 1, name: 'Notice Dispatched', desc: 'Single joint summons' },
+                    { num: 2, name: 'GPS Arrival', desc: 'Geofenced radius' },
+                    { num: 3, name: 'Physical Scrutiny', desc: 'Joint team on-site' },
+                    { num: 4, name: 'Rectification', desc: '7-day upload window' },
+                    { num: 5, name: 'Unified Sign-Off', desc: 'Single cryptographic permit' }
+                  ].map((step) => {
+                    const isPassed = insp.status === 'completed' || step.num < 3;
+                    const isCurrent = insp.status !== 'completed' && step.num === 3;
+                    const isPending = insp.status !== 'completed' && step.num > 3;
+
+                    return (
+                      <div
+                        key={step.num}
+                        style={{
+                          padding: '8px 10px',
+                          borderRadius: '8px',
+                          border: isCurrent
+                            ? '1.5px solid #2563EB'
+                            : isPassed
+                            ? '1px solid #BBF7D0'
+                            : '1px solid #E2E8F0',
+                          backgroundColor: isCurrent
+                            ? '#EFF6FF'
+                            : isPassed
+                            ? '#F0FDF4'
+                            : '#FFFFFF',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '2px'
+                        }}
+                      >
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          <span
+                            style={{
+                              width: 16,
+                              height: 16,
+                              borderRadius: '50%',
+                              backgroundColor: isPassed ? '#16A34A' : isCurrent ? '#2563EB' : '#94A3B8',
+                              color: '#FFFFFF',
+                              fontSize: '10px',
+                              fontWeight: 700,
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center'
+                            }}
+                          >
+                            {isPassed ? '✓' : step.num}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: '11px',
+                              fontWeight: 600,
+                              color: isCurrent ? '#2563EB' : isPassed ? '#166534' : '#475569',
+                              whiteSpace: 'nowrap',
+                              overflow: 'hidden',
+                              textOverflow: 'ellipsis'
+                            }}
+                          >
+                            {step.name}
+                          </span>
+                        </div>
+                        <span style={{ fontSize: '10px', color: '#64748B', marginLeft: '21px' }}>
+                          {step.desc}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
               <div style={{ padding: '12px 14px', borderRadius: '8px', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0', fontSize: '12px', color: '#475569' }}>
                 <strong>Statutory Scope:</strong> {insp.scope}
               </div>

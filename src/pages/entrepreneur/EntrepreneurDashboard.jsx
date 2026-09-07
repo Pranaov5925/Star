@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Sparkles,
@@ -34,9 +34,10 @@ import PageHero from '../../components/layout/PageHero';
 import StatusChip from '../../components/ui/StatusChip';
 import AIInsightCard from '../../components/ui/AIInsightCard';
 import WhatIfSimulatorModal from '../../components/ui/WhatIfSimulatorModal';
+import { useProject } from '../../context/ProjectContext';
 
 /* ============================================================
-   PROJECT LIFECYCLE & ACTIVITY DATA
+   FALLBACK LIFECYCLE & ACTIVITY DATA
    ============================================================ */
 
 const LIFECYCLE_STAGES = [
@@ -94,22 +95,6 @@ const RECENT_ACTIVITIES = [
     time: 'Yesterday',
     type: 'success',
     badge: 'MFES'
-  },
-  {
-    id: 'act-3',
-    title: '33kV Feeder Charging Sanctioned',
-    desc: 'MSEDCL technical committee completed dedicated HT bay charging feasibility.',
-    time: '3 days ago',
-    type: 'info',
-    badge: 'MSEDCL'
-  },
-  {
-    id: 'act-4',
-    title: 'Joint Field Inspection Scheduled',
-    desc: 'Combined MPCB and DISH site audit confirmed for Plot C-14, Butibori Phase II.',
-    time: '5 days ago',
-    type: 'calendar',
-    badge: 'DISH / MPCB'
   }
 ];
 
@@ -125,20 +110,49 @@ const AI_INSIGHTS = [
     text: 'Project is progressing 12% faster than regional MIDC Butibori benchmark.',
     sub: 'Estimated Commercial Operations Date (COD): 15 Dec 2026.',
     confidence: 94
-  },
-  {
-    type: 'suggestion',
-    text: 'PSI 2024 Power Tariff Subsidy claim can be pre-filled now.',
-    sub: 'Eligible for Group D+ industrial incentives based on plant location.',
-    action: 'Explore PSI'
   }
 ];
 
 export default function EntrepreneurDashboard(props) {
   const navigate = useNavigate();
+  const { activeProject, selectedOrg } = useProject();
+
   const [activeTab, setActiveTab] = useState('clearances'); // 'clearances' | 'lifecycle' | 'health'
-  const [selectedStage, setSelectedStage] = useState(LIFECYCLE_STAGES[3]); // Environment & Fire
   const [whatIfOpen, setWhatIfOpen] = useState(false);
+
+  // Derive dynamic collections from activeProject with fallbacks
+  const currentClearances = activeProject?.activeClearances?.length > 0
+    ? activeProject.activeClearances
+    : ACTIVE_CLEARANCES;
+
+  const currentStages = activeProject?.lifecycleStages?.length > 0
+    ? activeProject.lifecycleStages
+    : LIFECYCLE_STAGES;
+
+  const currentActivities = activeProject?.recentActivities?.length > 0
+    ? activeProject.recentActivities
+    : RECENT_ACTIVITIES;
+
+  const currentInsights = activeProject?.aiInsights?.length > 0
+    ? activeProject.aiInsights
+    : AI_INSIGHTS;
+
+  const [selectedStage, setSelectedStage] = useState(
+    currentStages.find((s) => s.status === 'active') || currentStages[0]
+  );
+
+  useEffect(() => {
+    if (activeProject?.lifecycleStages) {
+      const active = activeProject.lifecycleStages.find((s) => s.status === 'active') || activeProject.lifecycleStages[0];
+      setSelectedStage(active);
+    }
+  }, [activeProject]);
+
+  const approvalsComp = activeProject?.approvalsCompleted ?? 5;
+  const approvalsTot = activeProject?.totalApprovals ?? 14;
+  const approvalsPct = Math.round((approvalsComp / approvalsTot) * 100);
+
+  const pendingActionsCount = activeProject?.pendingActions ?? 1;
 
   return (
     <AppShell breadcrumbs={['Project Command', 'Executive Dashboard']} portal="entrepreneur" {...props}>
@@ -147,19 +161,19 @@ export default function EntrepreneurDashboard(props) {
             1. EXECUTIVE HERO WITH 4 HIGH-PRIORITY KPI CARDS
             ============================================================ */}
         <PageHero
-          badge="PROJECT COMMAND & STATUTORY REPOSITORY"
-          title="GreenChem Chemical Plant (Phase 1)"
-          subtitle="Plot C-14, MIDC Butibori Industrial Area, Nagpur, Maharashtra • Red Category Agro-Chemical Unit"
-          status="in-progress"
+          badge={selectedOrg?.name?.toUpperCase() || 'PROJECT COMMAND'}
+          title={activeProject?.name || 'GreenChem Chemical Plant (Phase 1)'}
+          subtitle={`${activeProject?.location || 'Nagpur MIDC'} • ${activeProject?.sector || 'Industrial Unit'}`}
+          status={activeProject?.status || 'in-progress'}
           actions={[
             {
-              label: 'Applications Register (14)',
+              label: `Applications Register (${approvalsTot})`,
               icon: FileText,
               onClick: () => navigate('/applications'),
               primary: true
             },
             {
-              label: 'Document Vault (18)',
+              label: `Document Vault (${activeProject?.documentsCount || 18})`,
               icon: FileCheck,
               onClick: () => navigate('/document-vault')
             },
@@ -172,25 +186,25 @@ export default function EntrepreneurDashboard(props) {
           metrics={[
             {
               label: 'STATUTORY APPROVALS',
-              value: '5 of 14',
+              value: `${approvalsComp} of ${approvalsTot}`,
               color: '#2563EB',
-              sub: '35% Issued • Stage 4 Active'
+              sub: `${approvalsPct}% Issued • ${activeProject?.stage || 'Stage 4 Active'}`
             },
             {
               label: 'ACTION REQUIRED',
-              value: '1 Urgent Query',
-              color: '#EA580C',
-              sub: 'MPCB CTE • 4 Days to SLA Limit'
+              value: pendingActionsCount > 0 ? `${pendingActionsCount} Urgent Action` : '0 Actions Required',
+              color: pendingActionsCount > 0 ? '#EA580C' : '#16A34A',
+              sub: activeProject?.urgentQuery || 'All clearances on track'
             },
             {
               label: 'UPCOMING INSPECTION',
-              value: '18 Sep 2026',
+              value: activeProject?.upcomingInspection?.date || 'None Scheduled',
               color: '#4F46E5',
-              sub: 'MPCB & DISH Joint Site Audit'
+              sub: activeProject?.upcomingInspection?.dept || 'No audits pending'
             },
             {
               label: 'RTS SLA COMPLIANCE',
-              value: '100% On-Time',
+              value: activeProject?.rtsSlaCompliance || '100% On-Time',
               color: '#16A34A',
               sub: 'Zero Breaches • Statutory Safe'
             }
@@ -305,7 +319,7 @@ export default function EntrepreneurDashboard(props) {
                 fontFamily: 'var(--font-mono)'
               }}
             >
-              Stage 4
+              {activeProject?.stage?.split('•')[0] || 'Stage 4'}
             </span>
           </button>
 
@@ -339,7 +353,7 @@ export default function EntrepreneurDashboard(props) {
                 fontFamily: 'var(--font-mono)'
               }}
             >
-              88/100
+              {activeProject?.complianceScore || 88}/100
             </span>
           </button>
         </div>
@@ -376,13 +390,13 @@ export default function EntrepreneurDashboard(props) {
                   className="btn btn-ghost btn-sm"
                   style={{ fontSize: '12px', color: '#2563EB', display: 'flex', alignItems: 'center', gap: '4px' }}
                 >
-                  <span>All Applications (14)</span>
+                  <span>All Applications ({approvalsTot})</span>
                   <ChevronRight size={14} />
                 </button>
               </div>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-                {ACTIVE_CLEARANCES.map((item) => (
+                {currentClearances.map((item) => (
                   <div
                     key={item.id}
                     style={{
@@ -490,7 +504,7 @@ export default function EntrepreneurDashboard(props) {
               {/* Reusable AI Regulatory Intelligence Card */}
               <AIInsightCard
                 title="AI Regulatory Recommendations"
-                insights={AI_INSIGHTS}
+                insights={currentInsights}
               />
 
               {/* Quick Access Vault & Compliance Row */}
@@ -511,7 +525,9 @@ export default function EntrepreneurDashboard(props) {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                     <ShieldCheck size={18} color="#16A34A" />
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)' }}>88/100</span>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)' }}>
+                      {activeProject?.complianceScore || 88}/100
+                    </span>
                   </div>
                   <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>Compliance Hub</div>
                   <div style={{ fontSize: '11px', color: '#64748B', marginTop: '2px' }}>Returns & Licences →</div>
@@ -533,7 +549,9 @@ export default function EntrepreneurDashboard(props) {
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                     <FileCheck size={18} color="#2563EB" />
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>18 Files</span>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                      {activeProject?.documentsCount || 18} Files
+                    </span>
                   </div>
                   <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>Document Vault</div>
                   <div style={{ fontSize: '11px', color: '#64748B', marginTop: '2px' }}>Pre-verified proofs →</div>
@@ -563,7 +581,7 @@ export default function EntrepreneurDashboard(props) {
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                  {RECENT_ACTIVITIES.map((act) => (
+                  {currentActivities.map((act) => (
                     <div
                       key={act.id}
                       style={{
@@ -643,7 +661,7 @@ export default function EntrepreneurDashboard(props) {
                   fontFamily: 'var(--font-mono)'
                 }}
               >
-                CURRENT: STAGE 04 • ENVIRONMENT & FIRE
+                CURRENT: {(activeProject?.stage || 'STAGE 04 • ENVIRONMENT & FIRE').toUpperCase()}
               </span>
             </div>
 
@@ -656,7 +674,7 @@ export default function EntrepreneurDashboard(props) {
                 position: 'relative'
               }}
             >
-              {LIFECYCLE_STAGES.map((st) => {
+              {currentStages.map((st) => {
                 const isSelected = selectedStage.id === st.id;
                 const isCompleted = st.status === 'completed';
                 const isActive = st.status === 'active';
@@ -791,11 +809,11 @@ export default function EntrepreneurDashboard(props) {
                   Statutory Compliance Score
                 </h4>
                 <span style={{ fontSize: '18px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)' }}>
-                  88 / 100
+                  {activeProject?.complianceScore || 88} / 100
                 </span>
               </div>
               <p style={{ fontSize: '13px', color: '#64748B', lineHeight: 1.5, margin: 0 }}>
-                GreenChem Phase 1 holds a <strong>Low Regulatory Risk</strong> profile across MIDC, MPCB, and MFES statutory parameters.
+                {activeProject?.name || 'GreenChem Phase 1'} holds a <strong>Low Regulatory Risk</strong> profile across MIDC, MPCB, and MFES statutory parameters.
               </p>
               <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
@@ -834,11 +852,11 @@ export default function EntrepreneurDashboard(props) {
                   Pre-Verified Document Dossiers
                 </h4>
                 <span style={{ fontSize: '18px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
-                  18 / 19
+                  {activeProject?.documentsCount || 18} / {(activeProject?.documentsCount || 18) + 1}
                 </span>
               </div>
               <p style={{ fontSize: '13px', color: '#64748B', lineHeight: 1.5, margin: 0 }}>
-                18 statutory documents verified via DigiLocker and DSC. 1 pending upload to resolve active MPCB query.
+                {activeProject?.documentsCount || 18} statutory documents verified via DigiLocker and DSC. 1 pending upload to resolve active MPCB query.
               </p>
               <div style={{ marginTop: '16px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>

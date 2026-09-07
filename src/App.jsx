@@ -38,6 +38,8 @@ import DepartmentDashboard from './pages/department/DepartmentDashboard';
 import PolicyDashboard from './pages/policymaker/PolicyDashboard';
 import AdminDashboard from './pages/admin/AdminDashboard';
 
+import { ProjectProvider } from './context/ProjectContext';
+
 export default function App() {
   // Global portal switcher state - makes demo switching instant
   const [portal, setPortal] = useState('entrepreneur');
@@ -45,57 +47,59 @@ export default function App() {
   const portalProps = { portal, onPortalChange: (p) => setPortal(p) };
 
   return (
-    <BrowserRouter>
-      <Routes>
-        {/* Public */}
-        <Route path="/" element={<LandingPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/register" element={<LoginPage />} />
+    <ProjectProvider>
+      <BrowserRouter>
+        <Routes>
+          {/* Public */}
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<LoginPage />} />
 
-        {/* Entrepreneur Portal Routes */}
-        <Route path="/dashboard" element={<EntrepreneurDashboard {...portalProps} />} />
-        <Route path="/projects" element={<ProjectsPage {...portalProps} />} />
-        <Route path="/approval-navigator" element={<ApprovalNavigatorPage {...portalProps} />} />
-        <Route path="/document-vault" element={<DocumentVaultPage {...portalProps} />} />
-        <Route path="/applications" element={<ApplicationsPage {...portalProps} />} />
-        <Route path="/compliance" element={<CompliancePage {...portalProps} />} />
-        <Route path="/inspections" element={<InspectionsPage {...portalProps} />} />
-        <Route path="/incentives" element={<IncentivesPage {...portalProps} />} />
-        <Route path="/licences" element={<LicencesPage {...portalProps} />} />
-        <Route path="/renewals" element={<RenewalsPage {...portalProps} />} />
-        <Route path="/grievances" element={<GrievancesPage {...portalProps} />} />
-        <Route path="/notifications" element={<NotificationsPage {...portalProps} />} />
-        <Route path="/ai-assistant" element={<AIAssistantPage {...portalProps} />} />
-        <Route path="/help" element={<HelpPage {...portalProps} />} />
-        <Route path="/settings" element={<SettingsPage {...portalProps} />} />
+          {/* Entrepreneur Portal Routes */}
+          <Route path="/dashboard" element={<EntrepreneurDashboard {...portalProps} />} />
+          <Route path="/projects" element={<ProjectsPage {...portalProps} />} />
+          <Route path="/approval-navigator" element={<ApprovalNavigatorPage {...portalProps} />} />
+          <Route path="/document-vault" element={<DocumentVaultPage {...portalProps} />} />
+          <Route path="/applications" element={<ApplicationsPage {...portalProps} />} />
+          <Route path="/compliance" element={<CompliancePage {...portalProps} />} />
+          <Route path="/inspections" element={<InspectionsPage {...portalProps} />} />
+          <Route path="/incentives" element={<IncentivesPage {...portalProps} />} />
+          <Route path="/licences" element={<LicencesPage {...portalProps} />} />
+          <Route path="/renewals" element={<RenewalsPage {...portalProps} />} />
+          <Route path="/grievances" element={<GrievancesPage {...portalProps} />} />
+          <Route path="/notifications" element={<NotificationsPage {...portalProps} />} />
+          <Route path="/ai-assistant" element={<AIAssistantPage {...portalProps} />} />
+          <Route path="/help" element={<HelpPage {...portalProps} />} />
+          <Route path="/settings" element={<SettingsPage {...portalProps} />} />
 
-        {/* Government Officer Portal */}
-        <Route path="/officer" element={<OfficerDashboard {...portalProps} />} />
-        <Route path="/officer/sla" element={<OfficerSLAMonitorPage {...portalProps} />} />
-        <Route path="/officer/inspections" element={<OfficerDashboard {...portalProps} />} />
-        <Route path="/officer/*" element={<OfficerDashboard {...portalProps} />} />
+          {/* Government Officer Portal */}
+          <Route path="/officer" element={<OfficerDashboard {...portalProps} />} />
+          <Route path="/officer/sla" element={<OfficerSLAMonitorPage {...portalProps} />} />
+          <Route path="/officer/inspections" element={<InspectorWorkspacePage {...portalProps} />} />
+          <Route path="/officer/*" element={<OfficerDashboard {...portalProps} />} />
 
-        {/* Inspector Portal */}
-        <Route path="/inspector" element={<InspectorDashboard {...portalProps} />} />
-        <Route path="/inspector/workspace" element={<InspectorWorkspacePage {...portalProps} />} />
-        <Route path="/inspector/report" element={<InspectorReportPage {...portalProps} />} />
-        <Route path="/inspector/*" element={<InspectorDashboard {...portalProps} />} />
+          {/* Inspector Portal */}
+          <Route path="/inspector" element={<InspectorDashboard {...portalProps} />} />
+          <Route path="/inspector/workspace" element={<InspectorWorkspacePage {...portalProps} />} />
+          <Route path="/inspector/report" element={<InspectorReportPage {...portalProps} />} />
+          <Route path="/inspector/*" element={<InspectorDashboard {...portalProps} />} />
 
-        {/* Department Head Portal */}
-        <Route path="/department" element={<DepartmentDashboard {...portalProps} />} />
-        <Route path="/department/*" element={<DepartmentDashboard {...portalProps} />} />
+          {/* Department Head Portal */}
+          <Route path="/department" element={<DepartmentDashboard {...portalProps} />} />
+          <Route path="/department/*" element={<DepartmentDashboard {...portalProps} />} />
 
-        {/* Policy Maker Portal */}
-        <Route path="/policy" element={<PolicyDashboard {...portalProps} />} />
-        <Route path="/policy/*" element={<PolicyDashboard {...portalProps} />} />
+          {/* Policy Maker Portal */}
+          <Route path="/policy" element={<PolicyDashboard {...portalProps} />} />
+          <Route path="/policy/*" element={<PolicyDashboard {...portalProps} />} />
 
-        {/* Admin Portal */}
-        <Route path="/admin" element={<AdminDashboard {...portalProps} />} />
-        <Route path="/admin/*" element={<AdminDashboard {...portalProps} />} />
+          {/* Admin Portal */}
+          <Route path="/admin" element={<AdminDashboard {...portalProps} />} />
+          <Route path="/admin/*" element={<AdminDashboard {...portalProps} />} />
 
-        {/* Catch-all */}
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
-    </BrowserRouter>
+          {/* Catch-all */}
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </ProjectProvider>
   );
 }

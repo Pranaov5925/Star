@@ -28,6 +28,7 @@ import StatusChip from '../../components/ui/StatusChip';
 import EnterpriseTable from '../../components/ui/EnterpriseTable';
 import RightContextDrawer from '../../components/ui/RightContextDrawer';
 import Modal from '../../components/ui/Modal';
+import { useProject } from '../../context/ProjectContext';
 
 const KANBAN_COLUMNS = [
   { id: 'submitted', title: 'Submitted', count: 1, color: '#64748B' },
