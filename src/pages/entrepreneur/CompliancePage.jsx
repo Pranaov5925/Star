@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   ShieldCheck,
@@ -16,15 +16,18 @@ import {
   Check,
   FileText,
   Building,
-  Filter
+  Filter,
+  Activity,
+  AlertCircle
 } from 'lucide-react';
 import AppShell from '../../components/layout/AppShell';
 import PageContainer from '../../components/layout/PageContainer';
 import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
+import EnterpriseTable from '../../components/ui/EnterpriseTable';
 
 /* ============================================================
-   DATA REGISTERS: FILINGS, LICENCES, RENEWALS
+   DATA REGISTERS: FILINGS, LICENCES, RENEWALS, RISK MATRIX
    ============================================================ */
 
 const COMPLIANCE_ITEMS = [
@@ -112,20 +115,55 @@ const RENEWALS = [
     licenceName: 'Provisional Fire Safety NOC Renewal',
     dept: 'Fire Services (MFES)',
     expiryDate: '01 Aug 2027',
-    daysRemaining: 334,
+    daysRemaining: '334 Days',
     status: 'pending',
     renewalFee: '₹25,000',
-    urgency: 'Low (Within Safety Horizon)'
+    urgency: 'Low'
   },
   {
     id: 'RNW-2026-002',
     licenceName: 'MPCB Annual Green Consent Renewal (CTO)',
     dept: 'Maharashtra Pollution Control Board',
     expiryDate: '31 Dec 2027',
-    daysRemaining: 485,
+    daysRemaining: '485 Days',
     status: 'pending',
     renewalFee: '₹1,50,000',
     urgency: 'Low'
+  }
+];
+
+const RISK_CATEGORIES = [
+  {
+    domain: 'Environmental & Pollution (MPCB)',
+    score: 84,
+    rating: 'Low Risk',
+    color: '#16A34A',
+    details: 'Zero Liquid Discharge recovery verified at 87.5%. Online CEMS telemetry linked.',
+    pendingAction: 'Form 10 Hazardous Waste Manifest due in 3 days.'
+  },
+  {
+    domain: 'Worker & Industrial Safety (DISH)',
+    score: 92,
+    rating: 'Safe Horizon',
+    color: '#16A34A',
+    details: 'Factory Building Plan structural integrity verified by Chartered Civil Engineer.',
+    pendingAction: 'Half-yearly safety minutes submission due 30 Sep 2026.'
+  },
+  {
+    domain: 'Fire & Life Safety (MFES)',
+    score: 98,
+    rating: 'Fully Certified',
+    color: '#16A34A',
+    details: 'Provisional Fire NOC active. Hydrant network static pressure 7.0 bar verified.',
+    pendingAction: 'No immediate action required. Renewal due Aug 2027.'
+  },
+  {
+    domain: 'High-Tension Power & Feeder (MSEDCL)',
+    score: 88,
+    rating: 'Approved',
+    color: '#2563EB',
+    details: 'Dedicated 33kV bay charging feasibility cleared by Chief Engineer Nagpur.',
+    pendingAction: 'Transformer pre-commissioning test due before commercial charging.'
   }
 ];
 
@@ -134,6 +172,12 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
   const urlTab = searchParams.get('tab');
   const [activeTab, setActiveTab] = useState(urlTab || defaultTab);
   const [searchQuery, setSearchQuery] = useState('');
+  const [feedbackToast, setFeedbackToast] = useState(null);
+
+  const showToast = (msg) => {
+    setFeedbackToast(msg);
+    setTimeout(() => setFeedbackToast(null), 3000);
+  };
 
   const handleTabChange = (tabId) => {
     setActiveTab(tabId);
@@ -147,18 +191,168 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
       l.dept.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
+  // Table Column Definitions for Filings
+  const filingColumns = [
+    {
+      key: 'id',
+      label: 'Filing Code',
+      width: '130px',
+      type: 'mono'
+    },
+    {
+      key: 'title',
+      label: 'Compliance Activity',
+      render: (val, row) => (
+        <div>
+          <div style={{ fontWeight: 600, color: '#0F172A' }}>{val}</div>
+          <div style={{ fontSize: '11px', color: '#64748B', marginTop: 2 }}>{row.rule}</div>
+        </div>
+      )
+    },
+    {
+      key: 'dept',
+      label: 'Department',
+      width: '100px',
+      muted: true
+    },
+    {
+      key: 'dueDate',
+      label: 'Due Date',
+      width: '120px',
+      render: (val) => (
+        <span style={{ fontWeight: 600, color: '#0F172A', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+          {val}
+        </span>
+      )
+    },
+    {
+      key: 'frequency',
+      label: 'Cycle',
+      width: '100px',
+      muted: true
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      width: '120px',
+      type: 'status'
+    },
+    {
+      key: 'actions',
+      label: 'Action',
+      width: '120px',
+      sortable: false,
+      render: (_, row) => (
+        <button
+          onClick={() => showToast(`Opened e-filing submission for ${row.id}`)}
+          className="btn btn-primary btn-sm"
+          style={{ fontSize: '11px', padding: '4px 10px' }}
+        >
+          {row.status === 'completed' ? 'View Filing' : 'File Return'}
+        </button>
+      )
+    }
+  ];
+
+  // Table Column Definitions for Renewals
+  const renewalColumns = [
+    {
+      key: 'id',
+      label: 'Renewal ID',
+      width: '130px',
+      type: 'mono'
+    },
+    {
+      key: 'licenceName',
+      label: 'Statutory Permit',
+      render: (val) => <span style={{ fontWeight: 600, color: '#0F172A' }}>{val}</span>
+    },
+    {
+      key: 'dept',
+      label: 'Department',
+      width: '140px',
+      muted: true
+    },
+    {
+      key: 'expiryDate',
+      label: 'Expiry Date',
+      width: '130px',
+      render: (val) => (
+        <span style={{ fontWeight: 600, color: '#0F172A', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+          {val}
+        </span>
+      )
+    },
+    {
+      key: 'daysRemaining',
+      label: 'Horizon',
+      width: '120px',
+      render: (val) => (
+        <span style={{ fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+          {val}
+        </span>
+      )
+    },
+    {
+      key: 'renewalFee',
+      label: 'Statutory Fee',
+      width: '110px',
+      render: (val) => <span style={{ fontFamily: 'var(--font-mono)', fontSize: '12px' }}>{val}</span>
+    },
+    {
+      key: 'actions',
+      label: 'Action',
+      width: '120px',
+      sortable: false,
+      render: (_, row) => (
+        <button
+          onClick={() => showToast(`Initiated renewal for ${row.licenceName}`)}
+          className="btn btn-secondary btn-sm"
+          style={{ fontSize: '11px', padding: '4px 10px' }}
+        >
+          Renew Early
+        </button>
+      )
+    }
+  ];
+
   return (
-    <AppShell breadcrumbs={['Dashboard', 'Compliance & Licences Hub']} portal="entrepreneur" {...props}>
+    <AppShell breadcrumbs={['Project Command', 'Compliance & Licences Hub']} portal="entrepreneur" {...props}>
       <PageContainer>
-                {/* STREAMLINED HEADER */}
+        {/* TOAST NOTIFICATION */}
+        {feedbackToast && (
+          <div
+            style={{
+              position: 'fixed',
+              top: '80px',
+              right: '24px',
+              backgroundColor: '#0F172A',
+              color: '#FFFFFF',
+              padding: '12px 20px',
+              borderRadius: '8px',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
+              zIndex: 9999,
+              fontSize: '13px',
+              fontWeight: 500,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
+            <CheckCircle2 size={16} color="#16A34A" />
+            <span>{feedbackToast}</span>
+          </div>
+        )}
+
+        {/* HEADER */}
         <PageHeader
           badge="STATUTORY GOVERNANCE & OPERATING PERMITS"
           title="Compliance, Licences & Renewals Hub"
-          description="Unified register for statutory returns, verified digital operating certificates, and automated 90-day renewal radar."
+          description="Unified register for periodic statutory returns, verified digital operating certificates, and automated 90-day renewal tracking."
           primaryAction={{
-            label: 'Export Audit Trail',
+            label: 'Export Compliance Dossier',
             icon: ShieldCheck,
-            onClick: () => alert('Exporting statutory compliance dossier...')
+            onClick: () => showToast('Exporting complete statutory compliance dossier...')
           }}
         />
 
@@ -177,7 +371,7 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>AUDIT READINESS</div>
             <div style={{ fontSize: '22px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)', marginTop: 4 }}>95%</div>
-            <div style={{ fontSize: '12px', color: '#64748B', marginTop: 2 }}>GPS Logs Synchronized</div>
+            <div style={{ fontSize: '12px', color: '#64748B', marginTop: 2 }}>Telemetry Logs Synchronized</div>
           </div>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>NEXT RENEWAL</div>
@@ -201,7 +395,7 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
               gap: '12px'
             }}
           >
-            <div style={{ display: 'flex', gap: '8px' }}>
+            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
               <button
                 onClick={() => handleTabChange('filings')}
                 style={{
@@ -215,7 +409,8 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '6px'
+                  gap: '6px',
+                  transition: 'all 150ms ease'
                 }}
               >
                 <ShieldCheck size={15} />
@@ -235,7 +430,8 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '6px'
+                  gap: '6px',
+                  transition: 'all 150ms ease'
                 }}
               >
                 <Award size={15} />
@@ -255,11 +451,33 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
                   cursor: 'pointer',
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '6px'
+                  gap: '6px',
+                  transition: 'all 150ms ease'
                 }}
               >
                 <RefreshCw size={15} />
                 <span>Renewal Radar ({RENEWALS.length})</span>
+              </button>
+
+              <button
+                onClick={() => handleTabChange('risk')}
+                style={{
+                  padding: '8px 16px',
+                  borderRadius: '8px',
+                  border: 'none',
+                  backgroundColor: activeTab === 'risk' ? '#2563EB' : '#F1F5F9',
+                  color: activeTab === 'risk' ? '#FFFFFF' : '#475569',
+                  fontSize: '13px',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  transition: 'all 150ms ease'
+                }}
+              >
+                <Activity size={15} />
+                <span>Regulatory Risk Matrix</span>
               </button>
             </div>
 
@@ -286,61 +504,35 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
             )}
           </div>
 
-          {/* TAB 1: STATUTORY FILINGS */}
+          {/* TAB 1: STATUTORY FILINGS (ENTERPRISE TABLE) */}
           {activeTab === 'filings' && (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
-                <h4 style={{ fontSize: '15px', fontWeight: 600, color: '#0F172A', margin: 0 }}>
-                  Statutory Obligation Register & Deadlines
-                </h4>
-                <button onClick={() => alert('Exported statutory audit log.')} className="btn btn-secondary btn-sm">
-                  Export Audit Trail
+                <div>
+                  <h4 style={{ fontSize: '15px', fontWeight: 600, color: '#0F172A', margin: 0 }}>
+                    Statutory Obligation Register & Statutory Deadlines
+                  </h4>
+                  <p style={{ fontSize: '12px', color: '#64748B', marginTop: 2 }}>
+                    Mandatory filings under Water, Air, Factory, and Fire statutory enactments.
+                  </p>
+                </div>
+                <button
+                  onClick={() => showToast('Exported statutory audit register.')}
+                  className="btn btn-secondary btn-sm"
+                >
+                  Export Audit Register
                 </button>
               </div>
 
-              <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #E2E8F0', textAlign: 'left', fontSize: '12px', color: '#64748B' }}>
-                    <th style={{ padding: '12px 16px' }}>Code</th>
-                    <th style={{ padding: '12px 16px' }}>Compliance Activity</th>
-                    <th style={{ padding: '12px 16px' }}>Department</th>
-                    <th style={{ padding: '12px 16px' }}>Due Date</th>
-                    <th style={{ padding: '12px 16px' }}>Frequency</th>
-                    <th style={{ padding: '12px 16px' }}>Status</th>
-                    <th style={{ padding: '12px 16px' }}>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {COMPLIANCE_ITEMS.map((item) => (
-                    <tr key={item.id} style={{ borderBottom: '1px solid #F1F5F9', fontSize: '13px' }}>
-                      <td style={{ padding: '12px 16px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>{item.id}</td>
-                      <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0F172A' }}>
-                        <div>{item.title}</div>
-                        <div style={{ fontSize: '11px', color: '#64748B', marginTop: 2 }}>{item.rule}</div>
-                      </td>
-                      <td style={{ padding: '12px 16px', color: '#64748B' }}>{item.dept}</td>
-                      <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0F172A', fontFamily: 'var(--font-mono)' }}>{item.dueDate}</td>
-                      <td style={{ padding: '12px 16px', color: '#64748B' }}>{item.frequency}</td>
-                      <td style={{ padding: '12px 16px' }}>
-                        <StatusChip status={item.status} size="sm" />
-                      </td>
-                      <td style={{ padding: '12px 16px' }}>
-                        <button
-                          onClick={() => alert(`Opening e-filing for ${item.id}`)}
-                          className="btn btn-primary btn-sm"
-                          style={{ fontSize: '11px', padding: '4px 10px' }}
-                        >
-                          {item.status === 'completed' ? 'View Filing' : 'File Return'}
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <EnterpriseTable
+                columns={filingColumns}
+                data={COMPLIANCE_ITEMS}
+                searchable={false}
+              />
             </div>
           )}
 
-          {/* TAB 2: ACTIVE LICENCES & NOCS */}
+          {/* TAB 2: ACTIVE LICENCES & NOCS (CARD GRID) */}
           {activeTab === 'licences' && (
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '16px' }}>
               {filteredLicences.map((lic) => (
@@ -385,12 +577,12 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
 
                   <div style={{ marginTop: 'auto', paddingTop: '10px', borderTop: '1px solid #F1F5F9' }}>
                     <button
-                      onClick={() => alert(`Downloading digitally signed certificate: ${lic.docNumber}`)}
+                      onClick={() => showToast(`Downloading digitally signed certificate: ${lic.docNumber}`)}
                       className="btn btn-primary btn-sm"
                       style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                     >
                       <Download size={13} />
-                      <span>Download Certificate</span>
+                      <span>Download Digitally Signed Certificate</span>
                     </button>
                   </div>
                 </div>
@@ -398,7 +590,7 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
             </div>
           )}
 
-          {/* TAB 3: RENEWALS RADAR */}
+          {/* TAB 3: RENEWALS RADAR (ENTERPRISE TABLE) */}
           {activeTab === 'renewals' && (
             <div>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
@@ -407,44 +599,83 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
                     Upcoming Permit & NOC Renewals
                   </h4>
                   <p style={{ fontSize: '12px', color: '#64748B', margin: '2px 0 0 0' }}>
-                    Automated early-warning radar for permits approaching expiry.
+                    Automated 90-day early warning radar for operating permits approaching expiry.
                   </p>
                 </div>
-                <button onClick={() => alert('All eligible renewals initiated.')} className="btn btn-primary btn-sm">
+                <button
+                  onClick={() => showToast('All eligible renewals pre-filled successfully.')}
+                  className="btn btn-primary btn-sm"
+                >
                   Bulk Pre-Fill Renewals
                 </button>
               </div>
 
-              <table className="table" style={{ width: '100%', borderCollapse: 'collapse' }}>
-                <thead>
-                  <tr style={{ backgroundColor: '#F8FAFC', borderBottom: '1px solid #E2E8F0', textAlign: 'left', fontSize: '12px', color: '#64748B' }}>
-                    <th style={{ padding: '12px 16px' }}>Renewal Code</th>
-                    <th style={{ padding: '12px 16px' }}>Statutory Permit</th>
-                    <th style={{ padding: '12px 16px' }}>Department</th>
-                    <th style={{ padding: '12px 16px' }}>Expiry Date</th>
-                    <th style={{ padding: '12px 16px' }}>Days Remaining</th>
-                    <th style={{ padding: '12px 16px' }}>Fee</th>
-                    <th style={{ padding: '12px 16px' }}>Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {RENEWALS.map((r) => (
-                    <tr key={r.id} style={{ borderBottom: '1px solid #F1F5F9', fontSize: '13px' }}>
-                      <td style={{ padding: '12px 16px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>{r.id}</td>
-                      <td style={{ padding: '12px 16px', fontWeight: 600, color: '#0F172A' }}>{r.licenceName}</td>
-                      <td style={{ padding: '12px 16px', color: '#64748B' }}>{r.dept}</td>
-                      <td style={{ padding: '12px 16px', color: '#0F172A' }}>{r.expiryDate}</td>
-                      <td style={{ padding: '12px 16px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)' }}>{r.daysRemaining}d</td>
-                      <td style={{ padding: '12px 16px', color: '#64748B' }}>{r.renewalFee}</td>
-                      <td style={{ padding: '12px 16px' }}>
-                        <button onClick={() => alert(`Initiating renewal for ${r.licenceName}`)} className="btn btn-secondary btn-sm" style={{ fontSize: '11px', padding: '4px 10px' }}>
-                          Renew Early
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <EnterpriseTable
+                columns={renewalColumns}
+                data={RENEWALS}
+                searchable={false}
+              />
+            </div>
+          )}
+
+          {/* TAB 4: ENVIRONMENTAL & SAFETY RISK MATRIX */}
+          {activeTab === 'risk' && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }}>
+              {RISK_CATEGORIES.map((cat, idx) => (
+                <div
+                  key={idx}
+                  style={{
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
+                    borderRadius: '14px',
+                    padding: '20px',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '12px',
+                    boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)'
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>
+                      {cat.domain}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        padding: '2px 8px',
+                        borderRadius: 9999,
+                        backgroundColor: '#ECFDF5',
+                        color: cat.color,
+                        fontFamily: 'var(--font-mono)'
+                      }}
+                    >
+                      {cat.score}/100 • {cat.rating}
+                    </span>
+                  </div>
+
+                  <p style={{ fontSize: '12px', color: '#64748B', lineHeight: 1.5, margin: 0 }}>
+                    {cat.details}
+                  </p>
+
+                  <div
+                    style={{
+                      padding: '8px 12px',
+                      borderRadius: '8px',
+                      backgroundColor: '#FFFBEB',
+                      border: '1px solid #FEF3C7',
+                      fontSize: '11px',
+                      color: '#92400E',
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '6px'
+                    }}
+                  >
+                    <AlertCircle size={13} color="#D97706" style={{ flexShrink: 0 }} />
+                    <span>{cat.pendingAction}</span>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </div>

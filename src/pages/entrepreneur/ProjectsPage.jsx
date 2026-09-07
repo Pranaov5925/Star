@@ -78,9 +78,11 @@ const ALL_PROJECTS = [
 
 export default function ProjectsPage(props) {
   const navigate = useNavigate();
+  const [projectsList, setProjectsList] = useState(ALL_PROJECTS);
   const [viewMode, setViewMode] = useState('grid');
   const [wizardOpen, setWizardOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [toastMessage, setToastMessage] = useState(null);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -91,7 +93,34 @@ export default function ProjectsPage(props) {
     landSize: '15.0 Acres'
   });
 
-  const filteredProjects = ALL_PROJECTS.filter((p) =>
+  const showToast = (msg) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 4500);
+  };
+
+  const handleCreateProject = () => {
+    const newProj = {
+      id: `proj-${Date.now()}`,
+      name: formData.name || 'New Maharashtra Industrial Unit',
+      org: 'Enterprise Unit Pvt Ltd',
+      location: `${formData.midc}, ${formData.district}`,
+      district: formData.district,
+      sector: formData.sector,
+      investment: formData.investment,
+      landSize: formData.landSize,
+      stage: 'Stage 1: Pre-Establishment Clearances',
+      health: 100,
+      approvalsCompleted: 0,
+      totalApprovals: 12,
+      complianceScore: 100,
+      status: 'in-progress'
+    };
+    setProjectsList([newProj, ...projectsList]);
+    setWizardOpen(false);
+    showToast(`Project "${newProj.name}" created with automated statutory clearance roadmap!`);
+  };
+
+  const filteredProjects = projectsList.filter((p) =>
     p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     p.location.toLowerCase().includes(searchQuery.toLowerCase()) ||
     p.sector.toLowerCase().includes(searchQuery.toLowerCase())
@@ -100,6 +129,32 @@ export default function ProjectsPage(props) {
   return (
     <AppShell breadcrumbs={['Dashboard', 'Projects']} portal="entrepreneur" {...props}>
       <PageContainer>
+        {/* TOAST NOTIFICATION */}
+        {toastMessage && (
+          <div
+            style={{
+              position: 'fixed',
+              top: '20px',
+              right: '20px',
+              zIndex: 2000,
+              backgroundColor: '#0F172A',
+              color: '#FFFFFF',
+              padding: '12px 18px',
+              borderRadius: '10px',
+              boxShadow: '0 10px 25px rgba(0, 0, 0, 0.25)',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              fontSize: '13px',
+              border: '1px solid #334155',
+              animation: 'slideInRight 200ms ease'
+            }}
+          >
+            <CheckCircle2 size={18} color="#10B981" />
+            <span>{toastMessage}</span>
+          </div>
+        )}
+
         {/* STREAMLINED HEADER */}
         <PageHeader
           badge="PORTFOLIO MANAGEMENT"
@@ -327,7 +382,7 @@ export default function ProjectsPage(props) {
             </div>
             <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '12px' }}>
               <button onClick={() => setWizardOpen(false)} className="btn btn-secondary btn-sm">Cancel</button>
-              <button onClick={() => { alert('Project created with automated statutory clearance roadmap.'); setWizardOpen(false); }} className="btn btn-primary btn-sm">Create Project</button>
+              <button onClick={handleCreateProject} className="btn btn-primary btn-sm">Create Project</button>
             </div>
           </div>
         </Modal>

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   LayoutDashboard,
@@ -36,7 +36,11 @@ import {
   Layers,
   FileCheck,
   Building,
-  Check
+  Check,
+  ExternalLink,
+  Minimize2,
+  Maximize2,
+  Menu
 } from 'lucide-react';
 import { MOCK_NOTIFICATIONS } from '../../data/mockData';
 import FloatingAIAssistant from '../ui/FloatingAIAssistant';
@@ -59,16 +63,16 @@ const PROJECTS = [
 ];
 
 const PORTAL_ROLES = [
-  { role: 'entrepreneur', label: 'Entrepreneur / Unit Owner', title: 'Vikram Joshi (Director)', sub: 'GreenChem Industries • Nagpur MIDC', avatar: 'VJ', path: '/dashboard', defaultPath: '/dashboard' },
-  { role: 'officer', label: 'Government Scrutiny Officer', title: 'Rajendra Joshi (Joint Director DISH)', sub: 'DISH & MPCB Taskforce • Vidarbha', avatar: 'RJ', path: '/officer', defaultPath: '/officer' },
-  { role: 'inspector', label: 'Field Safety Inspector', title: 'Er. Rajesh Shinde (Field Inspector)', sub: 'Directorate of Industrial Safety & Health', avatar: 'RS', path: '/inspector', defaultPath: '/inspector' },
-  { role: 'department', label: 'Department Head (MPCB / DISH)', title: 'Dr. Anita Kulkarni (Regional Officer)', sub: 'Maharashtra Pollution Control Board', avatar: 'AK', path: '/department', defaultPath: '/department' },
-  { role: 'policy', label: 'State Policy Maker / Principal Sec.', title: 'Shri A. K. Mehta (Principal Secretary)', sub: 'Industries Department • Govt. of Maharashtra', avatar: 'AM', path: '/policy', defaultPath: '/policy' },
-  { role: 'admin', label: 'Platform Administrator', title: 'State Admin (MAITRI 2.0+ OS)', sub: 'Information Technology Directorate', avatar: 'AD', path: '/admin', defaultPath: '/admin' }
+  { role: 'entrepreneur', label: 'Entrepreneur', fullLabel: 'Entrepreneur / Unit Owner', title: 'Vikram Joshi', roleTitle: 'Director, GreenChem', sub: 'Nagpur MIDC • Red Category Unit', avatar: 'VJ', defaultPath: '/dashboard' },
+  { role: 'officer', label: 'Scrutiny Officer', fullLabel: 'Government Scrutiny Officer', title: 'Rajendra Joshi', roleTitle: 'Joint Director DISH', sub: 'DISH & MPCB Scrutiny Taskforce', avatar: 'RJ', defaultPath: '/officer' },
+  { role: 'inspector', label: 'Field Inspector', fullLabel: 'Field Safety Inspector', title: 'Er. Rajesh Shinde', roleTitle: 'Joint Field Inspector', sub: 'DISH / MPCB Industrial Safety', avatar: 'RS', defaultPath: '/inspector' },
+  { role: 'department', label: 'Department Head', fullLabel: 'Department Head (MPCB / DISH)', title: 'Dr. Anita Kulkarni', roleTitle: 'Regional Officer MPCB', sub: 'Vidarbha Division Oversight', avatar: 'AK', defaultPath: '/department' },
+  { role: 'policy', label: 'Policy Maker', fullLabel: 'State Policy Maker / Sec.', title: 'Shri A. K. Mehta', roleTitle: 'Principal Secretary Industries', sub: 'Govt. of Maharashtra', avatar: 'AM', defaultPath: '/policy' },
+  { role: 'admin', label: 'System Admin', fullLabel: 'Platform Administrator', title: 'State IT Director', roleTitle: 'System Administrator', sub: 'MAITRI 2.0+ OS Infrastructure', avatar: 'AD', defaultPath: '/admin' }
 ];
 
 /* ============================================================
-   PORTAL CONFIGURATIONS & NAVIGATION GROUPS
+   PORTAL CONFIGURATIONS & STREAMLINED NAVIGATION HIERARCHY
    ============================================================ */
 const NAV_GROUPS = {
   entrepreneur: [
@@ -86,28 +90,28 @@ const NAV_GROUPS = {
         { path: '/applications', icon: FileText, label: 'Applications', badge: 2 },
         { path: '/document-vault', icon: Vault, label: 'Document Vault' },
         { path: '/compliance', icon: ShieldCheck, label: 'Compliance & Licences' },
+        { path: '/inspections', icon: ClipboardList, label: 'Joint Inspections' },
       ]
     },
     {
-      label: 'SUPPORT',
+      label: 'FINANCIAL & STATUTORY',
       items: [
-        { path: '/incentives', icon: Zap, label: 'Government Schemes' },
-        { path: '/grievances', icon: AlertCircle, label: 'Grievances' },
+        { path: '/incentives', icon: Zap, label: 'Incentives & Schemes' },
+        { path: '/grievances', icon: AlertCircle, label: 'Grievances & Appeals' },
+      ]
+    },
+    {
+      label: 'SUPPORT & SYSTEM',
+      items: [
         { path: '/notifications', icon: Bell, label: 'Notifications', badge: 3 },
-        { path: '/ai-assistant', icon: Bot, label: 'AI Assistant' },
         { path: '/help', icon: HelpCircle, label: 'Help & RTS Services' },
-      ]
-    },
-    {
-      label: 'SYSTEM',
-      items: [
         { path: '/settings', icon: Settings, label: 'Settings' },
       ]
     }
   ],
   officer: [
     {
-      label: 'OVERVIEW',
+      label: 'SCRUTINY DESK',
       items: [
         { path: '/officer', icon: LayoutDashboard, label: 'Scrutiny Desk & Queue', badge: 5 },
         { path: '/officer/sla', icon: BarChart3, label: 'Statutory SLA Monitor' },
@@ -117,11 +121,11 @@ const NAV_GROUPS = {
       label: 'VERIFICATION',
       items: [
         { path: '/document-vault', icon: Vault, label: 'Document Verification' },
-        { path: '/inspector/workspace', icon: ClipboardList, label: 'Field Inspections' },
+        { path: '/inspector/workspace', icon: ClipboardList, label: 'Joint Field Audits' },
       ]
     },
     {
-      label: 'INTELLIGENCE',
+      label: 'STATE OVERSIGHT',
       items: [
         { path: '/department', icon: ShieldCheck, label: 'Department Analytics' },
         { path: '/policy', icon: Building2, label: 'State Industrial Radar' },
@@ -134,29 +138,29 @@ const NAV_GROUPS = {
       items: [
         { path: '/inspector', icon: LayoutDashboard, label: 'Inspector Dashboard' },
         { path: '/inspector/workspace', icon: ClipboardList, label: 'Inspection Workspace', badge: 3 },
-        { path: '/inspector/report', icon: FileText, label: 'Submit Inspection Report' },
+        { path: '/inspector/report', icon: FileText, label: 'Statutory Inspection Report' },
       ]
     },
     {
-      label: 'SYSTEM',
+      label: 'SUPPORT & SYSTEM',
       items: [
+        { path: '/help', icon: HelpCircle, label: 'Inspector SOPs & Guidelines' },
         { path: '/settings', icon: Settings, label: 'Settings' },
-        { path: '/help', icon: HelpCircle, label: 'Inspector SOPs & Help' },
       ]
     }
   ],
   department: [
     {
-      label: 'OBSERVATORY',
+      label: 'COMMAND & CONTROL',
       items: [
         { path: '/department', icon: LayoutDashboard, label: 'Department Command Center' },
-        { path: '/officer/sla', icon: BarChart3, label: 'SLA Compliance Monitor' },
+        { path: '/officer/sla', icon: BarChart3, label: 'SLA Escalation Radar' },
       ]
     },
     {
       label: 'OPERATIONS',
       items: [
-        { path: '/officer', icon: ClipboardList, label: 'Officer Scrutiny Desk' },
+        { path: '/officer', icon: ClipboardList, label: 'Officer Scrutiny Queue' },
         { path: '/inspector/workspace', icon: ShieldCheck, label: 'Field Audits' },
       ]
     },
@@ -170,14 +174,14 @@ const NAV_GROUPS = {
   ],
   policy: [
     {
-      label: 'STATE COMMAND',
+      label: 'STATE INDUSTRIAL RADAR',
       items: [
         { path: '/policy', icon: LayoutDashboard, label: 'Macro Industrial Dashboard' },
         { path: '/department', icon: Building2, label: 'Regional Department Radar' },
       ]
     },
     {
-      label: 'STATUTORY & REVENUE',
+      label: 'STATUTORY & FISCAL',
       items: [
         { path: '/incentives', icon: Zap, label: 'PSI 2024 Subsidies' },
         { path: '/officer/sla', icon: BarChart3, label: 'RTS Statutory Compliance' },
@@ -194,7 +198,7 @@ const NAV_GROUPS = {
       ]
     },
     {
-      label: 'SYSTEM',
+      label: 'CONFIGURATION',
       items: [
         { path: '/settings', icon: Settings, label: 'System Settings' },
         { path: '/help', icon: HelpCircle, label: 'Help & Knowledge Base' },
@@ -206,7 +210,7 @@ const NAV_GROUPS = {
 /* ============================================================
    LEFT SIDEBAR COMPONENT
    ============================================================ */
-export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle }) {
+export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOpen, onMobileClose }) {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -218,7 +222,7 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle }) {
   const navGroups = NAV_GROUPS[portal] || NAV_GROUPS.entrepreneur;
 
   return (
-    <aside className={`app-sidebar ${collapsed ? 'collapsed' : ''}`}>
+    <aside className={`app-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
       {/* 1. Header: Maharashtra Platform Logo */}
       <div className="sidebar-header">
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflow: 'hidden' }}>
@@ -414,7 +418,10 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle }) {
                 return (
                   <button
                     key={item.path}
-                    onClick={() => navigate(item.path)}
+                    onClick={() => {
+                      navigate(item.path);
+                      if (onMobileClose) onMobileClose();
+                    }}
                     className={`sidebar-item ${isActive ? 'active' : ''}`}
                     title={collapsed ? item.label : undefined}
                   >
@@ -470,25 +477,27 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle }) {
 /* ============================================================
    COMMAND PALETTE MODAL (Ctrl/Cmd + K)
    ============================================================ */
-export function CommandPalette({ open, onClose, onSelect }) {
+export function CommandPalette({ open, onClose }) {
   const navigate = useNavigate();
   const inputRef = useRef(null);
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(0);
 
   const COMMAND_ITEMS = [
-    { section: 'Projects', label: 'GreenChem Chemical Manufacturing Plant', sub: 'Nagpur MIDC • 92/100 Health', icon: Building2, path: '/dashboard' },
-    { section: 'Projects', label: 'Sahyadri Battery Gigafactory', sub: 'MIDC Chakan Phase II, Pune • Active', icon: Building2, path: '/dashboard' },
-    { section: 'Approvals', label: 'Approval Navigator (Dependency DAG)', sub: '14 statutory clearances • Critical path solver', icon: GitBranch, path: '/approval-navigator' },
-    { section: 'Approvals', label: 'MPCB Consent to Establish (CTE)', sub: 'Air & Water Act Sec 25 • Statutory 45d SLA', icon: FileCheck, path: '/approval-navigator' },
-    { section: 'Approvals', label: 'DISH Factory Building Plan Approval', sub: 'Structural stability & fire setbacks', icon: ShieldCheck, path: '/approval-navigator' },
-    { section: 'Documents', label: 'Document Intelligence & Vector OCR Vault', sub: 'Single dossier upload & discrepancy scan', icon: Vault, path: '/document-vault' },
-    { section: 'Operations', label: 'Applications Workspace', sub: 'Active scrutiny queue and officer notes', icon: FileText, path: '/applications' },
-    { section: 'Operations', label: 'Field Safety Inspections', sub: 'GPS geotagged checklist & evidence', icon: Eye, path: '/inspections' },
-    { section: 'Operations', label: 'Compliance & Renewals Center', sub: 'RTS Act timelines & annual filings', icon: ShieldCheck, path: '/compliance' },
-    { section: 'Support', label: 'Maharashtra Package Scheme of Incentives (PSI 2024)', sub: '100% stamp duty waiver & power rebate', icon: Zap, path: '/incentives' },
-    { section: 'AI Assistant', label: 'Ask AI Regulatory Copilot', sub: 'Grounded Maharashtra Act & Gazette citations', icon: Bot, path: '/ai-assistant' },
-    { section: 'Settings', label: 'System Configuration & SLA Rules', sub: 'Workflow builder & notification rules', icon: Settings, path: '/settings' },
+    { section: 'Projects', label: 'GreenChem Chemical Plant (Phase 1)', sub: 'Nagpur MIDC • 92/100 Health', icon: Building2, path: '/dashboard' },
+    { section: 'Projects', label: 'All Projects Hub', sub: 'Manage factory units and expansion phases', icon: FolderOpen, path: '/projects' },
+    { section: 'Approvals', label: 'Approval Navigator (Dependency DAG)', sub: 'Sequential statutory roadmap & critical paths', icon: GitBranch, path: '/approval-navigator' },
+    { section: 'Approvals', label: 'MPCB Consent to Establish (CTE)', sub: 'Zero Liquid Discharge Red Category unit', icon: FileCheck, path: '/approval-navigator' },
+    { section: 'Approvals', label: 'DISH Factory Building Plan Approval', sub: 'Structural safety & fire setbacks', icon: ShieldCheck, path: '/approval-navigator' },
+    { section: 'Operations', label: 'Applications Workspace Register', sub: 'Track all statutory filings and queries', icon: FileText, path: '/applications' },
+    { section: 'Operations', label: 'Single-Window Document Vault', sub: 'Pre-verified dossiers & DigiLocker gateway', icon: Vault, path: '/document-vault' },
+    { section: 'Operations', label: 'Compliance & Licences Hub', sub: 'Statutory returns & 90-day renewal radar', icon: ShieldCheck, path: '/compliance' },
+    { section: 'Operations', label: 'Joint Field Safety Inspections', sub: 'Consolidated inspection schedule & audit records', icon: ClipboardList, path: '/inspections' },
+    { section: 'Fiscal & Statutory', label: 'Incentives & Schemes (PSI 2024)', sub: 'Capital subsidies & stamp duty waivers', icon: Zap, path: '/incentives' },
+    { section: 'Fiscal & Statutory', label: 'Grievances & RTS Appeals', sub: 'Maharashtra Right to Services statutory appeals', icon: AlertCircle, path: '/grievances' },
+    { section: 'System', label: 'Notifications & Statutory Alerts', sub: 'Real-time countdowns & clearance notices', icon: Bell, path: '/notifications' },
+    { section: 'System', label: 'Help & RTS Services Center', sub: 'Gazette citations & support concierge', icon: HelpCircle, path: '/help' },
+    { section: 'System', label: 'Account & DSC Settings', sub: 'Digital Signature & security credentials', icon: Settings, path: '/settings' },
   ];
 
   const filtered = COMMAND_ITEMS.filter((item) =>
@@ -541,7 +550,7 @@ export function CommandPalette({ open, onClose, onSelect }) {
           <input
             ref={inputRef}
             className="command-input"
-            placeholder="Search projects, approvals, documents, regulations, or quick actions..."
+            placeholder="Search approvals, documents, regulations, or quick actions..."
             value={query}
             onChange={(e) => { setQuery(e.target.value); setSelected(0); }}
             onKeyDown={handleKeyDown}
@@ -716,7 +725,7 @@ export function NotificationDrawer({ open, onClose }) {
 }
 
 /* ============================================================
-   TOP NAVIGATION BAR (72px, Fixed, Pure Enterprise Light)
+   TOP NAVIGATION BAR
    ============================================================ */
 export function TopNav({
   breadcrumbs = [],
@@ -725,25 +734,59 @@ export function TopNav({
   onWhatIfOpen,
   portal = 'entrepreneur',
   onPortalChange,
-  onQuickAction
+  onMobileMenuToggle
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
 
   const activeRoleConfig = PORTAL_ROLES.find((r) => r.role === portal) || PORTAL_ROLES[0];
   const unreadCount = MOCK_NOTIFICATIONS.filter((n) => !n.read).length;
 
+  // Derive dynamic breadcrumbs if none provided
+  const displayCrumbs = breadcrumbs.length > 0 ? breadcrumbs : (() => {
+    const path = location.pathname;
+    if (path === '/dashboard') return ['Dashboard'];
+    if (path === '/projects') return ['Projects Hub'];
+    if (path === '/approval-navigator') return ['Approvals', 'Approval Navigator'];
+    if (path === '/document-vault') return ['Operations', 'Document Vault'];
+    if (path === '/applications') return ['Operations', 'Applications Register'];
+    if (path === '/compliance') return ['Operations', 'Compliance & Licences'];
+    if (path === '/inspections') return ['Operations', 'Joint Inspections'];
+    if (path === '/incentives') return ['Schemes', 'Incentives & Subsidies'];
+    if (path === '/grievances') return ['Support', 'Grievances & Appeals'];
+    if (path === '/notifications') return ['System', 'Notifications'];
+    if (path === '/settings') return ['System', 'Settings'];
+    if (path === '/help') return ['Support', 'Help & RTS Services'];
+    if (path.startsWith('/officer')) return ['Officer Desk', 'Scrutiny Queue'];
+    if (path.startsWith('/inspector')) return ['Inspector Desk', 'Field Workspace'];
+    if (path.startsWith('/department')) return ['State Oversight', 'Department Command'];
+    if (path.startsWith('/policy')) return ['State Command', 'Policy Analytics'];
+    if (path.startsWith('/admin')) return ['Administration', 'System Admin'];
+    return ['Portal'];
+  })();
+
   return (
     <header className="app-topbar">
+      {/* Mobile Hamburger Menu Toggle */}
+      <button
+        className="btn btn-ghost btn-icon btn-sm mobile-menu-btn"
+        onClick={onMobileMenuToggle}
+        title="Toggle Navigation Menu"
+        style={{ display: 'none', marginRight: '6px', flexShrink: 0 }}
+      >
+        <Menu size={18} />
+      </button>
+
       {/* 1. Left Breadcrumb Trail */}
       <nav className="topbar-breadcrumb">
         <span style={{ color: 'var(--color-text-tertiary)' }}>Projects</span>
         <span className="topbar-breadcrumb-sep">/</span>
         <span style={{ color: 'var(--color-text-secondary)', fontWeight: 500 }}>GreenChem Plant</span>
-        {breadcrumbs.map((crumb, i) => (
+        {displayCrumbs.map((crumb, i) => (
           <React.Fragment key={i}>
             <span className="topbar-breadcrumb-sep">/</span>
-            <span className={i === breadcrumbs.length - 1 ? 'topbar-breadcrumb-current' : ''}>
+            <span className={i === displayCrumbs.length - 1 ? 'topbar-breadcrumb-current' : ''}>
               {crumb}
             </span>
           </React.Fragment>
@@ -751,15 +794,15 @@ export function TopNav({
       </nav>
 
       {/* 2. Center: Command Palette Trigger */}
-      <button className="topbar-search" onClick={onCommandOpen} style={{ width: '380px' }}>
+      <button className="topbar-search" onClick={onCommandOpen} style={{ width: '360px' }}>
         <Search size={15} strokeWidth={1.75} />
-        <span>Search approvals, documents, departments, regulations...</span>
+        <span>Search approvals, documents, regulations...</span>
         <span className="topbar-kbd">Ctrl K</span>
       </button>
 
-      {/* 3. Right: Quick Actions, Notifications & Profile Menu */}
-      <div className="topbar-actions" style={{ position: 'relative' }}>
-        {/* Notifications Bell Button */}
+      {/* 3. Right: What-If, Notifications & Profile Menu */}
+      <div className="topbar-actions" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '10px' }}>
+        {/* Notifications Bell */}
         <button className="topbar-icon-btn" onClick={onNotifOpen} title="Notifications">
           <Bell size={18} strokeWidth={1.75} />
           {unreadCount > 0 && <span className="topbar-notif-badge" />}
@@ -786,7 +829,7 @@ export function TopNav({
           <span>What-If Simulator</span>
         </button>
 
-        {/* Persona Selector Badge & Role Switcher Menu */}
+        {/* User Profile Badge & Menu */}
         <div style={{ position: 'relative' }}>
           <div
             onClick={() => setProfileMenuOpen(!profileMenuOpen)}
@@ -801,17 +844,17 @@ export function TopNav({
               backgroundColor: '#F8FAFC',
               transition: 'background-color 150ms ease'
             }}
-            title="Click to switch persona or manage account"
+            title="User Account & Settings"
           >
-            <div className="sidebar-avatar" style={{ width: 32, height: 32, fontSize: 12, backgroundColor: '#2563EB', color: '#fff', fontWeight: 600 }}>
+            <div className="sidebar-avatar" style={{ width: 30, height: 30, fontSize: 11, backgroundColor: '#2563EB', color: '#fff', fontWeight: 600 }}>
               {activeRoleConfig.avatar}
             </div>
             <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
               <span style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-primary)', lineHeight: 1.1 }}>
-                {activeRoleConfig.title.split(' ')[0]}
+                {activeRoleConfig.title}
               </span>
               <span style={{ fontSize: '10px', color: 'var(--color-text-secondary)', fontFamily: 'var(--font-mono)' }}>
-                {activeRoleConfig.label.split('/')[0]}
+                {activeRoleConfig.label}
               </span>
             </div>
             <ChevronDown size={13} color="var(--color-text-secondary)" />
@@ -824,67 +867,83 @@ export function TopNav({
                 top: '100%',
                 right: 0,
                 marginTop: '6px',
-                width: '320px',
+                width: '280px',
                 backgroundColor: '#FFFFFF',
                 border: '1px solid var(--color-border-strong)',
                 borderRadius: '12px',
                 boxShadow: 'var(--shadow-xl)',
                 zIndex: 300,
-                padding: '6px'
+                padding: '8px'
               }}
             >
-              <div style={{ padding: '8px 12px', borderBottom: '1px solid var(--color-border)' }}>
+              <div style={{ padding: '8px 10px', borderBottom: '1px solid var(--color-border)' }}>
                 <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--color-text-primary)' }}>
                   {activeRoleConfig.title}
                 </div>
-                <div style={{ fontSize: '11px', color: 'var(--color-text-secondary)' }}>
+                <div style={{ fontSize: '11px', color: 'var(--color-text-secondary)', marginTop: 2 }}>
+                  {activeRoleConfig.roleTitle}
+                </div>
+                <div style={{ fontSize: '10px', color: 'var(--color-text-tertiary)', marginTop: 2, fontFamily: 'var(--font-mono)' }}>
                   {activeRoleConfig.sub}
                 </div>
               </div>
 
-              <div style={{ padding: '8px 12px 4px', fontSize: '10px', fontWeight: 700, color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
-                SWITCH PORTAL ROLE (1-CLICK DEMO)
-              </div>
-
-              {PORTAL_ROLES.map((roleItem) => (
-                <div
-                  key={roleItem.role}
-                  onClick={() => {
-                    if (onPortalChange) onPortalChange(roleItem.role);
-                    navigate(roleItem.defaultPath);
-                    setProfileMenuOpen(false);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    padding: '8px 12px',
-                    borderRadius: '8px',
-                    cursor: 'pointer',
-                    backgroundColor: portal === roleItem.role ? 'var(--color-accent-light)' : 'transparent',
-                    marginBottom: '2px'
-                  }}
-                >
-                  <div>
-                    <div style={{ fontSize: '12px', fontWeight: portal === roleItem.role ? 700 : 500, color: portal === roleItem.role ? 'var(--color-accent)' : 'var(--color-text-primary)' }}>
-                      {roleItem.label}
-                    </div>
-                  </div>
-                  {portal === roleItem.role && <Check size={14} color="var(--color-accent)" />}
-                </div>
-              ))}
-
-              <div style={{ borderTop: '1px solid var(--color-border)', marginTop: '6px', paddingTop: '6px' }}>
+              <div style={{ padding: '6px 0' }}>
                 <div
                   onClick={() => { navigate('/settings'); setProfileMenuOpen(false); }}
-                  style={{ padding: '8px 10px', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', color: 'var(--color-text-primary)', display: 'flex', alignItems: 'center', gap: '8px' }}
+                  style={{
+                    padding: '8px 10px',
+                    borderRadius: '6px',
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    color: 'var(--color-text-primary)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    transition: 'background-color 150ms ease'
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--color-surface-2)'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                 >
-                  <Settings size={14} />
-                  <span>Account & Notification Settings</span>
+                  <Settings size={14} color="#64748B" />
+                  <span>Account & DSC Credentials</span>
                 </div>
                 <div
+                  onClick={() => { navigate('/help'); setProfileMenuOpen(false); }}
+                  style={{
+                    padding: '8px 10px',
+                    borderRadius: '6px',
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    color: 'var(--color-text-primary)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    transition: 'background-color 150ms ease'
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'var(--color-surface-2)'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
+                >
+                  <HelpCircle size={14} color="#64748B" />
+                  <span>RTS Act 2015 FAQ & Guidelines</span>
+                </div>
+              </div>
+
+              <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '6px' }}>
+                <div
                   onClick={() => { navigate('/'); setProfileMenuOpen(false); }}
-                  style={{ padding: '8px 10px', borderRadius: '6px', cursor: 'pointer', fontSize: '12px', color: 'var(--color-danger)', display: 'flex', alignItems: 'center', gap: '8px' }}
+                  style={{
+                    padding: '8px 10px',
+                    borderRadius: '6px',
+                    cursor: 'pointer',
+                    fontSize: '12px',
+                    color: 'var(--color-danger)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px'
+                  }}
+                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = '#FEF2F2'}
+                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'transparent'}
                 >
                   <LogOut size={14} />
                   <span>Sign Out of Platform</span>
@@ -899,15 +958,134 @@ export function TopNav({
 }
 
 /* ============================================================
+   SIH 2026 LIVE DEMO PERSONA DOCK
+   Discrete bottom-docked switcher for judges & presentations
+   ============================================================ */
+export function SIHDemoDock({ currentPortal = 'entrepreneur', onPortalChange }) {
+  const navigate = useNavigate();
+  const [minimized, setMinimized] = useState(false);
+
+  const handleRoleSwitch = (roleItem) => {
+    if (onPortalChange) onPortalChange(roleItem.role);
+    navigate(roleItem.defaultPath);
+  };
+
+  return (
+    <div
+      style={{
+        position: 'fixed',
+        bottom: '16px',
+        left: '50%',
+        transform: 'translateX(-50%)',
+        zIndex: 999,
+        display: 'flex',
+        alignItems: 'center',
+        gap: '8px',
+        backgroundColor: '#0F172A',
+        color: '#FFFFFF',
+        borderRadius: '12px',
+        padding: minimized ? '6px 14px' : '6px 10px',
+        boxShadow: '0 10px 30px rgba(0, 0, 0, 0.35)',
+        border: '1px solid #334155',
+        transition: 'all 200ms ease'
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <span
+          style={{
+            fontSize: '10px',
+            fontWeight: 700,
+            fontFamily: 'var(--font-mono)',
+            color: '#10B981',
+            letterSpacing: '0.04em',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px'
+          }}
+        >
+          <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#10B981', display: 'inline-block' }} />
+          SIH DEMO DOCK
+        </span>
+
+        {minimized && (
+          <span style={{ fontSize: '11px', color: '#94A3B8' }}>
+            Active: <strong style={{ color: '#FFFFFF' }}>{PORTAL_ROLES.find(r => r.role === currentPortal)?.label}</strong>
+          </span>
+        )}
+      </div>
+
+      {!minimized && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginLeft: '6px' }}>
+          {PORTAL_ROLES.map((r) => {
+            const isActive = currentPortal === r.role;
+            return (
+              <button
+                key={r.role}
+                onClick={() => handleRoleSwitch(r)}
+                style={{
+                  padding: '4px 9px',
+                  borderRadius: '6px',
+                  border: 'none',
+                  backgroundColor: isActive ? '#2563EB' : 'transparent',
+                  color: isActive ? '#FFFFFF' : '#94A3B8',
+                  fontSize: '11px',
+                  fontWeight: isActive ? 600 : 500,
+                  cursor: 'pointer',
+                  transition: 'all 150ms ease',
+                  whiteSpace: 'nowrap'
+                }}
+                onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.color = '#FFFFFF'; }}
+                onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.color = '#94A3B8'; }}
+              >
+                {r.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <button
+        onClick={() => setMinimized(!minimized)}
+        style={{
+          background: 'none',
+          border: 'none',
+          color: '#94A3B8',
+          cursor: 'pointer',
+          padding: '2px 4px',
+          display: 'flex',
+          alignItems: 'center',
+          marginLeft: '4px'
+        }}
+        title={minimized ? 'Expand SIH Demo Dock' : 'Minimize Demo Dock'}
+      >
+        {minimized ? <Maximize2 size={12} /> : <Minimize2 size={12} />}
+      </button>
+    </div>
+  );
+}
+
+/* ============================================================
    MASTER AUTHENTICATED APPLICATION SHELL
    ============================================================ */
 export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', onPortalChange }) {
-  const navigate = useNavigate();
-  const [collapsed, setCollapsed] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => typeof window !== 'undefined' ? window.innerWidth < 1024 : false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [commandOpen, setCommandOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
   const [whatIfOpen, setWhatIfOpen] = useState(false);
-  const [activeModal, setActiveModal] = useState(null); // 'NEW_PROJECT' | 'UPLOAD_DOC' | 'SCHEDULE_INSP'
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 1024) {
+        setCollapsed(true);
+      }
+      if (window.innerWidth >= 768) {
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
 
   useEffect(() => {
     const handler = (e) => {
@@ -926,12 +1104,26 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
 
   return (
     <div className="app-shell blueprint-bg">
+      {/* Mobile Sidebar Backdrop Overlay */}
+      {mobileOpen && (
+        <div
+          className="drawer-overlay"
+          style={{ zIndex: 240, position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.5)' }}
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+
       {/* Persistent Left Sidebar */}
-      <Sidebar portal={portal} collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
+      <Sidebar
+        portal={portal}
+        collapsed={collapsed}
+        onToggle={() => setCollapsed((c) => !c)}
+        mobileOpen={mobileOpen}
+        onMobileClose={() => setMobileOpen(false)}
+      />
 
       {/* Main Workspace */}
       <div className={`app-main ${collapsed ? 'sidebar-collapsed' : ''}`}>
-        
         {/* Top Navigation */}
         <TopNav
           breadcrumbs={breadcrumbs}
@@ -940,9 +1132,8 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
           onWhatIfOpen={() => setWhatIfOpen(true)}
           portal={portal}
           onPortalChange={onPortalChange}
-          onQuickAction={(action) => setActiveModal(action)}
+          onMobileMenuToggle={() => setMobileOpen(prev => !prev)}
         />
-
 
         {/* Content Workspace */}
         <main className="app-content page-enter">
@@ -962,62 +1153,8 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
       {/* AI What-If Regulatory Simulator Modal */}
       <WhatIfSimulatorModal isOpen={whatIfOpen} onClose={() => setWhatIfOpen(false)} />
 
-      {/* Quick Action Modal Container */}
-      <Modal
-        isOpen={!!activeModal}
-        onClose={() => setActiveModal(null)}
-        title={
-          activeModal === 'NEW_PROJECT'
-            ? 'Create New Industrial Project'
-            : activeModal === 'UPLOAD_DOC'
-            ? 'Upload Document to Vault'
-            : 'Schedule Joint Safety Inspection'
-        }
-        subtitle={
-          activeModal === 'NEW_PROJECT'
-            ? 'Define sector, plot size and investment to synthesize your statutory clearance path.'
-            : activeModal === 'UPLOAD_DOC'
-            ? 'Uploaded files run through automated AI OCR pre-scrutiny before officer review.'
-            : 'Book on-site inspection with MPCB, DISH and Fire Services.'
-        }
-        footer={
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button onClick={() => setActiveModal(null)} className="btn btn-secondary btn-sm">
-              Cancel
-            </button>
-            <button
-              onClick={() => {
-                alert('Action executed successfully.');
-                setActiveModal(null);
-              }}
-              className="btn btn-primary btn-sm"
-            >
-              Confirm & Submit
-            </button>
-          </div>
-        }
-      >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <div className="form-group">
-            <label className="form-label">Project / Action Title</label>
-            <input
-              type="text"
-              className="form-input"
-              placeholder="e.g. GreenChem Phase 2 Expansion"
-              defaultValue="GreenChem Phase 2 Expansion"
-            />
-          </div>
-          <div className="form-group">
-            <label className="form-label">Industrial Area / MIDC Complex</label>
-            <input
-              type="text"
-              className="form-input"
-              placeholder="e.g. Nagpur MIDC Butibori"
-              defaultValue="Nagpur MIDC Butibori, Plot C-14"
-            />
-          </div>
-        </div>
-      </Modal>
+      {/* Dedicated SIH 2026 Live Demo Persona Dock */}
+      <SIHDemoDock currentPortal={portal} onPortalChange={onPortalChange} />
     </div>
   );
 }

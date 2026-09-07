@@ -1,4 +1,4 @@
-﻿/* ============================================================
+/* ============================================================
    INDUSTRIAL APPROVAL PLATFORM — DESIGN SYSTEM v1.0
    Enterprise Cinematic + Industrial Blueprint
    ============================================================ */
@@ -906,6 +906,18 @@ ul, ol {
   color: var(--color-accent);
 }
 .chip-review .chip-dot { background: var(--color-accent); }
+
+.chip-query {
+  background: var(--color-warning-light);
+  color: var(--color-warning);
+}
+.chip-query .chip-dot { background: var(--color-warning); }
+
+.chip-sla-breach {
+  background: var(--color-danger-light);
+  color: var(--color-danger);
+}
+.chip-sla-breach .chip-dot { background: var(--color-danger); }
 
 .chip-rejected {
   background: var(--color-danger-light);
@@ -1910,7 +1922,50 @@ ul, ol {
 .mono { font-family: var(--font-mono); }
 
 /* ============================================================
-   RESPONSIVE BREAKPOINTS
+   ACCESSIBILITY & FOCUS VISIBILITY (WCAG 2.1 AA)
+   ============================================================ */
+:focus-visible {
+  outline: 2px solid var(--color-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* Tactile button active states */
+.btn:active, button:active {
+  transform: scale(0.98);
+  transition: transform 80ms ease;
+}
+
+/* Skeleton Loading Shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* Real-time Gateway Heartbeat Pulse */
+@keyframes livePulse {
+  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #10B981;
+  display: inline-block;
+  animation: livePulse 2s infinite;
+}
+
+/* ============================================================
+   RESPONSIVE BREAKPOINTS (Desktop, Tablet, Mobile)
    ============================================================ */
 @media (max-width: 1280px) {
   .app-content {
@@ -1946,23 +2001,70 @@ ul, ol {
 }
 
 @media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex !important;
+  }
   .app-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 250;
+    width: 260px !important;
     transform: translateX(-100%);
-    width: var(--sidebar-width);
+    transition: transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 8px 0 24px rgba(0, 0, 0, 0.15);
   }
   .app-sidebar.mobile-open {
-    transform: translateX(0);
+    transform: translateX(0) !important;
+  }
+  .app-sidebar.mobile-open .sidebar-logo-text,
+  .app-sidebar.mobile-open .sidebar-group-label,
+  .app-sidebar.mobile-open .sidebar-item-badge,
+  .app-sidebar.mobile-open .sidebar-user-info {
+    display: block !important;
+  }
+  .app-sidebar.mobile-open .sidebar-item {
+    justify-content: flex-start !important;
+    padding: var(--space-2) var(--space-3) !important;
   }
   .app-main {
-    margin-left: 0;
+    margin-left: 0 !important;
+    max-width: 100vw !important;
   }
-  .grid-2, .grid-3 {
-    grid-template-columns: 1fr;
+  .app-topbar {
+    padding: 0 12px;
+    height: 60px;
+  }
+  .topbar-breadcrumb {
+    display: none; /* Hide deep breadcrumb hierarchy on mobile phones */
+  }
+  .topbar-search {
+    width: 100% !important;
+    max-width: 200px;
+    font-size: 11px;
+    padding: 0 10px;
+  }
+  .topbar-kbd {
+    display: none;
+  }
+  .app-content {
+    padding: 16px 12px !important;
+  }
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr !important;
   }
   .page-title-lg {
-    font-size: 28px;
+    font-size: 24px !important;
   }
   .drawer {
-    width: 100%;
+    width: 100% !important;
+    max-width: 100vw !important;
+  }
+  .modal {
+    width: 96vw !important;
+    max-width: 96vw !important;
+    margin: 10px auto;
   }
 }
+

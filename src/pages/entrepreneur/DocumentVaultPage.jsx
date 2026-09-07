@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Vault,
@@ -17,17 +17,18 @@ import {
   FileText,
   Layers,
   ArrowRight,
-  Check
+  Check,
+  Share2,
+  Info
 } from 'lucide-react';
 import AppShell from '../../components/layout/AppShell';
 import PageContainer from '../../components/layout/PageContainer';
 import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
-import RightContextDrawer from '../../components/ui/RightContextDrawer';
 
 const DOC_CATEGORIES = [
   { id: 'all', label: 'All Documents', count: 18 },
-  { id: 'identity', label: 'Identity & Entity', count: 4 },
+  { id: 'identity', label: 'Identity & Legal', count: 4 },
   { id: 'land', label: 'Land & Site (MIDC)', count: 3 },
   { id: 'env', label: 'Pollution (MPCB)', count: 4 },
   { id: 'factory', label: 'Factory Plans (DISH)', count: 3 },
@@ -122,91 +123,206 @@ export default function DocumentVaultPage(props) {
   const [selectedDoc, setSelectedDoc] = useState(VAULT_DOCUMENTS[1]); // Default to ZLD doc
   const [searchQuery, setSearchQuery] = useState('');
   const [scanning, setScanning] = useState(false);
+  const [feedbackToast, setFeedbackToast] = useState(null);
+
+  const showToast = (msg) => {
+    setFeedbackToast(msg);
+    setTimeout(() => setFeedbackToast(null), 3000);
+  };
 
   const handleUploadSim = () => {
     setScanning(true);
     setTimeout(() => {
       setScanning(false);
-      alert('Document scanned & verified with 99.4% confidence! Auto-populated to MPCB & DISH dossiers.');
-    }, 1800);
+      showToast('Document pre-scanned & verified with 99.4% confidence. Auto-populated to MPCB and DISH dossiers.');
+    }, 1400);
   };
 
   const filteredDocs = VAULT_DOCUMENTS.filter((d) => {
     const matchesCat = activeCategory === 'all' ? true : d.category === activeCategory;
-    const matchesSearch = d.name.toLowerCase().includes(searchQuery.toLowerCase()) || d.id.toLowerCase().includes(searchQuery.toLowerCase());
+    const matchesSearch =
+      d.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      d.id.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCat && matchesSearch;
   });
 
   return (
-    <AppShell breadcrumbs={['Dashboard', 'Document Vault']} portal="entrepreneur" {...props}>
+    <AppShell breadcrumbs={['Project Command', 'Document Vault']} portal="entrepreneur" {...props}>
       <PageContainer>
-        
-                {/* STREAMLINED HEADER */}
+        {/* TOAST NOTIFICATION */}
+        {feedbackToast && (
+          <div
+            style={{
+              position: 'fixed',
+              top: '80px',
+              right: '24px',
+              backgroundColor: '#0F172A',
+              color: '#FFFFFF',
+              padding: '12px 20px',
+              borderRadius: '8px',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
+              zIndex: 9999,
+              fontSize: '13px',
+              fontWeight: 500,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
+            <CheckCircle2 size={16} color="#16A34A" />
+            <span>{feedbackToast}</span>
+          </div>
+        )}
+
+        {/* HEADER */}
         <PageHeader
-          badge="TAMPER-PROOF DOCUMENT REPOSITORY"
+          badge="TAMPER-PROOF REPOSITORY & DIGILOCKER GATEWAY"
           title="Single-Window Document Vault"
-          description="Upload your land, architectural and environmental dossiers once. Documents are verified by automated pre-scrutiny and shared across all state departments."
+          description="Upload engineering drawings, land titles, and environmental assessments once. Pre-verified through automated OCR and securely shared across Maharashtra statutory departments."
           primaryAction={{
-            label: 'Upload New Document',
+            label: 'Upload New Dossier',
             icon: UploadCloud,
             onClick: handleUploadSim
           }}
         />
 
-        {/* DRAG AND DROP ANIMATED UPLOAD ZONE */}
+        {/* STATUTORY SUMMARY STRIP */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '20px' }}>
+          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
+            <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>TOTAL DOSSIERS</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#0F172A', fontFamily: 'var(--font-mono)', marginTop: 4 }}>18 Files</div>
+            <div style={{ fontSize: '11px', color: '#64748B', marginTop: 2 }}>Shared with 6 Departments</div>
+          </div>
+          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
+            <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>PRE-SCRUTINY VERIFIED</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)', marginTop: 4 }}>15 Verified</div>
+            <div style={{ fontSize: '11px', color: '#16A34A', marginTop: 2 }}>Avg. 98.4% OCR Confidence</div>
+          </div>
+          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
+            <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>UNDER SCRUTINY</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)', marginTop: 4 }}>2 In Review</div>
+            <div style={{ fontSize: '11px', color: '#2563EB', marginTop: 2 }}>DISH & MSEDCL Technical Desk</div>
+          </div>
+          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
+            <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>ACTION REQUIRED</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#EA580C', fontFamily: 'var(--font-mono)', marginTop: 4 }}>1 Query Pending</div>
+            <div style={{ fontSize: '11px', color: '#EA580C', marginTop: 2 }}>RO Mass Balance Clarification</div>
+          </div>
+        </div>
+
+        {/* STREAMLINED UPLOAD DROPZONE */}
         <div
           onClick={handleUploadSim}
           style={{
             backgroundColor: '#FFFFFF',
-            border: '2px dashed #2563EB',
-            borderRadius: '16px',
-            padding: '36px 24px',
+            border: '2px dashed #3B82F6',
+            borderRadius: '14px',
+            padding: '24px 20px',
             textAlign: 'center',
             cursor: 'pointer',
-            boxShadow: '0 2px 8px rgba(37, 99, 235, 0.05)',
+            boxShadow: '0 1px 4px rgba(37, 99, 235, 0.04)',
+            marginBottom: '20px',
             position: 'relative',
-            overflow: 'hidden'
+            overflow: 'hidden',
+            transition: 'border-color 150ms ease'
           }}
         >
           {scanning && <div className="scanning-laser" />}
-          <div style={{ maxWidth: '520px', margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
-            <div style={{ width: 52, height: 52, borderRadius: 12, backgroundColor: '#EFF6FF', color: '#2563EB', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <UploadCloud size={28} />
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <div
+              style={{
+                width: 44,
+                height: 44,
+                borderRadius: 10,
+                backgroundColor: '#EFF6FF',
+                color: '#2563EB',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexShrink: 0
+              }}
+            >
+              <UploadCloud size={24} />
             </div>
-            <h3 style={{ fontSize: '18px', fontWeight: 600, color: '#0F172A' }}>
-              {scanning ? 'Running AI Laser OCR Pre-Scrutiny...' : 'Drag and Drop Engineering PDFs or Drawings Here'}
-            </h3>
-            <p style={{ fontSize: '13px', color: '#64748B', lineHeight: 1.5 }}>
-              The platform automatically extracts Survey Numbers, ZLD capacities, and Power SLDs, verifying them against Maharashtra GIS databases before officer submission.
-            </p>
-            <span style={{ fontSize: '11px', color: '#2563EB', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
-              Supports PDF, DWG, DXF, TIFF up to 50MB
-            </span>
+            <div style={{ textAlign: 'left' }}>
+              <div style={{ fontSize: '14px', fontWeight: 600, color: '#0F172A' }}>
+                {scanning ? 'Running Automated AI Pre-Scrutiny Extraction...' : 'Upload Engineering Drawings or Statutory Proofs'}
+              </div>
+              <div style={{ fontSize: '12px', color: '#64748B', marginTop: 2 }}>
+                Auto-extracts Survey Numbers, Effluent Parameters, and Feeder SLDs. Supports PDF, DWG, DXF up to 50MB.
+              </div>
+            </div>
+            <button className="btn btn-secondary btn-sm" style={{ pointerEvents: 'none', marginLeft: 'auto' }}>
+              Browse Files
+            </button>
           </div>
         </div>
 
-        {/* TWO-COLUMN WORKSPACE: LEFT CATEGORIES & TABLE, RIGHT VALIDATION PANEL */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: '24px', alignItems: 'start', minWidth: 0 }}>
-          
-          {/* LEFT: DOCUMENTS LIST */}
-          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '20px', display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0, overflow: 'hidden' }}>
-            
+        {/* WORKSPACE: LEFT LIST & RIGHT DETAIL INSPECTOR */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))',
+            gap: '24px',
+            alignItems: 'start',
+            minWidth: 0
+          }}
+        >
+          {/* LEFT: CATEGORIES & DOCUMENT LIST */}
+          <div
+            style={{
+              backgroundColor: '#FFFFFF',
+              border: '1px solid #E2E8F0',
+              borderRadius: '16px',
+              padding: '20px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px',
+              minWidth: 0
+            }}
+          >
+            {/* Search & Filter Row */}
+            <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flexWrap: 'wrap' }}>
+              <div style={{ position: 'relative', flex: 1, minWidth: '180px' }}>
+                <Search
+                  size={14}
+                  color="#94A3B8"
+                  style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)' }}
+                />
+                <input
+                  type="text"
+                  placeholder="Search dossiers by name or ID..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  style={{
+                    width: '100%',
+                    padding: '8px 12px 8px 32px',
+                    borderRadius: '8px',
+                    border: '1px solid #CBD5E1',
+                    fontSize: '12px',
+                    boxSizing: 'border-box'
+                  }}
+                />
+              </div>
+            </div>
+
             {/* Category Filter Pills */}
-            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', paddingBottom: '4px' }}>
+            <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
               {DOC_CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
                   onClick={() => setActiveCategory(cat.id)}
                   style={{
-                    padding: '6px 12px',
+                    padding: '5px 10px',
                     borderRadius: '6px',
-                    border: 'none',
-                    backgroundColor: activeCategory === cat.id ? '#2563EB' : '#F1F5F9',
+                    border: activeCategory === cat.id ? '1px solid #2563EB' : '1px solid #E2E8F0',
+                    backgroundColor: activeCategory === cat.id ? '#2563EB' : '#F8FAFC',
                     color: activeCategory === cat.id ? '#FFFFFF' : '#475569',
-                    fontSize: '12px',
+                    fontSize: '11px',
                     fontWeight: 600,
                     cursor: 'pointer',
-                    whiteSpace: 'nowrap'
+                    whiteSpace: 'nowrap',
+                    transition: 'all 150ms ease'
                   }}
                 >
                   {cat.label} ({cat.count})
@@ -214,10 +330,12 @@ export default function DocumentVaultPage(props) {
               ))}
             </div>
 
-            {/* Document List */}
+            {/* Document List Items */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {filteredDocs.map((doc) => {
                 const isSelected = selectedDoc?.id === doc.id;
+                const isVerified = doc.status === 'verified';
+
                 return (
                   <div
                     key={doc.id}
@@ -232,17 +350,27 @@ export default function DocumentVaultPage(props) {
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       gap: '12px',
+                      boxShadow: isSelected ? '0 2px 8px rgba(37, 99, 235, 0.06)' : 'none',
                       transition: 'all 150ms ease'
                     }}
                   >
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
-                        <span style={{ fontSize: '10px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
                           {doc.id}
                         </span>
                         <StatusChip status={doc.status} size="sm" />
                       </div>
-                      <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <div
+                        style={{
+                          fontSize: '13px',
+                          fontWeight: 600,
+                          color: '#0F172A',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis'
+                        }}
+                      >
                         {doc.name}
                       </div>
                       <div style={{ fontSize: '11px', color: '#64748B', marginTop: '2px' }}>
@@ -251,8 +379,15 @@ export default function DocumentVaultPage(props) {
                     </div>
 
                     <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: '11px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)' }}>
-                        {doc.confidence} AI Score
+                      <div
+                        style={{
+                          fontSize: '11px',
+                          fontWeight: 700,
+                          color: isVerified ? '#16A34A' : '#2563EB',
+                          fontFamily: 'var(--font-mono)'
+                        }}
+                      >
+                        {doc.confidence} OCR
                       </div>
                       <div style={{ fontSize: '10px', color: '#94A3B8', marginTop: '2px' }}>
                         {doc.fileSize}
@@ -264,38 +399,71 @@ export default function DocumentVaultPage(props) {
             </div>
           </div>
 
-          {/* RIGHT: LIVE AI VALIDATION & EXTRACTION PANEL */}
+          {/* RIGHT: STRUCTURED INSPECTOR PANEL */}
           {selectedDoc && (
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px', minWidth: 0, overflow: 'hidden' }}>
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                border: '1px solid #E2E8F0',
+                borderRadius: '16px',
+                padding: '24px',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '16px',
+                minWidth: 0,
+                position: 'sticky',
+                top: '84px',
+                boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)'
+              }}
+            >
               <div style={{ borderBottom: '1px solid #E2E8F0', paddingBottom: '12px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
                   <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
-                    {selectedDoc.id}
+                    {selectedDoc.id} • {selectedDoc.fileSize}
                   </span>
                   <StatusChip status={selectedDoc.status} size="sm" />
                 </div>
-                <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#0F172A' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#0F172A', margin: 0 }}>
                   {selectedDoc.name}
                 </h3>
               </div>
 
               {/* Confidence Score Pill */}
-              <div style={{ padding: '12px 14px', borderRadius: '8px', backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div
+                style={{
+                  padding: '12px 14px',
+                  borderRadius: '8px',
+                  backgroundColor: '#F0FDF4',
+                  border: '1px solid #BBF7D0',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between'
+                }}
+              >
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                   <CheckCircle2 size={16} color="#16A34A" />
                   <span style={{ fontSize: '12px', fontWeight: 600, color: '#166534' }}>
-                    AI OCR Extraction Precision
+                    Automated Pre-Scrutiny Accuracy
                   </span>
                 </div>
-                <span style={{ fontSize: '14px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)' }}>
+                <span style={{ fontSize: '13px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)' }}>
                   {selectedDoc.confidence}
                 </span>
               </div>
 
-              {/* Extracted Entity Fields */}
+              {/* Verified Extracted Fields */}
               <div>
-                <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', marginBottom: 8 }}>
-                  VERIFIED STATUTORY ENTITIES
+                <div
+                  style={{
+                    fontSize: '11px',
+                    fontWeight: 700,
+                    color: '#64748B',
+                    fontFamily: 'var(--font-mono)',
+                    textTransform: 'uppercase',
+                    marginBottom: 8
+                  }}
+                >
+                  EXTRACTED STATUTORY ATTRIBUTES
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                   {Object.entries(selectedDoc.extractedFields).map(([key, val]) => (
@@ -318,19 +486,37 @@ export default function DocumentVaultPage(props) {
                 </div>
               </div>
 
+              {/* Departmental Sync Matrix */}
+              <div style={{ padding: '12px', borderRadius: '8px', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, color: '#475569', fontFamily: 'var(--font-mono)' }}>
+                  <Share2 size={13} />
+                  <span>CROSS-DEPARTMENT ACCREDITATION</span>
+                </div>
+                <p style={{ fontSize: '12px', color: '#64748B', margin: '4px 0 0 0', lineHeight: 1.4 }}>
+                  Verified once; shared across <strong>{selectedDoc.deptShared}</strong> with cryptographic digital signatures.
+                </p>
+              </div>
+
+              {/* Actions */}
               <button
-                onClick={() => alert('Document downloaded.')}
+                onClick={() => showToast(`Downloaded verified dossier: ${selectedDoc.id}`)}
                 className="btn btn-secondary"
-                style={{ width: '100%', marginTop: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                style={{
+                  width: '100%',
+                  marginTop: '4px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '8px',
+                  fontSize: '12px'
+                }}
               >
                 <Download size={14} />
                 <span>Download Verified PDF</span>
               </button>
             </div>
           )}
-
         </div>
-
       </PageContainer>
     </AppShell>
   );

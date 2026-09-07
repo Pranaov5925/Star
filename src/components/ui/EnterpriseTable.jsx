@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronUp, ChevronDown, ChevronsUpDown, Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import StatusChip from './StatusChip';
+import EmptyState from './EmptyState';
 
 export default function EnterpriseTable({
   columns,
@@ -9,7 +10,7 @@ export default function EnterpriseTable({
   searchable = true,
   actions,
   onRowClick,
-  emptyMessage = 'No records found',
+  emptyMessage = 'No records found matching your filters.',
   pageSize = 8,
 }) {
   const [search, setSearch] = useState('');
@@ -57,7 +58,7 @@ export default function EnterpriseTable({
             <input
               className="form-input"
               style={{ paddingLeft: 32, height: 34 }}
-              placeholder="Search..."
+              placeholder="Search records..."
               value={search}
               onChange={e => { setSearch(e.target.value); setPage(1); }}
             />
@@ -92,17 +93,27 @@ export default function EnterpriseTable({
             {paged.length === 0 ? (
               <tr>
                 <td colSpan={columns.length}>
-                  <div className="empty-state" style={{ padding: 'var(--space-10)' }}>
-                    <div className="text-sm text-secondary">{emptyMessage}</div>
-                  </div>
+                  <EmptyState
+                    title="No records found"
+                    description={emptyMessage}
+                    actionLabel={search ? "Clear Search Query" : undefined}
+                    onAction={search ? () => setSearch('') : undefined}
+                  />
                 </td>
               </tr>
             ) : (
               paged.map((row, i) => (
                 <tr
                   key={row.id || i}
+                  tabIndex={onRowClick ? 0 : undefined}
                   onClick={() => onRowClick && onRowClick(row)}
-                  style={{ cursor: onRowClick ? 'pointer' : 'default' }}
+                  onKeyDown={(e) => {
+                    if (onRowClick && (e.key === 'Enter' || e.key === ' ')) {
+                      e.preventDefault();
+                      onRowClick(row);
+                    }
+                  }}
+                  style={{ cursor: onRowClick ? 'pointer' : 'default', outline: 'none' }}
                 >
                   {columns.map(col => (
                     <td key={col.key}>

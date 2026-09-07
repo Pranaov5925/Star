@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   GitBranch,
@@ -18,71 +18,96 @@ import {
   ChevronRight,
   FileCheck,
   FileText,
-  AlertTriangle
+  AlertTriangle,
+  Download,
+  Info
 } from 'lucide-react';
 import AppShell from '../../components/layout/AppShell';
 import PageContainer from '../../components/layout/PageContainer';
 import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
-import FilterBar from '../../components/layout/FilterBar';
 import WhatIfSimulatorModal from '../../components/ui/WhatIfSimulatorModal';
 
 /* ============================================================
-   STATUTORY DAG NODES & PREREQUISITES
+   STATUTORY DAG NODES & SEQUENTIAL PHASES
    ============================================================ */
 
 const CATEGORIES = [
-  { id: 'all', name: 'All Approvals', count: 14, icon: Layers },
-  { id: 'land', name: 'Land & Site (MIDC)', count: 2, icon: Building },
-  { id: 'env', name: 'Pollution (MPCB)', count: 3, icon: Droplet },
-  { id: 'fire', name: 'Fire Safety (MFES)', count: 2, icon: Flame },
-  { id: 'factory', name: 'Factory Safety (DISH)', count: 3, icon: ShieldCheck },
-  { id: 'power', name: 'Power & Feeder (MSEDCL)', count: 2, icon: Zap },
-  { id: 'incentives', name: 'PSI 2024 Subsidies', count: 2, icon: Sparkles }
+  { id: 'all', name: 'All Approvals', count: 7, icon: Layers },
+  { id: 'land', name: 'Land (MIDC)', count: 1, icon: Building },
+  { id: 'env', name: 'Pollution (MPCB)', count: 2, icon: Droplet },
+  { id: 'fire', name: 'Fire Safety (MFES)', count: 1, icon: Flame },
+  { id: 'factory', name: 'Factory Safety (DISH)', count: 2, icon: ShieldCheck },
+  { id: 'power', name: 'Power (MSEDCL)', count: 1, icon: Zap }
+];
+
+const PHASES = [
+  {
+    id: 1,
+    name: 'Phase 1: Pre-Establishment & Land In-Principle',
+    desc: 'Statutory clearances required prior to breaking ground or site civil engineering.',
+    nodeIds: ['MIDC-01', 'MPCB-01', 'FIRE-01']
+  },
+  {
+    id: 2,
+    name: 'Phase 2: Pre-Construction & Structural Sanctions',
+    desc: 'Engineering drawings, factory building safety plans, and dedicated power infrastructure.',
+    nodeIds: ['DISH-01', 'MSEDCL-01']
+  },
+  {
+    id: 3,
+    name: 'Phase 3: Pre-Operation & Commercial Commissioning',
+    desc: 'Final environmental operational consent and factory operational license.',
+    nodeIds: ['MPCB-02', 'DISH-02']
+  }
 ];
 
 const DAG_NODES = [
   {
     id: 'MIDC-01',
-    name: 'MIDC Industrial Plot Allotment',
+    name: 'MIDC Industrial Plot Allotment & Lease Deed',
     dept: 'MIDC',
     category: 'land',
-    stage: 1,
+    phase: 1,
     status: 'completed',
-    sla: '15d',
+    sla: '15d Turnaround',
     prereqs: [],
+    blocks: ['MPCB-01', 'FIRE-01'],
     officer: 'V. R. Sharma (Area Manager)',
     fee: '₹12,50,000',
     regulation: 'MIDC Disposal of Land Regulations 1975',
-    docs: ['7/12 Land Extract', 'Project DPR', 'Board Resolution', 'PAN/GST'],
+    docs: ['7/12 Land Extract', 'Project DPR', 'Board Resolution', 'PAN/GST Verification'],
     rejectionReason: 'Discrepancy in proposed land use vs zone classification.',
     aiGuidance: 'Completed and verified. 95-year lease deed registered at Sub-Registrar Nagpur.'
   },
   {
     id: 'MPCB-01',
-    name: 'MPCB Consent to Establish (CTE)',
+    name: 'MPCB Consent to Establish (CTE - Red Category ZLD)',
     dept: 'MPCB',
     category: 'env',
-    stage: 2,
-    status: 'review',
-    sla: '9d Remaining (Statutory: 45d)',
+    phase: 1,
+    status: 'query',
+    sla: '4d Remaining (SLA Limit: 45d)',
     prereqs: ['MIDC-01'],
+    blocks: ['DISH-01', 'MPCB-02'],
+    isCriticalPath: true,
     officer: 'S. Patil (Sub-Regional Officer)',
     fee: '₹2,40,000',
     regulation: 'Water Act 1974 (Sec 25) & Air Act 1981 (Sec 21)',
     docs: ['ZLD Process Flow Sheet', 'Effluent Mass Balance', 'Air Dispersion Model', 'EIA Summary'],
     rejectionReason: 'Inadequate Zero Liquid Discharge recovery calculations or unlined storage tanks.',
-    aiGuidance: 'Desk Officer S. Patil raised a query on RO permeate recovery. Upload mass balance sheet to unlock Desk 4 approval.'
+    aiGuidance: 'Desk Officer S. Patil raised a query on RO permeate recovery. Upload mass balance sheet to unlock downstream DISH approval.'
   },
   {
     id: 'FIRE-01',
     name: 'Provisional Fire Safety NOC',
     dept: 'FIRE',
     category: 'fire',
-    stage: 2,
+    phase: 1,
     status: 'completed',
     sla: 'Completed (12d turnaround)',
     prereqs: ['MIDC-01'],
+    blocks: ['DISH-01'],
     officer: 'A. G. Deshmukh (Chief Fire Officer)',
     fee: '₹75,000',
     regulation: 'Maharashtra Fire Prevention & Life Safety Act 2006',
@@ -95,11 +120,13 @@ const DAG_NODES = [
     name: 'DISH Factory Building Plan Approval',
     dept: 'DISH',
     category: 'factory',
-    stage: 3,
+    phase: 2,
     status: 'review',
-    sla: '14d Remaining (Statutory: 30d)',
+    sla: '14d Remaining (SLA: 30d)',
     prereqs: ['MPCB-01', 'FIRE-01'],
-    officer: 'R. K. Shinde (Joint Director DISH)',
+    blocks: ['MSEDCL-01', 'DISH-02'],
+    isCriticalPath: true,
+    officer: 'Er. Rajesh Shinde (Joint Director DISH)',
     fee: '₹1,10,000',
     regulation: 'Factories Act 1948 & Maharashtra Factory Rules 1963',
     docs: ['Architectural Cross-Sections', 'Ventilation & Lighting Schedule', 'Structural Stability Certificate'],
@@ -108,13 +135,14 @@ const DAG_NODES = [
   },
   {
     id: 'MSEDCL-01',
-    name: 'MSEDCL 33kV Dedicated Power Feeder',
+    name: 'MSEDCL 33kV Dedicated Power Feeder Sanction',
     dept: 'MSEDCL',
     category: 'power',
-    stage: 3,
+    phase: 2,
     status: 'pending',
     sla: '21d Remaining',
     prereqs: ['MIDC-01', 'DISH-01'],
+    blocks: ['MPCB-02'],
     officer: 'P. V. Kulkarni (Executive Engineer)',
     fee: '₹18,20,000',
     regulation: 'MERC Electricity Supply Code 2021',
@@ -124,57 +152,89 @@ const DAG_NODES = [
   },
   {
     id: 'MPCB-02',
-    name: 'MPCB Consent to Operate (CTO)',
+    name: 'MPCB Consent to Operate (CTO - Green Chemistry)',
     dept: 'MPCB',
     category: 'env',
-    stage: 4,
+    phase: 3,
     status: 'pending',
     sla: 'Pending Construction',
     prereqs: ['MPCB-01', 'DISH-01', 'MSEDCL-01'],
+    blocks: ['DISH-02'],
     officer: 'Regional Officer Nagpur',
     fee: '₹3,00,000',
     regulation: 'Water Act 1974 & Air Act 1981',
-    docs: ['ETP/ZLD Commissioning Certificate', 'CEMS Telemetry Connection Report', 'Hazardous Waste Storage Area Photos'],
+    docs: ['ETP/ZLD Commissioning Certificate', 'CEMS Telemetry Connection Report', 'Hazardous Waste Storage Photos'],
     rejectionReason: 'ZLD system not fully operational or telemetry offline from MPCB servers.',
     aiGuidance: 'Final statutory operational clearance. Unlocks factory license and commercial dispatch.'
   },
   {
     id: 'DISH-02',
-    name: 'Form 4 Factory License',
+    name: 'Form 4 Factory Operating License',
     dept: 'DISH',
     category: 'factory',
-    stage: 4,
+    phase: 3,
     status: 'pending',
     sla: 'Pending CTO',
     prereqs: ['MPCB-02', 'DISH-01'],
+    blocks: [],
     officer: 'Joint Director DISH',
     fee: '₹85,000',
     regulation: 'Factories Act 1948 Section 6',
     docs: ['Notice of Occupation (Form 2)', 'Worker Safety Committee Roster', 'First Aid Box Distribution Plan'],
     rejectionReason: 'Failure to submit joint inspection compliance rectification report.',
-    aiGuidance: 'Commercial operating permit for 500+ industrial workers.'
+    aiGuidance: 'Commercial operating permit for industrial operations and workforce deployment.'
   }
 ];
 
 export default function ApprovalNavigatorPage(props) {
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState('all');
-  const [selectedNode, setSelectedNode] = useState(DAG_NODES[1]); // Default to MPCB CTE
+  const [selectedNode, setSelectedNode] = useState(DAG_NODES[1]); // Default to MPCB CTE (active query)
   const [whatIfOpen, setWhatIfOpen] = useState(false);
+  const [feedbackToast, setFeedbackToast] = useState(null);
+
+  const showToast = (msg) => {
+    setFeedbackToast(msg);
+    setTimeout(() => setFeedbackToast(null), 3000);
+  };
 
   const filteredNodes = DAG_NODES.filter((n) =>
     selectedCategory === 'all' ? true : n.category === selectedCategory
   );
 
   return (
-    <AppShell breadcrumbs={['Dashboard', 'Approval Navigator']} portal="entrepreneur" {...props}>
+    <AppShell breadcrumbs={['Project Command', 'Approval Navigator']} portal="entrepreneur" {...props}>
       <PageContainer>
-        
-                {/* STREAMLINED HEADER */}
+        {/* TOAST NOTIFICATION */}
+        {feedbackToast && (
+          <div
+            style={{
+              position: 'fixed',
+              top: '80px',
+              right: '24px',
+              backgroundColor: '#0F172A',
+              color: '#FFFFFF',
+              padding: '12px 20px',
+              borderRadius: '8px',
+              boxShadow: '0 8px 24px rgba(0,0,0,0.2)',
+              zIndex: 9999,
+              fontSize: '13px',
+              fontWeight: 500,
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
+            <CheckCircle2 size={16} color="#16A34A" />
+            <span>{feedbackToast}</span>
+          </div>
+        )}
+
+        {/* HEADER */}
         <PageHeader
           badge="DETERMINISTIC STATUTORY ROUTING ENGINE"
           title="Approval Navigator & Dependency Graph"
-          description="Directed Acyclic Graph (DAG) visualizing cross-departmental prerequisites, critical path timelines, and real-time statutory bottlenecks."
+          description="Sequential clearance roadmap visualizing cross-departmental prerequisites, statutory critical paths, and RTS compliance deadlines."
           primaryAction={{
             label: 'What-If Regulatory Simulator',
             icon: Sparkles,
@@ -183,161 +243,249 @@ export default function ApprovalNavigatorPage(props) {
           secondaryActions={[
             {
               label: 'Export Clearance Matrix',
-              icon: FileCheck,
-              onClick: () => alert('Clearance matrix PDF exported.')
+              icon: Download,
+              onClick: () => showToast('Statutory Clearance Matrix exported as verified PDF.')
             }
           ]}
         />
 
-        {/* ============================================================
-            THREE-COLUMN MAIN WORKSPACE
-            ============================================================ */}
-        <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr 380px', gap: '20px', alignItems: 'start' }}>
-          
-          {/* 1. LEFT COLUMN: APPROVAL CATEGORIES */}
-          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '16px', display: 'flex', flexDirection: 'column', gap: '6px' }}>
-            <div style={{ padding: '8px 12px', fontSize: '11px', fontWeight: 700, color: '#64748B', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
-              APPROVAL DOMAINS
-            </div>
+        {/* DOMAIN FILTER BAR */}
+        <div
+          style={{
+            display: 'flex',
+            gap: '8px',
+            overflowX: 'auto',
+            paddingBottom: '8px',
+            marginBottom: '20px',
+            alignItems: 'center'
+          }}
+        >
+          {CATEGORIES.map((cat) => {
+            const Icon = cat.icon;
+            const isActive = selectedCategory === cat.id;
 
-            {CATEGORIES.map((cat) => {
-              const Icon = cat.icon;
-              const isActive = selectedCategory === cat.id;
-
-              return (
-                <button
-                  key={cat.id}
-                  onClick={() => setSelectedCategory(cat.id)}
+            return (
+              <button
+                key={cat.id}
+                onClick={() => setSelectedCategory(cat.id)}
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: '8px',
+                  border: isActive ? '1px solid #2563EB' : '1px solid #E2E8F0',
+                  backgroundColor: isActive ? '#EFF6FF' : '#FFFFFF',
+                  color: isActive ? '#2563EB' : '#475569',
+                  fontWeight: isActive ? 600 : 500,
+                  fontSize: '12px',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  whiteSpace: 'nowrap',
+                  transition: 'all 150ms ease'
+                }}
+              >
+                <Icon size={14} color={isActive ? '#2563EB' : '#64748B'} />
+                <span>{cat.name}</span>
+                <span
                   style={{
-                    padding: '10px 12px',
-                    borderRadius: '8px',
-                    border: 'none',
-                    backgroundColor: isActive ? '#EFF6FF' : 'transparent',
-                    color: isActive ? '#2563EB' : '#0F172A',
-                    fontWeight: isActive ? 600 : 500,
-                    fontSize: '13px',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    textAlign: 'left',
-                    transition: 'all 150ms ease'
+                    fontSize: '10px',
+                    padding: '1px 5px',
+                    borderRadius: 9999,
+                    backgroundColor: isActive ? '#2563EB' : '#F1F5F9',
+                    color: isActive ? '#FFFFFF' : '#64748B',
+                    fontFamily: 'var(--font-mono)'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <Icon size={16} color={isActive ? '#2563EB' : '#64748B'} />
-                    <span>{cat.name}</span>
+                  {cat.count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* MAIN WORKSPACE: SEQUENTIAL CLEARANCE ROADMAP (LEFT) & REGULATORY INSPECTOR (RIGHT) */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))',
+            gap: '24px',
+            alignItems: 'start',
+            minWidth: 0
+          }}
+        >
+          {/* LEFT: PHASES & CLEARANCE NODES */}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', minWidth: 0 }}>
+            {PHASES.map((phase) => {
+              const phaseNodes = filteredNodes.filter((n) => phase.nodeIds.includes(n.id));
+              if (phaseNodes.length === 0) return null;
+
+              return (
+                <section
+                  key={phase.id}
+                  style={{
+                    backgroundColor: '#FFFFFF',
+                    border: '1px solid #E2E8F0',
+                    borderRadius: '16px',
+                    padding: '20px',
+                    boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '14px'
+                  }}
+                >
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                      <h3 style={{ fontSize: '15px', fontWeight: 600, color: '#0F172A', margin: 0 }}>
+                        {phase.name}
+                      </h3>
+                      <span
+                        style={{
+                          fontSize: '11px',
+                          padding: '2px 8px',
+                          borderRadius: 6,
+                          backgroundColor: '#F8FAFC',
+                          border: '1px solid #E2E8F0',
+                          color: '#64748B',
+                          fontFamily: 'var(--font-mono)'
+                        }}
+                      >
+                        {phaseNodes.length} Clearances
+                      </span>
+                    </div>
+                    <p style={{ fontSize: '12px', color: '#64748B', marginTop: '3px', margin: 0 }}>
+                      {phase.desc}
+                    </p>
                   </div>
-                  <span
-                    style={{
-                      fontSize: '11px',
-                      padding: '1px 6px',
-                      borderRadius: '4px',
-                      backgroundColor: isActive ? '#2563EB' : '#F1F5F9',
-                      color: isActive ? '#FFFFFF' : '#64748B',
-                      fontFamily: 'var(--font-mono)'
-                    }}
-                  >
-                    {cat.count}
-                  </span>
-                </button>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                    {phaseNodes.map((node) => {
+                      const isSelected = selectedNode?.id === node.id;
+                      const isCompleted = node.status === 'completed';
+                      const isReview = node.status === 'review';
+                      const isQuery = node.status === 'query';
+
+                      return (
+                        <div
+                          key={node.id}
+                          onClick={() => setSelectedNode(node)}
+                          style={{
+                            padding: '14px 16px',
+                            borderRadius: '12px',
+                            border: isSelected
+                              ? '2px solid #2563EB'
+                              : isQuery
+                              ? '1px solid #FED7AA'
+                              : '1px solid #E2E8F0',
+                            backgroundColor: isSelected
+                              ? '#F8FAFC'
+                              : isQuery
+                              ? '#FFFDF8'
+                              : '#FFFFFF',
+                            cursor: 'pointer',
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '8px',
+                            boxShadow: isSelected ? '0 4px 12px rgba(37, 99, 235, 0.08)' : 'none',
+                            transition: 'all 150ms ease'
+                          }}
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                              <span
+                                style={{
+                                  fontSize: '11px',
+                                  fontWeight: 700,
+                                  color: '#2563EB',
+                                  fontFamily: 'var(--font-mono)'
+                                }}
+                              >
+                                {node.id}
+                              </span>
+                              <StatusChip status={node.status} size="sm" />
+                              {node.isCriticalPath && (
+                                <span
+                                  style={{
+                                    fontSize: '10px',
+                                    fontWeight: 700,
+                                    padding: '2px 6px',
+                                    borderRadius: 4,
+                                    backgroundColor: '#FEF2F2',
+                                    color: '#DC2626',
+                                    fontFamily: 'var(--font-mono)'
+                                  }}
+                                >
+                                  ⚡ CRITICAL PATH
+                                </span>
+                              )}
+                            </div>
+                            <span
+                              style={{
+                                fontSize: '11px',
+                                fontWeight: 700,
+                                color: isCompleted ? '#16A34A' : isQuery ? '#EA580C' : '#2563EB',
+                                fontFamily: 'var(--font-mono)'
+                              }}
+                            >
+                              {node.sla}
+                            </span>
+                          </div>
+
+                          <div>
+                            <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A' }}>
+                              {node.name}
+                            </div>
+                            <div style={{ fontSize: '11px', color: '#64748B', marginTop: 2 }}>
+                              {node.dept} • Scrutiny: {node.officer.split('(')[0]} • Fee: {node.fee}
+                            </div>
+                          </div>
+
+                          {/* Prerequisites / Blocks Bar */}
+                          {node.prereqs.length > 0 && (
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', color: '#64748B' }}>
+                              <span style={{ fontWeight: 600 }}>Prerequisites:</span>
+                              {node.prereqs.map((pr) => (
+                                <span
+                                  key={pr}
+                                  style={{
+                                    padding: '1px 5px',
+                                    borderRadius: 4,
+                                    backgroundColor: '#EFF6FF',
+                                    color: '#2563EB',
+                                    fontFamily: 'var(--font-mono)',
+                                    fontSize: '10px',
+                                    fontWeight: 700
+                                  }}
+                                >
+                                  {pr}
+                                </span>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </section>
               );
             })}
           </div>
 
-          {/* 2. CENTER COLUMN: INTERACTIVE DEPENDENCY GRAPH */}
-          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-              <div>
-                <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#0F172A' }}>
-                  Statutory Clearance Prerequisite Graph
-                </h3>
-                <p style={{ fontSize: '12px', color: '#64748B' }}>
-                  Click on any node to view regulatory mandate, required documents, and AI guidance.
-                </p>
-              </div>
-              <span style={{ fontSize: '11px', color: '#16A34A', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>
-                ● Critical Path Optimized
-              </span>
-            </div>
-
-            {/* Visual Node List / Flow */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
-              {filteredNodes.map((node) => {
-                const isSelected = selectedNode?.id === node.id;
-                const isCompleted = node.status === 'completed';
-                const isReview = node.status === 'review';
-
-                return (
-                  <div
-                    key={node.id}
-                    onClick={() => setSelectedNode(node)}
-                    style={{
-                      padding: '16px',
-                      borderRadius: '12px',
-                      border: isSelected ? '2px solid #2563EB' : '1px solid #E2E8F0',
-                      backgroundColor: isSelected ? '#F8FAFC' : '#FFFFFF',
-                      cursor: 'pointer',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '16px',
-                      boxShadow: isSelected ? '0 4px 12px rgba(37, 99, 235, 0.08)' : 'none',
-                      transition: 'all 150ms ease'
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                      <div
-                        style={{
-                          width: '32px',
-                          height: '32px',
-                          borderRadius: '8px',
-                          backgroundColor: isCompleted ? '#F0FDF4' : isReview ? '#EFF6FF' : '#F8FAFC',
-                          color: isCompleted ? '#16A34A' : isReview ? '#2563EB' : '#64748B',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'center',
-                          fontWeight: 700,
-                          fontSize: '12px',
-                          fontFamily: 'var(--font-mono)'
-                        }}
-                      >
-                        {isCompleted ? <Check size={16} /> : `S${node.stage}`}
-                      </div>
-
-                      <div>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
-                            {node.id}
-                          </span>
-                          <StatusChip status={node.status} size="sm" />
-                        </div>
-                        <div style={{ fontSize: '14px', fontWeight: 600, color: '#0F172A', marginTop: 2 }}>
-                          {node.name}
-                        </div>
-                        <div style={{ fontSize: '12px', color: '#64748B', marginTop: 2 }}>
-                          {node.dept} • Officer: {node.officer.split('(')[0]}
-                        </div>
-                      </div>
-                    </div>
-
-                    <div style={{ textAlign: 'right', flexShrink: 0 }}>
-                      <div style={{ fontSize: '12px', fontWeight: 700, color: isCompleted ? '#16A34A' : '#EA580C', fontFamily: 'var(--font-mono)' }}>
-                        {node.sla}
-                      </div>
-                      <div style={{ fontSize: '11px', color: '#64748B', marginTop: 2 }}>
-                        Fee: {node.fee}
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* 3. RIGHT COLUMN: DETAILED AI GUIDANCE PANEL */}
+          {/* RIGHT: REGULATORY DOSSIER & AI GUIDANCE PANEL */}
           {selectedNode && (
-            <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', padding: '24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <div
+              style={{
+                backgroundColor: '#FFFFFF',
+                border: '1px solid #E2E8F0',
+                borderRadius: '16px',
+                padding: '24px',
+                boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '16px',
+                position: 'sticky',
+                top: '84px'
+              }}
+            >
               <div style={{ borderBottom: '1px solid #E2E8F0', paddingBottom: '12px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 }}>
                   <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
@@ -345,7 +493,7 @@ export default function ApprovalNavigatorPage(props) {
                   </span>
                   <StatusChip status={selectedNode.status} size="sm" />
                 </div>
-                <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#0F172A' }}>
+                <h3 style={{ fontSize: '16px', fontWeight: 600, color: '#0F172A', margin: 0 }}>
                   {selectedNode.name}
                 </h3>
               </div>
@@ -353,9 +501,9 @@ export default function ApprovalNavigatorPage(props) {
               {/* Statutory Regulation */}
               <div>
                 <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
-                  STATUTORY ACT & REGULATION
+                  STATUTORY MANDATE & REGULATION
                 </div>
-                <p style={{ fontSize: '13px', color: '#0F172A', marginTop: 4, fontWeight: 500 }}>
+                <p style={{ fontSize: '13px', color: '#0F172A', marginTop: 4, fontWeight: 500, margin: '4px 0 0 0' }}>
                   {selectedNode.regulation}
                 </p>
               </div>
@@ -366,7 +514,7 @@ export default function ApprovalNavigatorPage(props) {
                   <Sparkles size={14} />
                   <span>AI STATUTORY COPILOT ADVISORY</span>
                 </div>
-                <p style={{ fontSize: '12px', color: '#3730A3', marginTop: '6px', lineHeight: 1.5 }}>
+                <p style={{ fontSize: '12px', color: '#3730A3', marginTop: '6px', lineHeight: 1.5, margin: '6px 0 0 0' }}>
                   {selectedNode.aiGuidance}
                 </p>
               </div>
@@ -390,28 +538,36 @@ export default function ApprovalNavigatorPage(props) {
               <div style={{ padding: '12px', borderRadius: '8px', backgroundColor: '#FFFBEB', border: '1px solid #FDE68A' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '11px', fontWeight: 700, color: '#D97706', fontFamily: 'var(--font-mono)' }}>
                   <AlertTriangle size={14} />
-                  <span>COMMON REJECTION PITFALL</span>
+                  <span>COMMON SCRUTINY PITFALL</span>
                 </div>
-                <p style={{ fontSize: '12px', color: '#92400E', marginTop: '4px', lineHeight: 1.45 }}>
+                <p style={{ fontSize: '12px', color: '#92400E', marginTop: '4px', lineHeight: 1.45, margin: '4px 0 0 0' }}>
                   {selectedNode.rejectionReason}
                 </p>
               </div>
 
-              {/* Action Button */}
-              <button
-                onClick={() => navigate('/document-vault')}
-                className="btn btn-primary"
-                style={{ width: '100%', marginTop: '4px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
-              >
-                <span>Upload Dossier to Vault</span>
-                <ArrowRight size={15} />
-              </button>
+              {/* Action Buttons */}
+              <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
+                <button
+                  onClick={() => navigate('/document-vault')}
+                  className="btn btn-primary"
+                  style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '12px' }}
+                >
+                  <span>Upload to Vault</span>
+                  <ArrowRight size={14} />
+                </button>
+                <button
+                  onClick={() => navigate('/applications')}
+                  className="btn btn-secondary"
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontSize: '12px' }}
+                >
+                  <span>Dossier</span>
+                </button>
+              </div>
             </div>
           )}
-
         </div>
 
-        {/* AI WHAT-IF SIMULATOR MODAL */}
+        {/* WHAT-IF REGULATORY SIMULATOR MODAL */}
         <WhatIfSimulatorModal isOpen={whatIfOpen} onClose={() => setWhatIfOpen(false)} />
       </PageContainer>
     </AppShell>

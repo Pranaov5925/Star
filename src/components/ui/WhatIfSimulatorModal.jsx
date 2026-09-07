@@ -33,6 +33,16 @@ export default function WhatIfSimulatorModal({ isOpen, onClose }) {
   const complianceScore = 92;
   const riskLevel = isHazardous ? (investment > 100 ? 'High (Mega Chemical Unit)' : 'Medium-High') : 'Low-Medium';
 
+  const [isApplied, setIsApplied] = useState(false);
+
+  const handleApply = () => {
+    setIsApplied(true);
+    setTimeout(() => {
+      setIsApplied(false);
+      onClose();
+    }, 1400);
+  };
+
   return (
     <Modal
       isOpen={isOpen}
@@ -45,19 +55,26 @@ export default function WhatIfSimulatorModal({ isOpen, onClose }) {
             Grounded in Maharashtra Industrial Policy 2024 & CPCB Norms
           </span>
           <div style={{ display: 'flex', gap: '8px' }}>
-            <button onClick={onClose} className="btn btn-secondary btn-sm">
+            <button onClick={onClose} className="btn btn-secondary btn-sm" disabled={isApplied}>
               Close Simulator
             </button>
             <button
-              onClick={() => {
-                alert(`Synthesized Project Blueprint for ₹${investment} Cr ${industry} in ${district}. Directing to 7-step wizard...`);
-                onClose();
-              }}
+              onClick={handleApply}
               className="btn btn-primary btn-sm"
+              disabled={isApplied}
               style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
             >
-              <Sparkles size={14} />
-              <span>Apply Simulation to Digital Twin</span>
+              {isApplied ? (
+                <>
+                  <CheckCircle2 size={14} color="#10B981" />
+                  <span>Blueprint Applied!</span>
+                </>
+              ) : (
+                <>
+                  <Sparkles size={14} />
+                  <span>Apply Simulation to Digital Twin</span>
+                </>
+              )}
             </button>
           </div>
         </div>
