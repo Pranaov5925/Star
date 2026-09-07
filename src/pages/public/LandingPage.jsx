@@ -61,11 +61,44 @@ function Hero() {
   const navigate = useNavigate();
   return (
     <section style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', background: C.dark, overflow: 'hidden' }}>
-      <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.04 }}>
+      {/* Cinematic Looping Industrial Video Background */}
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        poster="/assets/hero_industrial_poster.jpg"
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          zIndex: 0,
+          pointerEvents: 'none'
+        }}
+      >
+        <source src="/assets/industrial_hero.webm" type="video/webm" />
+      </video>
+
+      {/* 68-82% Dark Navy Gradient Overlay for High Contrast & Text Legibility */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'linear-gradient(180deg, rgba(10, 15, 30, 0.70) 0%, rgba(10, 15, 30, 0.85) 100%)',
+          zIndex: 0,
+          pointerEvents: 'none'
+        }}
+      />
+
+      {/* Subtle blueprint grid overlay */}
+      <svg style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', opacity: 0.05, zIndex: 0, pointerEvents: 'none' }}>
         <defs><pattern id="g" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#93C5FD" strokeWidth="0.5" /></pattern></defs>
         <rect width="100%" height="100%" fill="url(#g)" />
       </svg>
-      <div style={{ position: 'absolute', top: '30%', left: '50%', transform: 'translate(-50%,-50%)', width: 600, height: 400, background: 'radial-gradient(ellipse, rgba(37,99,235,0.18) 0%, transparent 70%)', pointerEvents: 'none' }} />
+      <div style={{ position: 'absolute', top: '30%', left: '50%', transform: 'translate(-50%,-50%)', width: 600, height: 400, background: 'radial-gradient(ellipse, rgba(37,99,235,0.22) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: 780, margin: '0 auto', padding: '100px 24px 80px', textAlign: 'center' }}>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
