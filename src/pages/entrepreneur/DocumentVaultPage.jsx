@@ -26,6 +26,8 @@ import PageContainer from '../../components/layout/PageContainer';
 import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
 import { useProject } from '../../context/ProjectContext';
+import DocumentPreValidationModal from '../../components/ui/DocumentPreValidationModal';
+import VerifiedDataVaultTable from '../../components/ui/VerifiedDataVaultTable';
 
 const DOC_CATEGORIES = [
   { id: 'all', label: 'All Documents', count: 18 },
@@ -126,6 +128,7 @@ export default function DocumentVaultPage(props) {
   const [searchQuery, setSearchQuery] = useState('');
   const [scanning, setScanning] = useState(false);
   const [feedbackToast, setFeedbackToast] = useState(null);
+  const [isPreValidationOpen, setIsPreValidationOpen] = useState(false);
 
   const showToast = (msg) => {
     setFeedbackToast(msg);
@@ -136,22 +139,22 @@ export default function DocumentVaultPage(props) {
     setScanning(true);
     setTimeout(() => {
       setScanning(false);
-      showToast('Document pre-scanned & verified with 99.4% confidence. Auto-populated to MPCB and DISH dossiers.');
-    }, 1400);
+      showToast('AI OCR successfully parsed document and extracted 6 parameters!');
+    }, 1800);
   };
 
-  const filteredDocs = VAULT_DOCUMENTS.filter((d) => {
-    const matchesCat = activeCategory === 'all' ? true : d.category === activeCategory;
+  const filteredDocs = VAULT_DOCUMENTS.filter((doc) => {
+    const matchesCat = activeCategory === 'all' || doc.category === activeCategory;
     const matchesSearch =
-      d.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      d.id.toLowerCase().includes(searchQuery.toLowerCase());
+      doc.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      doc.id.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCat && matchesSearch;
   });
 
   return (
     <AppShell breadcrumbs={['Project Command', activeProject?.name || 'Document Vault']} portal="entrepreneur" {...props}>
       <PageContainer>
-        {/* TOAST NOTIFICATION */}
+        {/* FEEDBACK TOAST */}
         {feedbackToast && (
           <div
             style={{
@@ -182,10 +185,17 @@ export default function DocumentVaultPage(props) {
           title="Single-Window Document Vault"
           description={`Unified statutory repository for ${activeProject?.name || 'GreenChem Manufacturing Plant'} (${activeProject?.location || 'Nagpur MIDC'}). Upload engineering drawings, land titles, and environmental assessments once with cross-departmental sharing.`}
           primaryAction={{
-            label: 'Upload New Dossier',
-            icon: UploadCloud,
-            onClick: handleUploadSim
+            label: 'Run AI Pre-Validation Inspection',
+            icon: Sparkles,
+            onClick: () => setIsPreValidationOpen(true)
           }}
+          secondaryActions={[
+            {
+              label: 'Upload New Dossier',
+              icon: UploadCloud,
+              onClick: handleUploadSim
+            }
+          ]}
         />
 
         {/* STATUTORY SUMMARY STRIP */}
@@ -261,6 +271,17 @@ export default function DocumentVaultPage(props) {
             </button>
           </div>
         </div>
+
+        {/* VERIFIED DATA VAULT WITH PROVENANCE SEALS */}
+        <div style={{ marginBottom: '24px' }}>
+          <VerifiedDataVaultTable />
+        </div>
+
+        {/* AI PRE-VALIDATION MODAL */}
+        <DocumentPreValidationModal
+          isOpen={isPreValidationOpen}
+          onClose={() => setIsPreValidationOpen(false)}
+        />
 
         {/* WORKSPACE: LEFT LIST & RIGHT DETAIL INSPECTOR */}
         <div

@@ -268,8 +268,9 @@ export default function PolicyDashboard(props) {
           {[
             { id: 'sectors', label: 'Capital Mobilization & Focus Sectors' },
             { id: 'corridors', label: 'Strategic Industrial Corridors' },
-            { id: 'reforms', label: 'Regulatory Reforms & Economic Impact' }
+            { id: 'reforms', label: 'GR Policy Scanner & Regulatory Reforms' }
           ].map((tab) => (
+
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
@@ -389,7 +390,66 @@ export default function PolicyDashboard(props) {
 
         {/* TAB 3: REGULATORY REFORMS & IMPACT */}
         {activeTab === 'reforms' && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '20px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+            {/* LIVE GOVERNMENT RESOLUTION (GR) POLICY SCANNER CARD */}
+            <div style={{ backgroundColor: '#0F172A', color: '#FFFFFF', borderRadius: '16px', padding: '20px', border: '1px solid #334155', boxShadow: '0 10px 25px rgba(0, 0, 0, 0.25)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', marginBottom: '12px', flexWrap: 'wrap' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                  <div style={{ padding: '8px', borderRadius: '10px', backgroundColor: 'rgba(245, 158, 11, 0.15)', border: '1px solid rgba(245, 158, 11, 0.3)', color: '#F59E0B' }}>
+                    <Sparkles size={20} />
+                  </div>
+                  <div>
+                    <div style={{ fontSize: '14px', fontWeight: 700, color: '#F8FAFC', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span>GR Policy Change Scanner & Impact Engine</span>
+                      <span style={{ fontSize: '10px', backgroundColor: 'rgba(16, 185, 129, 0.15)', color: '#10B981', padding: '2px 8px', borderRadius: '12px', border: '1px solid rgba(16, 185, 129, 0.3)' }}>
+                        Active Simulation: PSI 2025
+                      </span>
+                    </div>
+                    <div style={{ fontSize: '12px', color: '#94A3B8', marginTop: 2 }}>
+                      Simulate modifying Maharashtra industrial policy thresholds to instantly identify newly eligible units & capital unlocked across districts.
+                    </div>
+                  </div>
+                </div>
+
+                <button
+                  onClick={() => showToast('GR Simulation Executed: 247 newly eligible industrial units identified in Nagpur, Chandrapur & Amravati!')}
+                  style={{
+                    backgroundColor: '#2563EB',
+                    color: '#FFFFFF',
+                    fontSize: '12px',
+                    fontWeight: 600,
+                    padding: '8px 16px',
+                    borderRadius: '8px',
+                    border: 'none',
+                    cursor: 'pointer',
+                    marginLeft: 'auto'
+                  }}
+                >
+                  Run Live Policy Simulation
+                </button>
+              </div>
+
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '12px', paddingTop: '12px', borderTop: '1px solid #1E293B' }}>
+                <div style={{ backgroundColor: '#1E293B', padding: '12px', borderRadius: '10px' }}>
+                  <span style={{ fontSize: '10px', color: '#94A3B8', display: 'block', uppercase: 'true' }}>POLICY AMENDMENT</span>
+                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#F8FAFC' }}>Ultra-Mega Threshold: ₹50 Cr ➔ ₹40 Cr</span>
+                </div>
+                <div style={{ backgroundColor: '#1E293B', padding: '12px', borderRadius: '10px' }}>
+                  <span style={{ fontSize: '10px', color: '#94A3B8', display: 'block', uppercase: 'true' }}>NEWLY ELIGIBLE UNITS</span>
+                  <span style={{ fontSize: '16px', fontWeight: 700, color: '#10B981' }}>247 Industrial Units</span>
+                </div>
+                <div style={{ backgroundColor: '#1E293B', padding: '12px', borderRadius: '10px' }}>
+                  <span style={{ fontSize: '10px', color: '#94A3B8', display: 'block', uppercase: 'true' }}>CAPITAL UNLOCKED</span>
+                  <span style={{ fontSize: '16px', fontWeight: 700, color: '#38BDF8' }}>₹3,420 Crore</span>
+                </div>
+                <div style={{ backgroundColor: '#1E293B', padding: '12px', borderRadius: '10px' }}>
+                  <span style={{ fontSize: '10px', color: '#94A3B8', display: 'block', uppercase: 'true' }}>TOP BENEFICIARY</span>
+                  <span style={{ fontSize: '13px', fontWeight: 600, color: '#F59E0B' }}>Vidarbha D+ Districts (Nagpur 62)</span>
+                </div>
+              </div>
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '20px' }}>
             {POLICY_REFORMS.map((ref, idx) => (
               <div
                 key={idx}
@@ -426,6 +486,7 @@ export default function PolicyDashboard(props) {
                 </p>
               </div>
             ))}
+          </div>
           </div>
         )}
 

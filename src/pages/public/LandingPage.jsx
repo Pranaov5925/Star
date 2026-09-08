@@ -36,8 +36,8 @@ function Navbar() {
             <Layers size={16} color="#fff" />
           </div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: 14, color: scrolled ? C.text : '#fff', letterSpacing: '-0.01em' }}>MAITRI</div>
-            <div style={{ fontSize: 8, fontWeight: 600, color: scrolled ? C.textMute : 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', fontFamily: 'monospace' }}>INDUSTRIAL PLATFORM</div>
+            <div style={{ fontWeight: 800, fontSize: 14, color: scrolled ? C.text : '#fff', letterSpacing: '-0.01em' }}>Udyam Setu (उद्यम सेतू)</div>
+            <div style={{ fontSize: 8, fontWeight: 600, color: scrolled ? C.textMute : 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', fontFamily: 'monospace' }}>INDUSTRIAL REGULATORY PLATFORM</div>
           </div>
         </div>
         <div style={{ display: 'flex', gap: 32 }}>

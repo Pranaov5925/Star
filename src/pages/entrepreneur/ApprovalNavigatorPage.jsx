@@ -30,6 +30,8 @@ import StatusChip from '../../components/ui/StatusChip';
 import Modal from '../../components/ui/Modal';
 import WhatIfSimulatorModal from '../../components/ui/WhatIfSimulatorModal';
 import { useProject } from '../../context/ProjectContext';
+import RiskRadarChart from '../../components/ui/RiskRadarChart';
+import SLAGaugeChart from '../../components/ui/SLAGaugeChart';
 
 /* ============================================================
    STATUTORY DAG NODES & SEQUENTIAL PHASES
@@ -316,7 +318,7 @@ export default function ApprovalNavigatorPage(props) {
 
         {/* HEADER */}
         <PageHeader
-          badge={`${selectedOrg?.name?.toUpperCase() || 'MAHARASHTRA INDUSTRIAL COMMAND'} • ${activeProject?.name?.toUpperCase() || 'GREENCHEM'}`}
+          badge={`${selectedOrg?.name?.toUpperCase() || 'MAHARASHTRA INDUSTRIAL REGULATORY'} • APPROVAL NAVIGATOR`}
           title="Approval Navigator & Dependency Graph"
           description={`Sequential statutory clearance roadmap for ${activeProject?.name || 'GreenChem Manufacturing Plant'} (${activeProject?.location || 'Nagpur MIDC'}). Visualizing cross-departmental prerequisites, critical path, and RTS deadlines.`}
           primaryAction={{
@@ -344,7 +346,7 @@ export default function ApprovalNavigatorPage(props) {
             flexWrap: 'wrap'
           }}
         >
-          {/* View Mode Toggle: Interactive DAG vs Phase List */}
+          {/* View Mode Toggle: Interactive DAG vs Risk Diagnostics vs Phase List */}
           <div
             style={{
               display: 'flex',
@@ -375,6 +377,29 @@ export default function ApprovalNavigatorPage(props) {
               <GitBranch size={14} />
               <span>Interactive Workflow DAG</span>
             </button>
+
+            <button
+              onClick={() => setViewMode('diagnostics')}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '7px 14px',
+                borderRadius: '8px',
+                border: 'none',
+                backgroundColor: viewMode === 'diagnostics' ? '#FFFFFF' : 'transparent',
+                color: viewMode === 'diagnostics' ? '#2563EB' : '#64748B',
+                fontWeight: viewMode === 'diagnostics' ? 600 : 500,
+                fontSize: '12px',
+                cursor: 'pointer',
+                boxShadow: viewMode === 'diagnostics' ? '0 1px 3px rgba(0,0,0,0.1)' : 'none',
+                transition: 'all 150ms ease'
+              }}
+            >
+              <Sparkles size={14} />
+              <span>Risk & SLA Diagnostics</span>
+            </button>
+
             <button
               onClick={() => setViewMode('phases')}
               style={{
@@ -397,6 +422,7 @@ export default function ApprovalNavigatorPage(props) {
               <span>Structured Phase List</span>
             </button>
           </div>
+
 
           {/* Domain Filter Pills */}
           <div
@@ -462,9 +488,20 @@ export default function ApprovalNavigatorPage(props) {
           }}
           className="approval-grid"
         >
-          {/* LEFT: DAG CANVAS OR PHASE CARDS */}
+          {/* LEFT: DAG CANVAS, DIAGNOSTICS OR PHASE CARDS */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', minWidth: 0 }}>
-            {viewMode === 'dag' ? (
+            {viewMode === 'diagnostics' ? (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 360px), 1fr))', gap: '20px' }}>
+                <RiskRadarChart overallScore={activeProject?.overallRiskScore || 74} />
+                <SLAGaugeChart
+                  delayProbability={68}
+                  statutorySLA={45}
+                  elapsedDays={38}
+                  predictedDelayDays={8}
+                  department="MPCB Nagpur Scrutiny Desk"
+                />
+              </div>
+            ) : viewMode === 'dag' ? (
               /* COMPACT IN-PAGE PREVIEW (Simplified, Non-cramped Overview with Critical Path) */
               <div
                 style={{

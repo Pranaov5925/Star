@@ -49,6 +49,7 @@ import FloatingAIAssistant from '../ui/FloatingAIAssistant';
 import WhatIfSimulatorModal from '../ui/WhatIfSimulatorModal';
 import Modal from '../ui/Modal';
 import { useProject } from '../../context/ProjectContext';
+import GuidedStepperBar from '../ui/GuidedStepperBar';
 
 /* ============================================================
    PORTAL ROLES CONFIGURATION
@@ -230,11 +231,11 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
             title={collapsed ? 'Click to expand sidebar' : 'MAITRI 2.0+ OS'}
             style={{ cursor: collapsed ? 'pointer' : 'default' }}
           >
-            <span style={{ color: '#FFFFFF', fontWeight: 700, fontSize: '13px', fontFamily: 'var(--font-mono)' }}>MH</span>
+            <span style={{ color: '#FFFFFF', fontWeight: 700, fontSize: '13px', fontFamily: 'var(--font-mono)' }}>US</span>
           </div>
           {!collapsed && (
             <div>
-              <div className="sidebar-logo-text">MAITRI 2.0+ OS</div>
+              <div className="sidebar-logo-text">Udyam Setu (उद्यम सेतू)</div>
               <div className="sidebar-logo-sub">Govt. of Maharashtra</div>
             </div>
           )}
@@ -1183,6 +1184,9 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
           theme={theme}
           onThemeToggle={toggleTheme}
         />
+
+        {/* Guided Hackathon Stepper Bar */}
+        <GuidedStepperBar onPortalChange={onPortalChange} />
 
         {/* Content Workspace */}
         <main className="app-content page-enter">

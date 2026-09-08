@@ -31,6 +31,9 @@ import PageHeader from '../../components/layout/PageHeader';
 import EnterpriseTable from '../../components/ui/EnterpriseTable';
 import RightContextDrawer from '../../components/ui/RightContextDrawer';
 import StatusChip from '../../components/ui/StatusChip';
+import OfficerWorkloadChart from '../../components/ui/OfficerWorkloadChart';
+import DistrictHeatmapChart from '../../components/ui/DistrictHeatmapChart';
+import ApplicationStatusDonut from '../../components/ui/ApplicationStatusDonut';
 
 const FUNNEL_STAGES = [
   { stage: '1. Single-Window Applications Filed', count: 142, drop: '0%' },
@@ -347,16 +350,22 @@ export default function DepartmentDashboard(props) {
           </div>
 
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px', display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div style={{ width: 42, height: 42, borderRadius: 8, backgroundColor: '#F8FAFC', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#64748B' }}>
+            <div style={{ width: 42, height: 42, borderRadius: 8, backgroundColor: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563EB' }}>
               <Users size={20} />
             </div>
             <div>
-              <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>ACTIVE OFFICER WORKFORCE</div>
+              <div style={{ fontSize: '11px', color: '#64748B', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>ACTIVE DESK OFFICERS</div>
               <div style={{ fontSize: '20px', fontWeight: 700, color: '#0F172A' }}>
-                18 Officers <span style={{ fontSize: '12px', fontWeight: 400, color: '#10B981' }}>91% Balanced</span>
+                5 Officers <span style={{ fontSize: '12px', fontWeight: 400, color: '#2563EB' }}>88% Optimal</span>
               </div>
             </div>
           </div>
+        </div>
+
+        {/* OFFICER WORKLOAD ALLOCATION & DISTRICT BOTTLENECK CHARTS */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 420px), 1fr))', gap: '20px', marginBottom: '24px' }}>
+          <OfficerWorkloadChart onRebalance={() => showToast('Rebalanced task queue: 3 overdue files reallocated from M. Kulkarni to S. Desai!')} />
+          <DistrictHeatmapChart />
         </div>
 
         {/* 3 PROGRESSIVE DISCLOSURE TABS */}

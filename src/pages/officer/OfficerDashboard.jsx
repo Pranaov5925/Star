@@ -35,6 +35,9 @@ import StatusChip from '../../components/ui/StatusChip';
 import EnterpriseTable from '../../components/ui/EnterpriseTable';
 import Modal from '../../components/ui/Modal';
 import RightContextDrawer from '../../components/ui/RightContextDrawer';
+import QueryActionModal from '../../components/ui/QueryActionModal';
+import ApplicationStatusDonut from '../../components/ui/ApplicationStatusDonut';
+import SLAGaugeChart from '../../components/ui/SLAGaugeChart';
 
 const OFFICER_QUEUE = [
   {
@@ -275,6 +278,18 @@ export default function OfficerDashboard(props) {
             { label: 'AI PRE-VERIFICATION', value: '98.2% Accuracy', color: '#0F172A', sub: 'Automated OCR Verification' }
           ]}
         />
+
+        {/* SLA GAUGE & APPLICATION STATUS CHARTS */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: '20px', marginTop: '20px', marginBottom: '24px' }}>
+          <SLAGaugeChart
+            delayProbability={68}
+            statutorySLA={45}
+            elapsedDays={38}
+            predictedDelayDays={8}
+            department="MPCB Nagpur Scrutiny Desk"
+          />
+          <ApplicationStatusDonut />
+        </div>
 
         {/* SCRUTINY QUEUE (POWERED BY ENTERPRISE TABLE) */}
         <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '16px', overflow: 'hidden' }}>

@@ -35,6 +35,8 @@ import StatusChip from '../../components/ui/StatusChip';
 import AIInsightCard from '../../components/ui/AIInsightCard';
 import WhatIfSimulatorModal from '../../components/ui/WhatIfSimulatorModal';
 import { useProject } from '../../context/ProjectContext';
+import ApprovalWaterfallChart from '../../components/ui/ApprovalWaterfallChart';
+import ApplicationStatusDonut from '../../components/ui/ApplicationStatusDonut';
 
 /* ============================================================
    FALLBACK LIFECYCLE & ACTIVITY DATA
@@ -290,6 +292,28 @@ export default function EntrepreneurDashboard(props) {
           </button>
 
           <button
+            onClick={() => setActiveTab('analytics')}
+            style={{
+              padding: '10px 16px',
+              fontSize: '13px',
+              fontWeight: activeTab === 'analytics' ? 600 : 500,
+              color: activeTab === 'analytics' ? '#2563EB' : '#64748B',
+              borderBottom: activeTab === 'analytics' ? '2px solid #2563EB' : '2px solid transparent',
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <TrendingUp size={15} color={activeTab === 'analytics' ? '#2563EB' : '#64748B'} />
+            <span>Analytics & Timeline Curve</span>
+          </button>
+
+
+          <button
             onClick={() => setActiveTab('lifecycle')}
             style={{
               padding: '10px 16px',
@@ -357,6 +381,16 @@ export default function EntrepreneurDashboard(props) {
             </span>
           </button>
         </div>
+
+        {/* ============================================================
+            3. TAB 0: ANALYTICS & TIMELINE CURVES
+            ============================================================ */}
+        {activeTab === 'analytics' && (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '20px', marginBottom: '24px' }}>
+            <ApprovalWaterfallChart />
+            <ApplicationStatusDonut />
+          </div>
+        )}
 
         {/* ============================================================
             3. TAB 1: ACTIVE CLEARANCE PRIORITIES & FOCUSED TWO-COLUMN

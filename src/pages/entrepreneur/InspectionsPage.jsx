@@ -22,6 +22,7 @@ import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
 import Modal from '../../components/ui/Modal';
 import RightContextDrawer from '../../components/ui/RightContextDrawer';
+import InspectorRouteMap from '../../components/ui/InspectorRouteMap';
 
 const INSPECTIONS = [
   {
@@ -123,7 +124,7 @@ export default function InspectionsPage(props) {
         />
 
         {/* SUMMARY TILES */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '8px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '16px' }}>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>INSPECTIONS SCHEDULED</div>
             <div style={{ fontSize: '20px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)', marginTop: 4 }}>1 Scheduled</div>
@@ -144,6 +145,11 @@ export default function InspectionsPage(props) {
             <div style={{ fontSize: '20px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)', marginTop: 4 }}>1 Signed</div>
             <div style={{ fontSize: '11px', color: '#64748B', marginTop: 2 }}>33kV Substation Sanction</div>
           </div>
+        </div>
+
+        {/* INSPECTOR ROUTE OPTIMIZATION MAP (VRP ALGORITHM) */}
+        <div style={{ marginBottom: '24px' }}>
+          <InspectorRouteMap />
         </div>
 
         {/* INSPECTIONS LIST */}
