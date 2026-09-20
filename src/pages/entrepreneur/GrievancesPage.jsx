@@ -393,13 +393,13 @@ export default function GrievancesPage(props) {
                 key={tab.id}
                 onClick={() => setTierFilter(tab.id)}
                 style={{
-                  padding: '7px 14px',
+                  padding: '6px 16px',
                   borderRadius: '8px',
                   fontSize: '12px',
-                  fontWeight: tierFilter === tab.id ? 600 : 500,
-                  backgroundColor: tierFilter === tab.id ? '#2563EB' : '#FFFFFF',
+                  fontWeight: 600,
+                  backgroundColor: tierFilter === tab.id ? '#0F2E5C' : '#FFFFFF',
                   color: tierFilter === tab.id ? '#FFFFFF' : '#475569',
-                  border: tierFilter === tab.id ? '1px solid #2563EB' : '1px solid #E2E8F0',
+                  border: tierFilter === tab.id ? '1px solid #0F2E5C' : '1px solid #E2E8F0',
                   cursor: 'pointer',
                   transition: 'all 150ms ease'
                 }}
@@ -441,7 +441,7 @@ export default function GrievancesPage(props) {
             activeTab={drawerTab}
             onTabChange={setDrawerTab}
             footer={
-              <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                 <button
                   onClick={() => {
                     showToast(`Official Certified Order for ${selectedGrv.id} generated.`);
@@ -452,18 +452,36 @@ export default function GrievancesPage(props) {
                   <Download size={13} />
                   <span>Download Notice (PDF)</span>
                 </button>
-                {selectedGrv.status !== 'completed' && (
-                  <button
-                    onClick={() => {
-                      showToast(`Supplementary Affidavit submitted for ${selectedGrv.id}. Placed on official judicial docket.`);
-                    }}
-                    className="btn btn-primary btn-sm"
-                    style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
-                  >
-                    <Send size={13} />
-                    <span>Submit Affidavit</span>
-                  </button>
-                )}
+                <div style={{ display: 'flex', gap: '6px' }}>
+                  {/* TIER 2 ESCALATION: Available when Tier 1 is still unresolved past hearing date */}
+                  {selectedGrv.status !== 'completed' && selectedGrv.tier.includes('Tier 1') && (
+                    <button
+                      onClick={() => {
+                        showToast(`🚨 Case ${selectedGrv.id} escalated to Second Appellate Authority (Directorate/Commissioner). Statutory notice dispatched via MAITRI.`);
+                      }}
+                      style={{
+                        display: 'flex', alignItems: 'center', gap: '6px',
+                        padding: '6px 12px', borderRadius: '8px', fontSize: '11px', fontWeight: 700,
+                        backgroundColor: '#7C3AED', color: '#FFFFFF', border: 'none', cursor: 'pointer'
+                      }}
+                    >
+                      <AlertCircle size={12} />
+                      <span>Escalate to Tier 2</span>
+                    </button>
+                  )}
+                  {selectedGrv.status !== 'completed' && (
+                    <button
+                      onClick={() => {
+                        showToast(`Supplementary Affidavit submitted for ${selectedGrv.id}. Placed on official judicial docket.`);
+                      }}
+                      className="btn btn-primary btn-sm"
+                      style={{ display: 'flex', alignItems: 'center', gap: '6px', backgroundColor: '#0F2E5C' }}
+                    >
+                      <Send size={13} />
+                      <span>Submit Affidavit</span>
+                    </button>
+                  )}
+                </div>
               </div>
             }
           >

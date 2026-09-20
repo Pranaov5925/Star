@@ -551,6 +551,103 @@ export function ProjectProvider({ children }) {
     return newProject;
   };
 
+  /**
+   * Cross-department approval & sanction synchronization
+   */
+  const updateClearanceStatus = (clearanceId, newStatus, remarks = '') => {
+    if (!activeProject) return;
+
+    const isApproval = newStatus === 'approved';
+    const updatedClearances = (activeProject.activeClearances || []).map((clr) => {
+      if (clr.id === clearanceId || clr.id.includes(clearanceId) || clearanceId.includes(clr.id)) {
+        return {
+          ...clr,
+          status: newStatus,
+          slaRemaining: isApproval ? 'Sanction Issued' : clr.slaRemaining,
+          note: remarks || clr.note
+        };
+      }
+      return clr;
+    });
+
+    const updatedStages = (activeProject.lifecycleStages || []).map((stg) => {
+      if (isApproval && stg.id === 4) {
+        return { ...stg, status: 'completed' };
+      }
+      if (isApproval && stg.id === 5) {
+        return { ...stg, status: 'active' };
+      }
+      return stg;
+    });
+
+    const newActivity = {
+      id: `act-${Date.now()}`,
+      title: isApproval ? 'Statutory Sanction Issued' : 'Scrutiny Query Raised',
+      desc: isApproval
+        ? `MPCB Consent to Establish approved with digital signature (DSC SHA-256). Structural sanctions (DISH) unblocked.`
+        : `Formal query issued: ${remarks || 'Clarification required on technical parameters.'}`,
+      time: 'Just now',
+      type: isApproval ? 'success' : 'upload',
+      badge: isApproval ? 'MPCB' : 'DISH'
+    };
+
+    const updatedProject = {
+      ...activeProject,
+      activeClearances: updatedClearances,
+      lifecycleStages: updatedStages,
+      approvalsCompleted: isApproval ? Math.min(activeProject.totalApprovals, activeProject.approvalsCompleted + 1) : activeProject.approvalsCompleted,
+      pendingActions: isApproval ? Math.max(0, activeProject.pendingActions - 1) : 1,
+      urgentQuery: isApproval ? 'All Clearances On Track' : 'Scrutiny Query Pending Response',
+      recentActivities: [newActivity, ...(activeProject.recentActivities || [])]
+    };
+
+    const updatedProjects = projects.map(p => p.id === activeProject.id ? updatedProject : p);
+    setProjects(updatedProjects);
+    setActiveProjectState(updatedProject);
+    localStorage.setItem('udyam-projects', JSON.stringify(updatedProjects));
+  };
+
+  /**
+   * Entrepreneur resolves query by uploading document
+   */
+  const resolveClearanceQuery = (clearanceId, docName = 'RO Permeate P&ID Mass Balance') => {
+    if (!activeProject) return;
+
+    const updatedClearances = (activeProject.activeClearances || []).map((clr) => {
+      if (clr.id === clearanceId || clr.id.includes(clearanceId) || clearanceId.includes(clr.id)) {
+        return {
+          ...clr,
+          status: 'review',
+          slaRemaining: '4 Days (Resumed)',
+          note: `Clarification document "${docName}" submitted by applicant. Ready for officer checklist review.`
+        };
+      }
+      return clr;
+    });
+
+    const newActivity = {
+      id: `act-${Date.now()}`,
+      title: 'Query Clarification Submitted',
+      desc: `Uploaded ${docName} to MPCB dossier. Statutory scrutiny clock resumed under RTS Act 2015.`,
+      time: 'Just now',
+      type: 'upload',
+      badge: 'MPCB'
+    };
+
+    const updatedProject = {
+      ...activeProject,
+      activeClearances: updatedClearances,
+      pendingActions: 0,
+      urgentQuery: 'Query Response Submitted — Awaiting Desk Verification',
+      recentActivities: [newActivity, ...(activeProject.recentActivities || [])]
+    };
+
+    const updatedProjects = projects.map(p => p.id === activeProject.id ? updatedProject : p);
+    setProjects(updatedProjects);
+    setActiveProjectState(updatedProject);
+    localStorage.setItem('udyam-projects', JSON.stringify(updatedProjects));
+  };
+
   return (
     <ProjectContext.Provider
       value={{
@@ -561,7 +658,9 @@ export function ProjectProvider({ children }) {
         availableProjects,
         activeProject,
         setActiveProject,
-        addProject
+        addProject,
+        updateClearanceStatus,
+        resolveClearanceQuery
       }}
     >
       {children}

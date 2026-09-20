@@ -9,34 +9,49 @@
    CSS CUSTOM PROPERTIES — DESIGN TOKENS
    ============================================================ */
 :root {
-  /* Color System */
-  --color-bg: #F8FAFC;
+  /* Maharashtra MAITRI 2.0 GovTech Color System */
+  --color-bg: #F4F6F9;
   --color-surface: #FFFFFF;
-  --color-surface-2: #F1F5F9;
-  --color-border: #E2E8F0;
-  --color-border-strong: #CBD5E1;
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #475569;
-  --color-text-tertiary: #94A3B8;
+  --color-surface-2: #EAEFF5;
+  --color-border: #DDE3EA;
+  --color-border-strong: #BDC9D6;
+  --color-text-primary: #0A192F;
+  --color-text-secondary: #4A5B70;
+  --color-text-tertiary: #7E8FA4;
   --color-text-inverse: #FFFFFF;
 
-  /* Accent Colors */
-  --color-accent: #2563EB;
-  --color-accent-light: #EFF6FF;
-  --color-accent-mid: #BFDBFE;
-  --color-accent-hover: #1D4ED8;
+  /* Maharashtra Secretariat Navy & Shivaji Maharaj Golden Saffron */
+  --color-gov-navy: #0A2540;
+  --color-gov-navy-dark: #06182B;
+  --color-gov-navy-light: #163A63;
+  --color-accent: #0A2540;
+  --color-accent-light: #EDF3FA;
+  --color-accent-mid: #CADAF0;
+  --color-accent-hover: #163A63;
+
+  /* Saffron Gold Accent */
+  --color-saffron: #D97706;
+  --color-saffron-hover: #B45309;
+  --color-saffron-light: #FFFBEB;
+  --color-saffron-mid: #FDE68A;
+  --color-saffron-border: #F59E0B;
+
+  /* National Tricolor */
+  --color-flag-saffron: #FF9933;
+  --color-flag-white: #FFFFFF;
+  --color-flag-green: #138808;
 
   /* Semantic Colors */
-  --color-success: #16A34A;
-  --color-success-light: #F0FDF4;
-  --color-success-mid: #BBF7D0;
-  --color-warning: #EA580C;
-  --color-warning-light: #FFF7ED;
-  --color-warning-mid: #FED7AA;
+  --color-success: #059669;
+  --color-success-light: #ECFDF5;
+  --color-success-mid: #A7F3D0;
+  --color-warning: #D97706;
+  --color-warning-light: #FFFBEB;
+  --color-warning-mid: #FDE68A;
   --color-danger: #DC2626;
   --color-danger-light: #FEF2F2;
   --color-danger-mid: #FECACA;
-  --color-ai: #4F46E5;
+  --color-ai: #4338CA;
   --color-ai-light: #EEF2FF;
   --color-ai-mid: #C7D2FE;
 
@@ -356,8 +371,8 @@ ol {
 .app-sidebar {
   width: var(--sidebar-width);
   height: 100vh;
-  background: var(--color-surface);
-  border-right: 1px solid var(--color-border);
+  background: #0A2540;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -368,6 +383,7 @@ ol {
   transition: width var(--duration-slow) var(--ease-standard);
   overflow-y: auto;
   overflow-x: hidden;
+  box-shadow: 4px 0 24px rgba(10, 37, 64, 0.2);
 }
 
 .app-sidebar.collapsed {
@@ -501,29 +517,29 @@ ol {
 }
 
 .sidebar-group-label {
-  font-size: var(--text-xs);
-  font-weight: var(--font-semibold);
-  color: var(--color-text-tertiary);
+  font-size: 10px;
+  font-weight: 700;
+  color: #94A3B8;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
   padding: 0 var(--space-2);
+  font-family: var(--font-mono);
 }
 
 .sidebar-item {
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-4);
-  margin: 1px var(--space-3);
-  border-radius: var(--radius-button);
+  padding: 8px var(--space-3);
+  margin: 2px var(--space-3);
+  border-radius: 8px;
   cursor: pointer;
   position: relative;
-  transition: background var(--duration-fast) var(--ease-standard),
-    color var(--duration-fast) var(--ease-standard);
-  color: var(--color-text-secondary);
+  transition: all 150ms ease;
+  color: #CBD5E1;
   font-size: var(--text-sm);
-  font-weight: var(--font-medium);
+  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   border: none;
@@ -534,26 +550,19 @@ ol {
 }
 
 .sidebar-item:hover {
-  background: var(--color-surface-2);
-  color: var(--color-text-primary);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
 }
 
 .sidebar-item.active {
-  background: var(--color-accent-light);
-  color: var(--color-accent);
-  font-weight: var(--font-semibold);
+  background: rgba(217, 119, 6, 0.18);
+  color: #FFFFFF;
+  font-weight: 600;
+  border-left: 3px solid #F59E0B;
 }
 
 .sidebar-item.active::before {
-  content: '';
-  position: absolute;
-  left: -var(--space-3);
-  top: 50%;
-  transform: translateY(-50%);
-  width: 3px;
-  height: 20px;
-  background: var(--color-accent);
-  border-radius: 0 2px 2px 0;
+  display: none;
 }
 
 .sidebar-item-icon {
@@ -2524,4 +2533,192 @@ button:active {
   .approval-grid {
     grid-template-columns: 1fr !important;
   }
+}
+
+/* ============================================================
+   MAHARASHTRA MAITRI 2.0 GOVTECH DESIGN SYSTEM ADDITIONS
+   ============================================================ */
+
+/* 1. Official Tricolor Line */
+.maitri-tricolor-bar {
+  display: flex;
+  height: 4px;
+  width: 100%;
+  position: relative;
+  z-index: 1000;
+}
+.maitri-tricolor-saffron {
+  flex: 1;
+  background-color: var(--color-flag-saffron);
+}
+.maitri-tricolor-white {
+  flex: 1;
+  background-color: var(--color-flag-white);
+}
+.maitri-tricolor-green {
+  flex: 1;
+  background-color: var(--color-flag-green);
+}
+
+/* 2. Top Utility Gov Bar */
+.gov-utility-strip {
+  background: var(--color-gov-navy-dark);
+  color: #E2E8F0;
+  font-size: 11px;
+  padding: 4px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  letter-spacing: 0.02em;
+}
+
+.gov-utility-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gov-utility-flag-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.gov-utility-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.gov-utility-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #E2E8F0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.gov-utility-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+/* 3. Official Seal & Emblem Badge */
+.maitri-seal-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.maitri-crest-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid var(--color-saffron);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.maitri-crest-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.maitri-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.maitri-brand-primary {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.maitri-version-tag {
+  background: var(--color-saffron);
+  color: #FFFFFF;
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.maitri-brand-secondary {
+  font-size: 11px;
+  color: #CBD5E1;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* 4. RTS Statutory Guarantee Chip */
+.rts-guarantee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFBEB;
+  border: 1px solid #FCD34D;
+  color: #92400E;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 5. Gov Institutional Card */
+.gov-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-gov-navy);
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(10, 37, 64, 0.05);
+  transition: box-shadow 150ms ease, border-color 150ms ease;
+}
+
+.gov-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: 0 4px 12px rgba(10, 37, 64, 0.08);
+}
+
+.gov-card-saffron {
+  border-top: 3px solid var(--color-saffron);
+}
+
+.gov-card-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FAFBFD;
+}
+
+.gov-card-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-gov-navy);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gov-card-body {
+  padding: 18px;
 }

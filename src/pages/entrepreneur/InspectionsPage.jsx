@@ -127,8 +127,8 @@ export default function InspectionsPage(props) {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '16px' }}>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>INSPECTIONS SCHEDULED</div>
-            <div style={{ fontSize: '20px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)', marginTop: 4 }}>1 Scheduled</div>
-            <div style={{ fontSize: '11px', color: '#2563EB', marginTop: 2 }}>Thursday, 10 Sep 2026</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)', marginTop: 4 }}>1 Scheduled</div>
+            <div style={{ fontSize: '11px', color: '#0F2E5C', marginTop: 2 }}>Thursday, 10 Sep 2026</div>
           </div>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>AUDIT READINESS SCORE</div>
@@ -171,7 +171,7 @@ export default function InspectionsPage(props) {
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: 4 }}>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                       {insp.id}
                     </span>
                     <StatusChip status={insp.status} size="sm" />
@@ -181,7 +181,7 @@ export default function InspectionsPage(props) {
                   </h3>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: 6, flexWrap: 'wrap' }}>
                     {insp.departments.map((d, i) => (
-                      <span key={i} style={{ padding: '2px 8px', borderRadius: 4, backgroundColor: '#EFF6FF', color: '#2563EB', fontSize: '11px', fontWeight: 600 }}>
+                      <span key={i} style={{ padding: '2px 8px', borderRadius: 4, backgroundColor: 'rgba(15, 46, 92, 0.08)', color: '#0F2E5C', fontSize: '11px', fontWeight: 600 }}>
                         {d}
                       </span>
                     ))}
@@ -214,7 +214,7 @@ export default function InspectionsPage(props) {
                   <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', fontFamily: 'var(--font-mono)', textTransform: 'uppercase' }}>
                     CONSOLIDATED JOINT INSPECTION PIPELINE
                   </span>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: insp.status === 'completed' ? '#16A34A' : '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: insp.status === 'completed' ? '#16A34A' : '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                     {insp.status === 'completed' ? 'STAGE 5/5: ALL SIGN-OFFS COMPLETE' : 'STAGE 3/5: ON-SITE SCRUTINY ACTIVE'}
                   </span>
                 </div>
@@ -246,12 +246,12 @@ export default function InspectionsPage(props) {
                           padding: '8px 10px',
                           borderRadius: '8px',
                           border: isCurrent
-                            ? '1.5px solid #2563EB'
+                            ? '1.5px solid #0F2E5C'
                             : isPassed
                             ? '1px solid #BBF7D0'
                             : '1px solid #E2E8F0',
                           backgroundColor: isCurrent
-                            ? '#EFF6FF'
+                            ? 'rgba(15, 46, 92, 0.06)'
                             : isPassed
                             ? '#F0FDF4'
                             : '#FFFFFF',
@@ -266,7 +266,7 @@ export default function InspectionsPage(props) {
                               width: 16,
                               height: 16,
                               borderRadius: '50%',
-                              backgroundColor: isPassed ? '#16A34A' : isCurrent ? '#2563EB' : '#94A3B8',
+                              backgroundColor: isPassed ? '#16A34A' : isCurrent ? '#0F2E5C' : '#94A3B8',
                               color: '#FFFFFF',
                               fontSize: '10px',
                               fontWeight: 700,
@@ -281,7 +281,7 @@ export default function InspectionsPage(props) {
                             style={{
                               fontSize: '11px',
                               fontWeight: 600,
-                              color: isCurrent ? '#2563EB' : isPassed ? '#166534' : '#475569',
+                              color: isCurrent ? '#0F2E5C' : isPassed ? '#166534' : '#475569',
                               whiteSpace: 'nowrap',
                               overflow: 'hidden',
                               textOverflow: 'ellipsis'
@@ -305,7 +305,7 @@ export default function InspectionsPage(props) {
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '12px', color: '#64748B' }}>
-                  <MapPin size={14} color="#2563EB" />
+                  <MapPin size={14} color="#0F2E5C" />
                   <span>{insp.location}</span>
                 </div>
 

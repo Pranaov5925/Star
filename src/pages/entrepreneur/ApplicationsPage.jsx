@@ -19,7 +19,9 @@ import {
   ArrowRight,
   Download,
   Filter,
-  Layers
+  Layers,
+  ClipboardCheck,
+  Award
 } from 'lucide-react';
 import AppShell from '../../components/layout/AppShell';
 import PageContainer from '../../components/layout/PageContainer';
@@ -30,12 +32,15 @@ import RightContextDrawer from '../../components/ui/RightContextDrawer';
 import Modal from '../../components/ui/Modal';
 import { useProject } from '../../context/ProjectContext';
 import QueryActionModal from '../../components/ui/QueryActionModal';
+import PreSubmissionChecklistModal from '../../components/ui/PreSubmissionChecklistModal';
+import QueryResolutionModal from '../../components/ui/QueryResolutionModal';
+import StatutoryCertificateModal from '../../components/ui/StatutoryCertificateModal';
 
 const KANBAN_COLUMNS = [
   { id: 'submitted', title: 'Submitted', count: 1, color: '#64748B' },
-  { id: 'review', title: 'In Scrutiny', count: 2, color: '#2563EB' },
+  { id: 'review', title: 'In Scrutiny', count: 2, color: '#0F2E5C' },
   { id: 'query', title: 'Query Raised', count: 1, color: '#D97706' },
-  { id: 'inspection', title: 'Inspection Due', count: 1, color: '#7C3AED' },
+  { id: 'inspection', title: 'Inspection Due', count: 1, color: '#0F2E5C' },
   { id: 'approved', title: 'Approved', count: 2, color: '#16A34A' }
 ];
 
@@ -141,6 +146,9 @@ export default function ApplicationsPage(props) {
   const [newModalOpen, setNewModalOpen] = useState(false);
   const [feedbackToast, setFeedbackToast] = useState(null);
   const [drawerTab, setDrawerTab] = useState('details');
+  const [preAuditOpen, setPreAuditOpen] = useState(false);
+  const [queryClearance, setQueryClearance] = useState(null);
+  const [certData, setCertData] = useState(null);
 
   const showToast = (msg) => {
     setFeedbackToast(msg);
@@ -182,7 +190,7 @@ export default function ApplicationsPage(props) {
       width: '150px',
       render: (val, row) => (
         <div>
-          <div style={{ fontWeight: 700, color: row.status === 'approved' ? '#16A34A' : val <= 5 ? '#DC2626' : '#2563EB', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+          <div style={{ fontWeight: 700, color: row.status === 'approved' ? '#16A34A' : val <= 5 ? '#DC2626' : '#0F2E5C', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
             {row.status === 'approved' ? '✓ Clearance Issued' : `⏱️ ${val} Days Remaining`}
           </div>
           <div style={{ fontSize: '10px', color: '#64748B' }}>Statutory SLA: {row.statutorySla}d</div>
@@ -198,19 +206,82 @@ export default function ApplicationsPage(props) {
     {
       key: 'actions',
       label: 'Action',
-      width: '120px',
+      width: '180px',
       sortable: false,
       render: (_, row) => (
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setSelectedApp(row);
-          }}
-          className="btn btn-secondary btn-sm"
-          style={{ fontSize: '11px', padding: '4px 10px' }}
-        >
-          View Dossier
-        </button>
+        <div style={{ display: 'flex', gap: '6px' }}>
+          {row.status === 'query' && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setQueryClearance(row);
+              }}
+              className="btn btn-sm"
+              style={{
+                fontSize: '11px',
+                padding: '4px 8px',
+                backgroundColor: '#D97706',
+                color: '#FFFFFF',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '3px'
+              }}
+              title="Respond to Official Query"
+            >
+              <AlertTriangle size={11} />
+              <span>Query</span>
+            </button>
+          )}
+          {row.status === 'approved' && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                setCertData({
+                  certNumber: `MH-${row.dept}-CTE-2026-${row.id.split('-')[2] || '08491'}`,
+                  title: `${row.approvalName} Sanction Order`,
+                  dept: `${row.dept} (Govt. of Maharashtra)`,
+                  subDept: 'Statutory Regional Directorate, Nagpur MIDC Division',
+                  act: 'Maharashtra RTS Act 2015 & Environmental Laws',
+                  applicantName: 'Vikram Joshi (Director)',
+                  enterpriseName: 'GreenChem Industries Pvt Ltd',
+                  location: 'Plot C-14, Butibori Industrial Zone, Nagpur MIDC',
+                  category: 'Industrial Unit Sanction',
+                  investment: '₹85.00 Crores',
+                  issueDate: '20 Sep 2026',
+                  validUntil: '19 Sep 2031 (5 Years Validity)',
+                  approvingOfficer: row.officer,
+                  dscSerial: 'MH-GOV-DSC-CLASS3-SHA256-88F4A19B7203E'
+                });
+              }}
+              className="btn btn-sm"
+              style={{
+                fontSize: '11px',
+                padding: '4px 8px',
+                backgroundColor: '#059669',
+                color: '#FFFFFF',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '3px'
+              }}
+              title="View Sanction Certificate"
+            >
+              <Award size={11} />
+              <span>Cert</span>
+            </button>
+          )}
+          <button
+            onClick={(e) => {
+              e.stopPropagation();
+              setSelectedApp(row);
+            }}
+            className="btn btn-secondary btn-sm"
+            style={{ fontSize: '11px', padding: '4px 8px' }}
+          >
+            Dossier
+          </button>
+        </div>
       )
     }
   ];
@@ -254,6 +325,11 @@ export default function ApplicationsPage(props) {
             onClick: () => setNewModalOpen(true)
           }}
           secondaryActions={[
+            {
+              label: 'Pre-Submission Statutory Audit',
+              icon: ClipboardCheck,
+              onClick: () => setPreAuditOpen(true)
+            },
             {
               label: 'Export Pipeline Register',
               icon: Download,
@@ -594,6 +670,28 @@ export default function ApplicationsPage(props) {
             </div>
           </div>
         </Modal>
+
+        {/* PRE-SUBMISSION STATUTORY READINESS CHECKLIST MODAL */}
+        <PreSubmissionChecklistModal
+          isOpen={preAuditOpen}
+          onClose={() => setPreAuditOpen(false)}
+          targetApproval="MPCB Consent to Establish (CTE - Red Category ZLD)"
+        />
+
+        {/* TWO-WAY QUERY RESOLUTION MODAL */}
+        <QueryResolutionModal
+          isOpen={!!queryClearance}
+          onClose={() => setQueryClearance(null)}
+          clearanceId={queryClearance?.id || 'APP-MPCB-08491'}
+          clearanceName={queryClearance?.approvalName || 'MPCB Consent to Establish'}
+        />
+
+        {/* STATUTORY CLEARANCE CERTIFICATE MODAL */}
+        <StatutoryCertificateModal
+          isOpen={!!certData}
+          onClose={() => setCertData(null)}
+          certificateData={certData || undefined}
+        />
       </PageContainer>
     </AppShell>
   );

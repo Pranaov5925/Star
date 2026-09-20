@@ -161,7 +161,7 @@ export default function InspectorDashboard(props) {
         {/* 4 INSPECTOR PRODUCTIVITY KPI CARDS */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '24px' }}>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px', display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div style={{ width: 42, height: 42, borderRadius: 8, backgroundColor: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563EB' }}>
+            <div style={{ width: 42, height: 42, borderRadius: 8, backgroundColor: 'rgba(15, 46, 92, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0F2E5C' }}>
               <Calendar size={20} />
             </div>
             <div>
@@ -219,9 +219,9 @@ export default function InspectorDashboard(props) {
                 borderRadius: '8px',
                 fontSize: '12px',
                 fontWeight: scheduleTab === 'TODAY' ? 600 : 500,
-                backgroundColor: scheduleTab === 'TODAY' ? '#2563EB' : '#FFFFFF',
+                backgroundColor: scheduleTab === 'TODAY' ? '#0F2E5C' : '#FFFFFF',
                 color: scheduleTab === 'TODAY' ? '#FFFFFF' : '#475569',
-                border: scheduleTab === 'TODAY' ? '1px solid #2563EB' : '1px solid #E2E8F0',
+                border: scheduleTab === 'TODAY' ? '1px solid #0F2E5C' : '1px solid #E2E8F0',
                 cursor: 'pointer',
                 transition: 'all 150ms ease'
               }}
@@ -235,9 +235,9 @@ export default function InspectorDashboard(props) {
                 borderRadius: '8px',
                 fontSize: '12px',
                 fontWeight: scheduleTab === 'UPCOMING' ? 600 : 500,
-                backgroundColor: scheduleTab === 'UPCOMING' ? '#2563EB' : '#FFFFFF',
+                backgroundColor: scheduleTab === 'UPCOMING' ? '#0F2E5C' : '#FFFFFF',
                 color: scheduleTab === 'UPCOMING' ? '#FFFFFF' : '#475569',
-                border: scheduleTab === 'UPCOMING' ? '1px solid #2563EB' : '1px solid #E2E8F0',
+                border: scheduleTab === 'UPCOMING' ? '1px solid #0F2E5C' : '1px solid #E2E8F0',
                 cursor: 'pointer',
                 transition: 'all 150ms ease'
               }}
@@ -271,7 +271,7 @@ export default function InspectorDashboard(props) {
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: 4 }}>
-                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                       {visit.id}
                     </span>
                     <StatusChip status="inspection" size="sm" />
@@ -285,7 +285,7 @@ export default function InspectorDashboard(props) {
                 </div>
 
                 <div style={{ textAlign: 'right' }}>
-                  <div style={{ fontSize: '15px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                  <div style={{ fontSize: '15px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                     {visit.scheduledTime}
                   </div>
                   <div style={{ fontSize: '11px', color: '#16A34A', fontWeight: 600, marginTop: 2 }}>
@@ -295,15 +295,15 @@ export default function InspectorDashboard(props) {
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px', fontSize: '12px', color: '#475569', backgroundColor: '#F8FAFC', padding: '10px 14px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
-                <MapPin size={15} color="#2563EB" style={{ flexShrink: 0 }} />
+                <MapPin size={15} color="#0F2E5C" style={{ flexShrink: 0 }} />
                 <span>{visit.location}</span>
-                <span style={{ color: '#2563EB', fontWeight: 600, marginLeft: 'auto' }}>({visit.gps})</span>
+                <span style={{ color: '#0F2E5C', fontWeight: 600, marginLeft: 'auto' }}>({visit.gps})</span>
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #F1F5F9', flexWrap: 'wrap', gap: '10px' }}>
                 <div style={{ display: 'flex', gap: '6px' }}>
                   {visit.departments.map((d, i) => (
-                    <span key={i} style={{ padding: '2px 8px', borderRadius: 4, backgroundColor: '#EFF6FF', color: '#2563EB', fontSize: '11px', fontWeight: 600 }}>
+                    <span key={i} style={{ padding: '2px 8px', borderRadius: 4, backgroundColor: 'rgba(15, 46, 92, 0.08)', color: '#0F2E5C', fontSize: '11px', fontWeight: 600 }}>
                       {d}
                     </span>
                   ))}
@@ -378,7 +378,7 @@ export default function InspectorDashboard(props) {
               <div style={{ padding: '12px 14px', borderRadius: '8px', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
                 <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>LOCATION & ACCESS</div>
                 <div style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A', marginTop: 4 }}>{selectedVisit.location}</div>
-                <div style={{ fontSize: '12px', color: '#2563EB', marginTop: 2 }}>{selectedVisit.gps}</div>
+                <div style={{ fontSize: '12px', color: '#0F2E5C', marginTop: 2 }}>{selectedVisit.gps}</div>
               </div>
 
               <div>
@@ -390,7 +390,7 @@ export default function InspectorDashboard(props) {
 
               <div>
                 <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', fontFamily: 'var(--font-mono)', marginBottom: 4 }}>MACHINERY & INFRASTRUCTURE</div>
-                <div style={{ fontSize: '12px', color: '#334155', backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE', padding: '10px 12px', borderRadius: '8px' }}>
+                <div style={{ fontSize: '12px', color: '#334155', backgroundColor: 'rgba(15, 46, 92, 0.06)', border: '1px solid #CBD5E1', padding: '10px 12px', borderRadius: '8px' }}>
                   {selectedVisit.machinery}
                 </div>
               </div>

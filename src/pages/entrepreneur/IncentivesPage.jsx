@@ -18,6 +18,7 @@ import AppShell from '../../components/layout/AppShell';
 import PageContainer from '../../components/layout/PageContainer';
 import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
+import SchemeApplicationModal from '../../components/ui/SchemeApplicationModal';
 
 const SCHEMES = [
   {
@@ -69,6 +70,13 @@ const SCHEMES = [
 export default function IncentivesPage(props) {
   const navigate = useNavigate();
   const [selectedCategory, setSelectedCategory] = useState('ALL');
+  const [feedbackToast, setFeedbackToast] = useState(null);
+  const [applyingScheme, setApplyingScheme] = useState(null);
+
+  const showToast = (msg) => {
+    setFeedbackToast(msg);
+    setTimeout(() => setFeedbackToast(null), 3500);
+  };
 
   const filteredSchemes = selectedCategory === 'ALL'
     ? SCHEMES
@@ -77,6 +85,44 @@ export default function IncentivesPage(props) {
   return (
     <AppShell breadcrumbs={['Dashboard', 'Government Schemes & PSI 2024']} portal="entrepreneur" {...props}>
       <PageContainer>
+        {/* TOAST */}
+        {feedbackToast && (
+          <div style={{
+            position: 'fixed', top: '80px', right: '24px', zIndex: 9999,
+            backgroundColor: '#0F172A', color: '#FFFFFF', padding: '12px 20px',
+            borderRadius: '10px', boxShadow: '0 8px 24px rgba(0,0,0,0.25)',
+            display: 'flex', alignItems: 'center', gap: '10px', fontSize: '13px',
+            border: '1px solid #334155'
+          }}>
+            <CheckCircle2 size={16} color="#10B981" />
+            <span>{feedbackToast}</span>
+          </div>
+        )}
+
+        {/* SUMMARY STRIP */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px', marginBottom: '20px' }}>
+          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
+            <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>TOTAL ELIGIBLE SCHEMES</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)', marginTop: 4 }}>4 Schemes</div>
+            <div style={{ fontSize: '11px', color: '#64748B', marginTop: 2 }}>PSI 2024 Pre-Qualified</div>
+          </div>
+          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
+            <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>TOTAL ESTIMATED BENEFIT</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)', marginTop: 4 }}>₹6.25 Cr</div>
+            <div style={{ fontSize: '11px', color: '#16A34A', marginTop: 2 }}>Across All Eligible Schemes</div>
+          </div>
+          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
+            <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>DBT READINESS</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#D97706', fontFamily: 'var(--font-mono)', marginTop: 4 }}>Aadhaar Linked</div>
+            <div style={{ fontSize: '11px', color: '#D97706', marginTop: 2 }}>Bank Account: SBI ••••4821</div>
+          </div>
+          <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
+            <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>DISBURSEMENTS RECEIVED</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#16A34A', fontFamily: 'var(--font-mono)', marginTop: 4 }}>₹1.25 Cr</div>
+            <div style={{ fontSize: '11px', color: '#64748B', marginTop: 2 }}>Stamp Duty Waiver — Sep 2026</div>
+          </div>
+        </div>
+
         {/* STREAMLINED HEADER */}
         <PageHeader
           badge="PACKAGE SCHEME OF INCENTIVES (PSI 2024)"
@@ -85,7 +131,7 @@ export default function IncentivesPage(props) {
           primaryAction={{
             label: 'Claim All Eligible Subsidies',
             icon: Award,
-            onClick: () => alert('Initiating bulk subsidy claim via DBT gateway...')
+            onClick: () => showToast('DBT bulk claim initiated! Processing 4 schemes via Aadhaar-linked gateway. Track status below.')
           }}
         />
 
@@ -98,14 +144,13 @@ export default function IncentivesPage(props) {
               style={{
                 padding: '6px 14px',
                 borderRadius: '8px',
-                border: 'none',
-                backgroundColor: selectedCategory === cat ? '#2563EB' : '#FFFFFF',
+                backgroundColor: selectedCategory === cat ? '#0F2E5C' : '#FFFFFF',
                 color: selectedCategory === cat ? '#FFFFFF' : '#475569',
                 fontSize: '12px',
                 fontWeight: 600,
                 cursor: 'pointer',
-                border: '1px solid',
-                borderColor: selectedCategory === cat ? '#2563EB' : '#E2E8F0'
+                border: `1px solid ${selectedCategory === cat ? '#0F2E5C' : '#E2E8F0'}`,
+                transition: 'all 150ms ease'
               }}
             >
               {cat === 'ALL' ? 'All Schemes (4)' : cat}
@@ -130,8 +175,8 @@ export default function IncentivesPage(props) {
                 transition: 'border-color 150ms ease, box-shadow 150ms ease'
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = '#2563EB';
-                e.currentTarget.style.boxShadow = '0 4px 14px rgba(37, 99, 235, 0.08)';
+                e.currentTarget.style.borderColor = '#0F2E5C';
+                e.currentTarget.style.boxShadow = '0 4px 14px rgba(15, 46, 92, 0.1)';
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.borderColor = '#E2E8F0';
@@ -139,7 +184,7 @@ export default function IncentivesPage(props) {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                <span style={{ fontSize: '11px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                   {scheme.id}
                 </span>
                 <StatusChip status="completed" label="Pre-Qualified" size="sm" />
@@ -165,7 +210,7 @@ export default function IncentivesPage(props) {
                     {scheme.unlockedAmount}
                   </div>
                 </div>
-                <span style={{ fontSize: '11px', color: '#2563EB', fontWeight: 600, backgroundColor: '#EFF6FF', padding: '4px 8px', borderRadius: '6px' }}>
+                <span style={{ fontSize: '11px', color: '#0F2E5C', fontWeight: 600, backgroundColor: 'rgba(15,46,92,0.08)', padding: '4px 8px', borderRadius: '6px' }}>
                   {scheme.category}
                 </span>
               </div>
@@ -175,9 +220,12 @@ export default function IncentivesPage(props) {
                   ✓ {scheme.eligibility}
                 </span>
                 <button
-                  onClick={() => alert(`Direct Benefit Claim initiated for ${scheme.name}`)}
+                  onClick={() => {
+                    setApplyingScheme(scheme);
+                    showToast(`Application started for ${scheme.name}. Complete the form below.`);
+                  }}
                   className="btn btn-primary btn-sm"
-                  style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                  style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '4px', backgroundColor: '#0F2E5C', border: 'none' }}
                 >
                   <span>Apply Now</span>
                   <ArrowRight size={13} />
@@ -187,6 +235,14 @@ export default function IncentivesPage(props) {
           ))}
         </div>
       </PageContainer>
+
+      {/* SCHEME APPLICATION MODAL */}
+      {applyingScheme && (
+        <SchemeApplicationModal
+          scheme={applyingScheme}
+          onClose={() => setApplyingScheme(null)}
+        />
+      )}
     </AppShell>
   );
 }

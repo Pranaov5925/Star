@@ -39,10 +39,10 @@ const SECTOR_DISTRIBUTION = [
 ];
 
 const INVESTMENT_TIERS = [
-  { tier: 'Mega Projects (> ₹500 Cr)', count: 48, totalCapex: '₹62,400 Cr', share: '54.2%', color: '#2563EB' },
-  { tier: 'Large Enterprises (₹50 Cr - ₹500 Cr)', count: 214, totalCapex: '₹36,800 Cr', share: '32.0%', color: '#3B82F6' },
-  { tier: 'Medium Industries (₹10 Cr - ₹50 Cr)', count: 480, totalCapex: '₹12,400 Cr', share: '10.8%', color: '#60A5FA' },
-  { tier: 'MSME Units (< ₹10 Cr)', count: 498, totalCapex: '₹3,400 Cr', share: '3.0%', color: '#93C5FD' }
+  { tier: 'Mega Projects (> ₹500 Cr)', count: 48, totalCapex: '₹62,400 Cr', share: '54.2%', color: '#0F2E5C' },
+  { tier: 'Large Enterprises (₹50 Cr - ₹500 Cr)', count: 214, totalCapex: '₹36,800 Cr', share: '32.0%', color: '#1E3A8A' },
+  { tier: 'Medium Industries (₹10 Cr - ₹50 Cr)', count: 480, totalCapex: '₹12,400 Cr', share: '10.8%', color: '#D97706' },
+  { tier: 'MSME Units (< ₹10 Cr)', count: 498, totalCapex: '₹3,400 Cr', share: '3.0%', color: '#F59E0B' }
 ];
 
 const STATE_CORRIDORS = [
@@ -129,7 +129,7 @@ export default function PolicyDashboard(props) {
       key: 'sla',
       label: 'AVERAGE SLA',
       width: '120px',
-      render: (val) => <span style={{ color: '#2563EB', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>{val}</span>
+      render: (val) => <span style={{ color: '#0F2E5C', fontWeight: 600, fontFamily: 'var(--font-mono)' }}>{val}</span>
     },
     {
       key: 'health',
@@ -215,7 +215,7 @@ export default function PolicyDashboard(props) {
         {/* 4 STATE-LEVEL MACRO KPI CARDS */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '16px', marginBottom: '24px' }}>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px', display: 'flex', alignItems: 'center', gap: '14px' }}>
-            <div style={{ width: 42, height: 42, borderRadius: 8, backgroundColor: '#EFF6FF', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#2563EB' }}>
+            <div style={{ width: 42, height: 42, borderRadius: 8, backgroundColor: 'rgba(15, 46, 92, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#0F2E5C' }}>
               <Building2 size={20} />
             </div>
             <div>
@@ -279,9 +279,9 @@ export default function PolicyDashboard(props) {
                 borderRadius: '8px',
                 fontSize: '13px',
                 fontWeight: activeTab === tab.id ? 600 : 500,
-                backgroundColor: activeTab === tab.id ? '#2563EB' : '#FFFFFF',
+                backgroundColor: activeTab === tab.id ? '#0F2E5C' : '#FFFFFF',
                 color: activeTab === tab.id ? '#FFFFFF' : '#475569',
-                border: activeTab === tab.id ? '1px solid #2563EB' : '1px solid #E2E8F0',
+                border: activeTab === tab.id ? '1px solid #0F2E5C' : '1px solid #E2E8F0',
                 cursor: 'pointer',
                 transition: 'all 150ms ease'
               }}
@@ -305,7 +305,7 @@ export default function PolicyDashboard(props) {
                     Active manufacturing investments across key Maharashtra focus sectors.
                   </p>
                 </div>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                <span style={{ fontSize: '12px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                   6 FOCUS SECTORS
                 </span>
               </div>
@@ -325,7 +325,7 @@ export default function PolicyDashboard(props) {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                         SECTOR {idx + 1}
                       </span>
                       <span style={{ fontSize: '11px', fontWeight: 700, color: '#16A34A', backgroundColor: '#F0FDF4', padding: '2px 8px', borderRadius: 4, fontFamily: 'var(--font-mono)' }}>
@@ -342,7 +342,7 @@ export default function PolicyDashboard(props) {
                       </div>
                       <div>
                         <div style={{ color: '#64748B', fontFamily: 'var(--font-mono)' }}>UNITS / TURNAROUND</div>
-                        <div style={{ fontWeight: 600, color: '#2563EB', fontSize: '12px', marginTop: 2 }}>{s.units} units • {s.avgSla}</div>
+                        <div style={{ fontWeight: 600, color: '#0F2E5C', fontSize: '12px', marginTop: 2 }}>{s.units} units • {s.avgSla}</div>
                       </div>
                     </div>
 
@@ -367,7 +367,7 @@ export default function PolicyDashboard(props) {
                 {INVESTMENT_TIERS.map((tier, idx) => (
                   <div key={idx} style={{ padding: '16px', borderRadius: '10px', backgroundColor: '#F8FAFC', border: '1px solid #E2E8F0' }}>
                     <div style={{ fontSize: '12px', fontWeight: 600, color: '#0F172A' }}>{tier.tier}</div>
-                    <div style={{ fontSize: '18px', fontWeight: 700, color: '#2563EB', marginTop: 4 }}>{tier.totalCapex}</div>
+                    <div style={{ fontSize: '18px', fontWeight: 700, color: '#0F2E5C', marginTop: 4 }}>{tier.totalCapex}</div>
                     <div style={{ fontSize: '12px', color: '#64748B', marginTop: 2 }}>{tier.count} Units • {tier.share} of state capex</div>
                   </div>
                 ))}
@@ -414,7 +414,7 @@ export default function PolicyDashboard(props) {
                 <button
                   onClick={() => showToast('GR Simulation Executed: 247 newly eligible industrial units identified in Nagpur, Chandrapur & Amravati!')}
                   style={{
-                    backgroundColor: '#2563EB',
+                    backgroundColor: '#0F2E5C',
                     color: '#FFFFFF',
                     fontSize: '12px',
                     fontWeight: 600,
@@ -465,7 +465,7 @@ export default function PolicyDashboard(props) {
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ fontSize: '11px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                     {ref.dept}
                   </span>
                   <span style={{ fontSize: '11px', fontWeight: 600, color: '#16A34A', backgroundColor: '#F0FDF4', padding: '2px 8px', borderRadius: 4 }}>
@@ -477,7 +477,7 @@ export default function PolicyDashboard(props) {
                   {ref.title}
                 </h4>
 
-                <div style={{ padding: '8px 12px', borderRadius: '8px', backgroundColor: '#EFF6FF', border: '1px solid #BFDBFE', fontSize: '12px', color: '#1E40AF', fontWeight: 600 }}>
+                <div style={{ padding: '8px 12px', borderRadius: '8px', backgroundColor: 'rgba(15, 46, 92, 0.06)', border: '1px solid #CBD5E1', fontSize: '12px', color: '#0F2E5C', fontWeight: 600 }}>
                   Impact: {ref.impact}
                 </div>
 
@@ -533,7 +533,7 @@ export default function PolicyDashboard(props) {
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                 <div style={{ padding: '12px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
                   <div style={{ fontSize: '10px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>AVERAGE SLA</div>
-                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#2563EB', marginTop: 2 }}>{selectedCorridor.sla}</div>
+                  <div style={{ fontSize: '16px', fontWeight: 700, color: '#0F2E5C', marginTop: 2 }}>{selectedCorridor.sla}</div>
                 </div>
                 <div style={{ padding: '12px', borderRadius: '8px', border: '1px solid #E2E8F0' }}>
                   <div style={{ fontSize: '10px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>HEALTH SCORE</div>

@@ -14,16 +14,17 @@ export default function PageHero({
 }) {
   return (
     <div
-      className="blueprint-card blueprint-card-corner-marks"
+      className="blueprint-card"
       style={{
-        backgroundColor: '#FFFFFF',
-        border: '1px solid #E2E8F0',
-        borderRadius: '24px',
-        padding: '28px 32px',
-        boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+        background: 'linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%)',
+        border: '1px solid #CBD5E1',
+        borderTop: '3px solid #0F2E5C',
+        borderRadius: '14px',
+        padding: '24px 28px',
+        boxShadow: '0 4px 16px -2px rgba(15, 46, 92, 0.06)',
         display: 'flex',
         flexDirection: 'column',
-        gap: '20px',
+        gap: '18px',
         position: 'relative'
       }}
     >
@@ -34,8 +35,12 @@ export default function PageHero({
             <span
               style={{
                 fontSize: '11px',
-                fontWeight: 700,
-                color: '#2563EB',
+                fontWeight: 800,
+                color: '#0F2E5C',
+                backgroundColor: '#EFF6FF',
+                border: '1px solid #BFDBFE',
+                padding: '3px 8px',
+                borderRadius: '6px',
                 fontFamily: 'var(--font-mono)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.06em'

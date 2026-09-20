@@ -19,6 +19,9 @@ import RenewalsPage from './pages/entrepreneur/RenewalsPage';
 import GrievancesPage from './pages/entrepreneur/GrievancesPage';
 import AIAssistantPage from './pages/entrepreneur/AIAssistantPage';
 import NotificationsPage from './pages/entrepreneur/NotificationsPage';
+import ChangeImpactPage from './pages/entrepreneur/ChangeImpactPage';
+import DependencyGraphPage from './pages/entrepreneur/DependencyGraphPage';
+import DepartmentPipelinePage from './pages/entrepreneur/DepartmentPipelinePage';
 
 // Settings & Support
 import SettingsPage from './pages/settings/SettingsPage';
@@ -39,6 +42,7 @@ import PolicyDashboard from './pages/policymaker/PolicyDashboard';
 import AdminDashboard from './pages/admin/AdminDashboard';
 
 import { ProjectProvider } from './context/ProjectContext';
+import ErrorBoundary from './components/ui/ErrorBoundary';
 
 export default function App() {
   // Global portal switcher state - makes demo switching instant
@@ -47,9 +51,10 @@ export default function App() {
   const portalProps = { portal, onPortalChange: (p) => setPortal(p) };
 
   return (
-    <ProjectProvider>
-      <BrowserRouter>
-        <Routes>
+    <ErrorBoundary>
+      <ProjectProvider>
+        <BrowserRouter>
+          <Routes>
           {/* Public */}
           <Route path="/" element={<LandingPage />} />
           <Route path="/login" element={<LoginPage />} />
@@ -59,6 +64,9 @@ export default function App() {
           <Route path="/dashboard" element={<EntrepreneurDashboard {...portalProps} />} />
           <Route path="/projects" element={<ProjectsPage {...portalProps} />} />
           <Route path="/approval-navigator" element={<ApprovalNavigatorPage {...portalProps} />} />
+          <Route path="/dependency-graph" element={<DependencyGraphPage {...portalProps} />} />
+          <Route path="/department-pipeline" element={<DepartmentPipelinePage {...portalProps} />} />
+          <Route path="/change-impact" element={<ChangeImpactPage {...portalProps} />} />
           <Route path="/document-vault" element={<DocumentVaultPage {...portalProps} />} />
           <Route path="/applications" element={<ApplicationsPage {...portalProps} />} />
           <Route path="/compliance" element={<CompliancePage {...portalProps} />} />
@@ -101,5 +109,6 @@ export default function App() {
         </Routes>
       </BrowserRouter>
     </ProjectProvider>
+  </ErrorBoundary>
   );
 }

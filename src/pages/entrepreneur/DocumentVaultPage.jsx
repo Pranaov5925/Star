@@ -28,6 +28,7 @@ import StatusChip from '../../components/ui/StatusChip';
 import { useProject } from '../../context/ProjectContext';
 import DocumentPreValidationModal from '../../components/ui/DocumentPreValidationModal';
 import VerifiedDataVaultTable from '../../components/ui/VerifiedDataVaultTable';
+import StatutoryCertificateModal from '../../components/ui/StatutoryCertificateModal';
 
 const DOC_CATEGORIES = [
   { id: 'all', label: 'All Documents', count: 18 },
@@ -129,6 +130,7 @@ export default function DocumentVaultPage(props) {
   const [scanning, setScanning] = useState(false);
   const [feedbackToast, setFeedbackToast] = useState(null);
   const [isPreValidationOpen, setIsPreValidationOpen] = useState(false);
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
 
   const showToast = (msg) => {
     setFeedbackToast(msg);
@@ -214,8 +216,8 @@ export default function DocumentVaultPage(props) {
           </div>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>UNDER SCRUTINY</div>
-            <div style={{ fontSize: '20px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)', marginTop: 4 }}>2 In Review</div>
-            <div style={{ fontSize: '11px', color: '#2563EB', marginTop: 2 }}>DISH & MSEDCL Technical Desk</div>
+            <div style={{ fontSize: '20px', fontWeight: 700, color: '#D97706', fontFamily: 'var(--font-mono)', marginTop: 4 }}>2 In Review</div>
+            <div style={{ fontSize: '11px', color: '#D97706', marginTop: 2 }}>DISH & MSEDCL Technical Desk</div>
           </div>
           <div style={{ backgroundColor: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: '12px', padding: '16px' }}>
             <div style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>ACTION REQUIRED</div>
@@ -229,12 +231,12 @@ export default function DocumentVaultPage(props) {
           onClick={handleUploadSim}
           style={{
             backgroundColor: '#FFFFFF',
-            border: '2px dashed #3B82F6',
+            border: '2px dashed #0F2E5C',
             borderRadius: '14px',
             padding: '24px 20px',
             textAlign: 'center',
             cursor: 'pointer',
-            boxShadow: '0 1px 4px rgba(37, 99, 235, 0.04)',
+            boxShadow: '0 1px 4px rgba(15, 46, 92, 0.04)',
             marginBottom: '20px',
             position: 'relative',
             overflow: 'hidden',
@@ -248,8 +250,8 @@ export default function DocumentVaultPage(props) {
                 width: 44,
                 height: 44,
                 borderRadius: 10,
-                backgroundColor: '#EFF6FF',
-                color: '#2563EB',
+                backgroundColor: 'rgba(15, 46, 92, 0.08)',
+                color: '#0F2E5C',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -368,20 +370,20 @@ export default function DocumentVaultPage(props) {
                     style={{
                       padding: '14px 16px',
                       borderRadius: '10px',
-                      border: isSelected ? '2px solid #2563EB' : '1px solid #E2E8F0',
+                      border: isSelected ? '2px solid #0F2E5C' : '1px solid #E2E8F0',
                       backgroundColor: isSelected ? '#F8FAFC' : '#FFFFFF',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       gap: '12px',
-                      boxShadow: isSelected ? '0 2px 8px rgba(37, 99, 235, 0.06)' : 'none',
+                      boxShadow: isSelected ? '0 2px 8px rgba(15, 46, 92, 0.08)' : 'none',
                       transition: 'all 150ms ease'
                     }}
                   >
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                           {doc.id}
                         </span>
                         <StatusChip status={doc.status} size="sm" />
@@ -408,7 +410,7 @@ export default function DocumentVaultPage(props) {
                         style={{
                           fontSize: '11px',
                           fontWeight: 700,
-                          color: isVerified ? '#16A34A' : '#2563EB',
+                          color: isVerified ? '#16A34A' : '#D97706',
                           fontFamily: 'var(--font-mono)'
                         }}
                       >
@@ -570,8 +572,8 @@ export default function DocumentVaultPage(props) {
                         width: 22,
                         height: 22,
                         borderRadius: '50%',
-                        backgroundColor: selectedDoc.status === 'verified' ? '#DCFCE7' : '#EFF6FF',
-                        border: selectedDoc.status === 'verified' ? '2px solid #16A34A' : '2px solid #2563EB',
+                        backgroundColor: selectedDoc.status === 'verified' ? '#DCFCE7' : '#FEF3C7',
+                        border: selectedDoc.status === 'verified' ? '2px solid #16A34A' : '2px solid #D97706',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
@@ -582,7 +584,7 @@ export default function DocumentVaultPage(props) {
                       {selectedDoc.status === 'verified' ? (
                         <Check size={12} color="#16A34A" strokeWidth={3} />
                       ) : (
-                        <Clock size={12} color="#2563EB" />
+                        <Clock size={12} color="#D97706" />
                       )}
                     </div>
                     <div>
@@ -678,25 +680,75 @@ export default function DocumentVaultPage(props) {
               </div>
 
               {/* Actions */}
-              <button
-                onClick={() => showToast(`Downloaded verified dossier: ${selectedDoc.id}`)}
-                className="btn btn-secondary"
-                style={{
-                  width: '100%',
-                  marginTop: '4px',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  fontSize: '12px'
-                }}
-              >
-                <Download size={14} />
-                <span>Download Verified PDF</span>
-              </button>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '12px' }}>
+                {selectedDoc.status === 'verified' && (
+                  <button
+                    onClick={() => setSelectedCertificate({
+                      serviceName: selectedDoc.name,
+                      department: selectedDoc.deptShared?.includes('MPCB')
+                        ? 'Maharashtra Pollution Control Board (MPCB)'
+                        : 'Directorate of Industrial Safety & Health (DISH)',
+                      deptMarathi: 'महाराष्ट्र शासन - अधिकृत मंजुरी आदेश',
+                      applicationId: selectedDoc.id,
+                      ackNo: `MAITRI-VAULT-${selectedDoc.id}`,
+                      status: 'Approved',
+                      approvedDate: selectedDoc.uploadedDate || '18 Sep 2026',
+                      signedBy: 'Competent Authority, Maharashtra Single Window Secretariat',
+                      conditions: [
+                        'Strict adherence to statutory standards under Government of Maharashtra Industrial Policy 2019.',
+                        'Zero liquid discharge protocols shall be maintained in accordance with MPCB/CPCB guidelines.',
+                        'Digital sanction verified with 2048-bit sovereign DSC and valid under Section 65B of Indian Evidence Act.'
+                      ],
+                      validity: '5 Years from Date of Issue',
+                      actRef: 'Maharashtra Single Window Clearance Act & RTS Act 2015'
+                    })}
+                    className="btn"
+                    style={{
+                      backgroundColor: '#0F2E5C',
+                      color: '#FFFFFF',
+                      width: '100%',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '8px',
+                      fontSize: '12px',
+                      fontWeight: 600,
+                      padding: '10px 14px',
+                      borderRadius: '8px',
+                      boxShadow: '0 2px 8px rgba(15, 46, 92, 0.2)',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <FileCheck size={14} color="#F59E0B" />
+                    <span>View QR-Verified Sanction Certificate</span>
+                  </button>
+                )}
+                <button
+                  onClick={() => showToast(`Downloaded verified dossier: ${selectedDoc.id}`)}
+                  className="btn btn-secondary"
+                  style={{
+                    width: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '8px',
+                    fontSize: '12px'
+                  }}
+                >
+                  <Download size={14} />
+                  <span>Download Verified PDF</span>
+                </button>
+              </div>
             </div>
           )}
         </div>
+
+        {selectedCertificate && (
+          <StatutoryCertificateModal
+            clearance={selectedCertificate}
+            onClose={() => setSelectedCertificate(null)}
+          />
+        )}
       </PageContainer>
     </AppShell>
   );

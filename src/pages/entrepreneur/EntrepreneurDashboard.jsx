@@ -37,6 +37,14 @@ import WhatIfSimulatorModal from '../../components/ui/WhatIfSimulatorModal';
 import { useProject } from '../../context/ProjectContext';
 import ApprovalWaterfallChart from '../../components/ui/ApprovalWaterfallChart';
 import ApplicationStatusDonut from '../../components/ui/ApplicationStatusDonut';
+import SLAPredictionGauge from '../../components/ui/SLAPredictionGauge';
+import IndustrialRiskRadar from '../../components/ui/IndustrialRiskRadar';
+import ZeroDefectAuditModal from '../../components/ui/ZeroDefectAuditModal';
+import PreSubmissionChecklistModal from '../../components/ui/PreSubmissionChecklistModal';
+import QueryResolutionModal from '../../components/ui/QueryResolutionModal';
+import StatutoryCertificateModal from '../../components/ui/StatutoryCertificateModal';
+import { ClipboardCheck } from 'lucide-react';
+import ChecklistGeneratorModal from '../../components/ui/ChecklistGeneratorModal';
 
 /* ============================================================
    FALLBACK LIFECYCLE & ACTIVITY DATA
@@ -119,8 +127,13 @@ export default function EntrepreneurDashboard(props) {
   const navigate = useNavigate();
   const { activeProject, selectedOrg } = useProject();
 
-  const [activeTab, setActiveTab] = useState('clearances'); // 'clearances' | 'lifecycle' | 'health'
+  const [activeTab, setActiveTab] = useState('clearances'); // 'clearances' | 'analytics' | 'lifecycle' | 'health'
   const [whatIfOpen, setWhatIfOpen] = useState(false);
+  const [zeroDefectOpen, setZeroDefectOpen] = useState(false);
+  const [preAuditOpen, setPreAuditOpen] = useState(false);
+  const [queryModalClearance, setQueryModalClearance] = useState(null);
+  const [certModalOpen, setCertModalOpen] = useState(false);
+  const [checklistGenOpen, setChecklistGenOpen] = useState(false);
 
   // Derive dynamic collections from activeProject with fallbacks
   const currentClearances = activeProject?.activeClearances?.length > 0
@@ -169,45 +182,60 @@ export default function EntrepreneurDashboard(props) {
           status={activeProject?.status || 'in-progress'}
           actions={[
             {
-              label: `Applications Register (${approvalsTot})`,
-              icon: FileText,
-              onClick: () => navigate('/applications'),
+              label: 'Approval Checklist Generator',
+              icon: ClipboardCheck,
+              onClick: () => setChecklistGenOpen(true)
+            },
+            {
+              label: 'Pre-Submission Audit',
+              icon: ClipboardCheck,
+              onClick: () => setPreAuditOpen(true),
               primary: true
             },
             {
-              label: `Document Vault (${activeProject?.documentsCount || 18})`,
-              icon: FileCheck,
-              onClick: () => navigate('/document-vault')
+              label: 'Zero-Defect Audit',
+              icon: ShieldCheck,
+              onClick: () => setZeroDefectOpen(true)
             },
             {
-              label: 'What-If Simulator',
+              label: 'Change Impact (What-If)',
               icon: Sparkles,
-              onClick: () => setWhatIfOpen(true)
+              onClick: () => navigate('/change-impact')
+            },
+            {
+              label: 'Approval DAG',
+              icon: GitBranch,
+              onClick: () => navigate('/dependency-graph')
+            },
+            {
+              label: `Vault (${activeProject?.documentsCount || 18})`,
+              icon: FileCheck,
+              onClick: () => navigate('/document-vault')
             }
           ]}
           metrics={[
             {
-              label: 'STATUTORY APPROVALS',
+              label: 'CLEARANCES ACTIVE',
               value: `${approvalsComp} of ${approvalsTot}`,
-              color: '#2563EB',
-              sub: `${approvalsPct}% Issued • ${activeProject?.stage || 'Stage 4 Active'}`
+              color: '#0A2540',
+              sub: `${approvalsPct}% Issued • Red Category Unit`
             },
             {
-              label: 'ACTION REQUIRED',
+              label: 'URGENT ACTION',
               value: pendingActionsCount > 0 ? `${pendingActionsCount} Urgent Action` : '0 Actions Required',
-              color: pendingActionsCount > 0 ? '#EA580C' : '#16A34A',
-              sub: activeProject?.urgentQuery || 'All clearances on track'
+              color: '#DC2626',
+              sub: 'RO Mass Balance Query Pending'
             },
             {
-              label: 'UPCOMING INSPECTION',
-              value: activeProject?.upcomingInspection?.date || 'None Scheduled',
-              color: '#4F46E5',
-              sub: activeProject?.upcomingInspection?.dept || 'No audits pending'
+              label: 'NEXT MILESTONE',
+              value: '18 Sep 2026',
+              color: '#D97706',
+              sub: 'MPCB CTE Scrutiny Deadline'
             },
             {
               label: 'RTS SLA COMPLIANCE',
               value: activeProject?.rtsSlaCompliance || '100% On-Time',
-              color: '#16A34A',
+              color: '#059669',
               sub: 'Zero Breaches • Statutory Safe'
             }
           ]}
@@ -262,9 +290,9 @@ export default function EntrepreneurDashboard(props) {
             style={{
               padding: '10px 16px',
               fontSize: '13px',
-              fontWeight: activeTab === 'clearances' ? 600 : 500,
-              color: activeTab === 'clearances' ? '#2563EB' : '#64748B',
-              borderBottom: activeTab === 'clearances' ? '2px solid #2563EB' : '2px solid transparent',
+              fontWeight: activeTab === 'clearances' ? 700 : 500,
+              color: activeTab === 'clearances' ? '#0F2E5C' : '#64748B',
+              borderBottom: activeTab === 'clearances' ? '2px solid #0F2E5C' : '2px solid transparent',
               background: 'none',
               border: 'none',
               cursor: 'pointer',
@@ -274,15 +302,15 @@ export default function EntrepreneurDashboard(props) {
               whiteSpace: 'nowrap'
             }}
           >
-            <AlertCircle size={15} color={activeTab === 'clearances' ? '#2563EB' : '#64748B'} />
+            <AlertCircle size={15} color={activeTab === 'clearances' ? '#0F2E5C' : '#64748B'} />
             <span>Active Priorities</span>
             <span
               style={{
                 fontSize: '11px',
                 padding: '1px 6px',
                 borderRadius: 9999,
-                backgroundColor: '#EFF6FF',
-                color: '#2563EB',
+                backgroundColor: activeTab === 'clearances' ? '#EDF3FA' : '#F1F5F9',
+                color: activeTab === 'clearances' ? '#0F2E5C' : '#64748B',
                 fontWeight: 700,
                 fontFamily: 'var(--font-mono)'
               }}
@@ -296,9 +324,9 @@ export default function EntrepreneurDashboard(props) {
             style={{
               padding: '10px 16px',
               fontSize: '13px',
-              fontWeight: activeTab === 'analytics' ? 600 : 500,
-              color: activeTab === 'analytics' ? '#2563EB' : '#64748B',
-              borderBottom: activeTab === 'analytics' ? '2px solid #2563EB' : '2px solid transparent',
+              fontWeight: activeTab === 'analytics' ? 700 : 500,
+              color: activeTab === 'analytics' ? '#0F2E5C' : '#64748B',
+              borderBottom: activeTab === 'analytics' ? '2px solid #0F2E5C' : '2px solid transparent',
               background: 'none',
               border: 'none',
               cursor: 'pointer',
@@ -308,19 +336,18 @@ export default function EntrepreneurDashboard(props) {
               whiteSpace: 'nowrap'
             }}
           >
-            <TrendingUp size={15} color={activeTab === 'analytics' ? '#2563EB' : '#64748B'} />
+            <TrendingUp size={15} color={activeTab === 'analytics' ? '#0F2E5C' : '#64748B'} />
             <span>Analytics & Timeline Curve</span>
           </button>
-
 
           <button
             onClick={() => setActiveTab('lifecycle')}
             style={{
               padding: '10px 16px',
               fontSize: '13px',
-              fontWeight: activeTab === 'lifecycle' ? 600 : 500,
-              color: activeTab === 'lifecycle' ? '#2563EB' : '#64748B',
-              borderBottom: activeTab === 'lifecycle' ? '2px solid #2563EB' : '2px solid transparent',
+              fontWeight: activeTab === 'lifecycle' ? 700 : 500,
+              color: activeTab === 'lifecycle' ? '#0F2E5C' : '#64748B',
+              borderBottom: activeTab === 'lifecycle' ? '2px solid #0F2E5C' : '2px solid transparent',
               background: 'none',
               border: 'none',
               cursor: 'pointer',
@@ -330,7 +357,7 @@ export default function EntrepreneurDashboard(props) {
               whiteSpace: 'nowrap'
             }}
           >
-            <Layers size={15} color={activeTab === 'lifecycle' ? '#2563EB' : '#64748B'} />
+            <Layers size={15} color={activeTab === 'lifecycle' ? '#0F2E5C' : '#64748B'} />
             <span>9-Stage Lifecycle Timeline</span>
             <span
               style={{
@@ -396,9 +423,23 @@ export default function EntrepreneurDashboard(props) {
             3. TAB 1: ACTIVE CLEARANCE PRIORITIES & FOCUSED TWO-COLUMN
             ============================================================ */}
         {activeTab === 'clearances' && (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', minWidth: 0, gap: '24px' }}>
-            {/* LEFT: ACTIVE CLEARANCE ACTIONS REQUIRING ATTENTION */}
-            <section
+          <div>
+            {/* SLIDE 2 EXECUTIVE INTELLIGENCE ROW: INDUSTRIAL RISK MATRIX + SLA PREDICTION GAUGE */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                gap: '20px',
+                marginBottom: '24px'
+              }}
+            >
+              <IndustrialRiskRadar />
+              <SLAPredictionGauge onRemediate={() => setZeroDefectOpen(true)} />
+            </div>
+
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', minWidth: 0, gap: '24px' }}>
+              {/* LEFT: ACTIVE CLEARANCE ACTIONS REQUIRING ATTENTION */}
+              <section
               style={{
                 backgroundColor: '#FFFFFF',
                 border: '1px solid #E2E8F0',
@@ -422,7 +463,7 @@ export default function EntrepreneurDashboard(props) {
                 <button
                   onClick={() => navigate('/applications')}
                   className="btn btn-ghost btn-sm"
-                  style={{ fontSize: '12px', color: '#2563EB', display: 'flex', alignItems: 'center', gap: '4px' }}
+                  style={{ fontSize: '12px', color: '#0F2E5C', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}
                 >
                   <span>All Applications ({approvalsTot})</span>
                   <ChevronRight size={14} />
@@ -445,7 +486,7 @@ export default function EntrepreneurDashboard(props) {
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#2563EB', fontFamily: 'var(--font-mono)' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
                           {item.code}
                         </span>
                         <StatusChip status={item.status} size="sm" />
@@ -454,7 +495,7 @@ export default function EntrepreneurDashboard(props) {
                         style={{
                           fontSize: '12px',
                           fontWeight: 700,
-                          color: item.status === 'query' ? '#EA580C' : '#2563EB',
+                          color: item.status === 'query' ? '#EA580C' : '#0F2E5C',
                           fontFamily: 'var(--font-mono)'
                         }}
                       >
@@ -495,11 +536,42 @@ export default function EntrepreneurDashboard(props) {
                       </button>
                       {item.status === 'query' && (
                         <button
-                          onClick={() => navigate('/document-vault')}
-                          className="btn btn-primary btn-sm"
-                          style={{ fontSize: '11px', padding: '5px 12px' }}
+                          onClick={() => setQueryModalClearance(item)}
+                          className="btn btn-sm"
+                          style={{
+                            fontSize: '11px',
+                            padding: '5px 12px',
+                            backgroundColor: '#D97706',
+                            color: '#FFFFFF',
+                            fontWeight: 700,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            boxShadow: '0 2px 6px rgba(217, 119, 6, 0.3)'
+                          }}
                         >
-                          Upload Proof to Vault
+                          <AlertTriangle size={12} />
+                          <span>Respond to Statutory Query</span>
+                        </button>
+                      )}
+                      {item.status === 'approved' && (
+                        <button
+                          onClick={() => setCertModalOpen(true)}
+                          className="btn btn-sm"
+                          style={{
+                            fontSize: '11px',
+                            padding: '5px 12px',
+                            backgroundColor: '#059669',
+                            color: '#FFFFFF',
+                            fontWeight: 700,
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                            boxShadow: '0 2px 6px rgba(5, 150, 105, 0.3)'
+                          }}
+                        >
+                          <Award size={12} />
+                          <span>View Sanction Certificate</span>
                         </button>
                       )}
                     </div>
@@ -608,7 +680,7 @@ export default function EntrepreneurDashboard(props) {
                   </h4>
                   <span
                     onClick={() => navigate('/notifications')}
-                    style={{ fontSize: '11px', color: '#2563EB', cursor: 'pointer', fontWeight: 600 }}
+                    style={{ fontSize: '11px', color: '#0F2E5C', cursor: 'pointer', fontWeight: 700 }}
                   >
                     View All
                   </span>
@@ -630,7 +702,7 @@ export default function EntrepreneurDashboard(props) {
                           width: '8px',
                           height: '8px',
                           borderRadius: '50%',
-                          backgroundColor: act.type === 'upload' ? '#EA580C' : act.type === 'success' ? '#16A34A' : '#2563EB',
+                          backgroundColor: act.type === 'upload' ? '#EA580C' : act.type === 'success' ? '#16A34A' : '#0F2E5C',
                           marginTop: '5px',
                           flexShrink: 0
                         }}
@@ -650,7 +722,8 @@ export default function EntrepreneurDashboard(props) {
               </section>
             </div>
           </div>
-        )}
+        </div>
+      )}
 
         {/* ============================================================
             4. TAB 2: INTERACTIVE 9-STAGE LIFECYCLE TIMELINE
@@ -921,6 +994,35 @@ export default function EntrepreneurDashboard(props) {
             6. GLOBAL WHAT-IF SIMULATOR MODAL (SINGLETON)
             ============================================================ */}
         <WhatIfSimulatorModal isOpen={whatIfOpen} onClose={() => setWhatIfOpen(false)} />
+
+        {/* 7. ZERO-DEFECT PRE-SUBMISSION AUDIT MODAL (SLIDE 2 & 3) */}
+        <ZeroDefectAuditModal isOpen={zeroDefectOpen} onClose={() => setZeroDefectOpen(false)} />
+
+        {/* 8. PRE-SUBMISSION STATUTORY READINESS CHECKLIST MODAL */}
+        <PreSubmissionChecklistModal
+          isOpen={preAuditOpen}
+          onClose={() => setPreAuditOpen(false)}
+          targetApproval="MPCB Consent to Establish (CTE - Red Category ZLD)"
+        />
+
+        {/* 9. TWO-WAY OFFICIAL SCRUTINY QUERY RESOLUTION MODAL */}
+        <QueryResolutionModal
+          isOpen={!!queryModalClearance}
+          onClose={() => setQueryModalClearance(null)}
+          clearanceId={queryModalClearance?.id || 'CLR-MPCB-08491'}
+          clearanceName={queryModalClearance?.name || 'MPCB Consent to Establish'}
+        />
+
+        {/* 10. QR-VERIFIED CLASS 3 DSC STATUTORY SANCTION CERTIFICATE MODAL */}
+        <StatutoryCertificateModal
+          isOpen={certModalOpen}
+          onClose={() => setCertModalOpen(false)}
+        />
+
+        {/* 11. APPROVAL CHECKLIST GENERATOR WIZARD */}
+        {checklistGenOpen && (
+          <ChecklistGeneratorModal onClose={() => setChecklistGenOpen(false)} />
+        )}
       </PageContainer>
     </AppShell>
   );

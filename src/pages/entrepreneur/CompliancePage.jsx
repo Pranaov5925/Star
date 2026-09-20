@@ -16,9 +16,9 @@ import {
   Check,
   FileText,
   Building,
-  Filter,
   Activity,
-  AlertCircle
+  AlertCircle,
+  ClipboardCheck
 } from 'lucide-react';
 import AppShell from '../../components/layout/AppShell';
 import PageContainer from '../../components/layout/PageContainer';
@@ -26,6 +26,7 @@ import PageHeader from '../../components/layout/PageHeader';
 import StatusChip from '../../components/ui/StatusChip';
 import EnterpriseTable from '../../components/ui/EnterpriseTable';
 import { useProject } from '../../context/ProjectContext';
+import PreSubmissionChecklistModal from '../../components/ui/PreSubmissionChecklistModal';
 
 /* ============================================================
    DATA REGISTERS: FILINGS, LICENCES, RENEWALS, RISK MATRIX
@@ -263,6 +264,7 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
   const [selectedRisk, setSelectedRisk] = useState(MATRIX_RISKS[0]);
   const [selectedQuarter, setSelectedQuarter] = useState(null);
   const [feedbackToast, setFeedbackToast] = useState(null);
+  const [preAuditOpen, setPreAuditOpen] = useState(false);
 
   const showToast = (msg) => {
     setFeedbackToast(msg);
@@ -444,6 +446,13 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
             icon: ShieldCheck,
             onClick: () => showToast('Exporting complete statutory compliance dossier...')
           }}
+          secondaryActions={[
+            {
+              label: 'Pre-Submission Statutory Audit',
+              icon: ClipboardCheck,
+              onClick: () => setPreAuditOpen(true)
+            }
+          ]}
         />
 
         {/* METRICS SUMMARY STRIP */}
@@ -805,33 +814,177 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
             </div>
           )}
 
-          {/* TAB 3: RENEWALS RADAR (ENTERPRISE TABLE) */}
+          {/* TAB 3: RENEWALS RADAR — CALENDAR EXPIRY VIEW */}
           {activeTab === 'renewals' && (
-            <div>
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              {/* Expiry Band Legend */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
                 <div>
                   <h4 style={{ fontSize: '15px', fontWeight: 600, color: '#0F172A', margin: 0 }}>
-                    Upcoming Permit & NOC Renewals
+                    Renewal Radar — Permit Expiry Calendar
                   </h4>
                   <p style={{ fontSize: '12px', color: '#64748B', margin: '2px 0 0 0' }}>
-                    Automated 90-day early warning radar for operating permits approaching expiry.
+                    Proactive 90/60/30-day early warning system. Initiate renewals before deadline to maintain uninterrupted operations.
                   </p>
                 </div>
                 <button
-                  onClick={() => showToast('All eligible renewals pre-filled successfully.')}
+                  onClick={() => showToast('All eligible renewals pre-filled successfully using Vault documents.')}
                   className="btn btn-primary btn-sm"
+                  style={{ backgroundColor: '#0F2E5C', border: 'none', display: 'flex', alignItems: 'center', gap: '6px' }}
                 >
+                  <RefreshCw size={13} />
                   Bulk Pre-Fill Renewals
                 </button>
               </div>
 
-              <EnterpriseTable
-                columns={renewalColumns}
-                data={RENEWALS}
-                searchable={false}
-              />
+              {/* Urgency Band Indicators */}
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                {[
+                  { color: '#DC2626', bg: '#FEF2F2', border: '#FECACA', label: 'Critical: < 30 days' },
+                  { color: '#D97706', bg: '#FFFBEB', border: '#FDE68A', label: 'Warning: 30–60 days' },
+                  { color: '#D97706', bg: '#FEF3C7', border: '#FCD34D', label: 'Advisory: 60–90 days' },
+                  { color: '#16A34A', bg: '#F0FDF4', border: '#BBF7D0', label: 'Healthy: > 90 days' },
+                ].map(band => (
+                  <div key={band.label} style={{ display: 'flex', alignItems: 'center', gap: '6px', padding: '4px 10px', borderRadius: '6px', backgroundColor: band.bg, border: `1px solid ${band.border}` }}>
+                    <div style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: band.color }} />
+                    <span style={{ fontSize: '11px', fontWeight: 600, color: band.color }}>{band.label}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Renewal Cards */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))', gap: '16px' }}>
+                {[
+                  {
+                    id: 'RNW-2026-001',
+                    licenceName: 'Provisional Fire Safety NOC Renewal',
+                    dept: 'Directorate of Maharashtra Fire Services (MFES)',
+                    expiryDate: '01 Aug 2027',
+                    daysRemaining: 334,
+                    renewalFee: '₹25,000',
+                    docRef: 'MFES/NOC/2026/P-849',
+                    docsRequired: ['Building Occupancy Certificate', 'Fire Hydrant Flow Test Report', 'Sprinkler Inspection Form B']
+                  },
+                  {
+                    id: 'RNW-2026-002',
+                    licenceName: 'MPCB Annual Green Consent Renewal (CTO)',
+                    dept: 'Maharashtra Pollution Control Board',
+                    expiryDate: '31 Dec 2027',
+                    daysRemaining: 485,
+                    renewalFee: '₹1,50,000',
+                    docRef: 'MPCB/NGP/CTO/2026/8491',
+                    docsRequired: ['Annual Environmental Audit Report', 'CEMS Telemetry Calibration Certificate', 'ZLD Performance Report (Q3-Q4)']
+                  },
+                  {
+                    id: 'RNW-2026-003',
+                    licenceName: 'Factory Licence Renewal (Form 6)',
+                    dept: 'Directorate of Industrial Safety & Health (DISH)',
+                    expiryDate: '31 Dec 2026',
+                    daysRemaining: 102,
+                    renewalFee: '₹85,000',
+                    docRef: 'DISH/MFR/2026/NGP-09204',
+                    docsRequired: ['Factory Safety Committee Meeting Minutes', 'Chartered Structural Stability Certificate', 'Fire Egress Compliance Cert']
+                  },
+                  {
+                    id: 'RNW-2026-004',
+                    licenceName: 'Petroleum Storage Licence Renewal',
+                    dept: 'PESO (Petroleum & Explosives Safety Org.)',
+                    expiryDate: '15 Oct 2026',
+                    daysRemaining: 25,
+                    renewalFee: '₹12,000',
+                    docRef: 'PESO/NGP/PSL/2026-441',
+                    docsRequired: ['Tank Thickness Test Report', 'CCOE Inspector Clearance', 'Grounding Test Verification']
+                  }
+                ].map(rnw => {
+                  const urgent = rnw.daysRemaining < 30;
+                  const warning = rnw.daysRemaining >= 30 && rnw.daysRemaining < 60;
+                  const advisory = rnw.daysRemaining >= 60 && rnw.daysRemaining < 90;
+                  const healthy = rnw.daysRemaining >= 90;
+                  const urgencyColor = urgent ? '#DC2626' : warning ? '#D97706' : advisory ? '#D97706' : '#16A34A';
+                  const urgencyBg = urgent ? '#FEF2F2' : warning ? '#FFFBEB' : advisory ? '#FEF3C7' : '#F0FDF4';
+                  const urgencyBorder = urgent ? '#FECACA' : warning ? '#FDE68A' : advisory ? '#FCD34D' : '#BBF7D0';
+                  const urgencyLabel = urgent ? '⚠ URGENT — Act Now' : warning ? 'WARNING — Initiate Soon' : advisory ? 'ADVISORY — Plan Now' : '✓ HEALTHY';
+
+                  // Timeline bar width
+                  const barPct = Math.min(100, Math.max(5, (rnw.daysRemaining / 365) * 100));
+
+                  return (
+                    <div key={rnw.id} style={{
+                      backgroundColor: '#FFFFFF',
+                      border: `1px solid ${urgent ? '#FECACA' : warning ? '#FDE68A' : '#E2E8F0'}`,
+                      borderRadius: '14px',
+                      padding: '20px',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '14px',
+                      boxShadow: urgent ? '0 0 0 2px rgba(220,38,38,0.12)' : 'none'
+                    }}>
+                      {/* Header */}
+                      <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '10px' }}>
+                        <div style={{ flex: 1, minWidth: 0 }}>
+                          <div style={{ fontSize: '13px', fontWeight: 700, color: '#0F172A', lineHeight: 1.3 }}>{rnw.licenceName}</div>
+                          <div style={{ fontSize: '11px', color: '#64748B', marginTop: 3 }}>{rnw.dept}</div>
+                        </div>
+                        <span style={{
+                          fontSize: '10px', fontWeight: 700, color: urgencyColor,
+                          backgroundColor: urgencyBg, border: `1px solid ${urgencyBorder}`,
+                          padding: '2px 7px', borderRadius: '5px', flexShrink: 0
+                        }}>
+                          {urgencyLabel}
+                        </span>
+                      </div>
+
+                      {/* Expiry Timeline Bar */}
+                      <div>
+                        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '11px', marginBottom: '5px' }}>
+                          <span style={{ color: '#64748B', fontFamily: 'var(--font-mono)' }}>Expires: <strong style={{ color: '#0F172A' }}>{rnw.expiryDate}</strong></span>
+                          <span style={{ fontWeight: 700, color: urgencyColor, fontFamily: 'var(--font-mono)' }}>{rnw.daysRemaining} days left</span>
+                        </div>
+                        <div style={{ height: 8, backgroundColor: '#E2E8F0', borderRadius: 4, overflow: 'hidden' }}>
+                          <div style={{
+                            height: '100%', width: `${barPct}%`,
+                            backgroundColor: urgencyColor, borderRadius: 4,
+                            transition: 'width 0.5s ease'
+                          }} />
+                        </div>
+                      </div>
+
+                      {/* Required Docs (Vault Linkage) */}
+                      <div>
+                        <div style={{ fontSize: '10px', fontWeight: 700, color: '#64748B', fontFamily: 'var(--font-mono)', marginBottom: '6px' }}>REQUIRED DOCUMENTS (FROM VAULT)</div>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                          {rnw.docsRequired.map((doc, i) => (
+                            <div key={i} style={{ fontSize: '11px', color: '#475569', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                              <CheckCircle2 size={11} color="#16A34A" />
+                              {doc}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Action Footer */}
+                      <div style={{ paddingTop: '10px', borderTop: '1px solid #F1F5F9', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <div style={{ fontSize: '11px', color: '#64748B' }}>Fee: <strong style={{ color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>{rnw.renewalFee}</strong></div>
+                        <button
+                          onClick={() => showToast(`Renewal initiated for ${rnw.licenceName}. Vault documents pre-filled. Reference: ${rnw.id}`)}
+                          style={{
+                            padding: '7px 14px', borderRadius: '8px', fontSize: '12px', fontWeight: 700,
+                            backgroundColor: urgent ? '#DC2626' : '#0F2E5C',
+                            color: '#FFFFFF', border: 'none', cursor: 'pointer',
+                            display: 'flex', alignItems: 'center', gap: '5px'
+                          }}
+                        >
+                          <RefreshCw size={12} />
+                          Start Renewal
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           )}
+
 
           {/* TAB 4: INTERACTIVE 3X3 RISK HEATMAP MATRIX & EXPOSURE DOSSIER */}
           {activeTab === 'risk' && (
@@ -1275,6 +1428,13 @@ export default function CompliancePage({ defaultTab = 'filings', ...props }) {
             </div>
           )}
         </div>
+
+        {/* PRE-SUBMISSION STATUTORY AUDIT MODAL */}
+        <PreSubmissionChecklistModal
+          isOpen={preAuditOpen}
+          onClose={() => setPreAuditOpen(false)}
+          targetApproval="Annual Environmental Statement (Form V) & Factory License Renewal"
+        />
       </PageContainer>
     </AppShell>
   );
