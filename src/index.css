@@ -196,10 +196,15 @@ html {
   background-image: none;
 }
 
-[data-theme="dark"] .app-sidebar,
-[data-theme="dark"] .app-topbar {
+[data-theme="dark"] .app-sidebar {
   background-color: var(--color-surface);
   border-color: var(--color-border);
+}
+
+[data-theme="dark"] .app-topbar {
+  background-color: #161F30 !important;
+  border-bottom: 1px solid #283548 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 [data-theme="dark"] .sidebar-header {
@@ -473,8 +478,8 @@ ol {
 
 .app-topbar {
   height: var(--topbar-height);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
+  background: #F1F5F9;
+  border-bottom: 1px solid #CBD5E1;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -483,7 +488,7 @@ ol {
   top: 0;
   z-index: 90;
   gap: var(--space-4);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+  box-shadow: 0 2px 4px -1px rgba(15, 23, 42, 0.06), 0 4px 6px -2px rgba(15, 23, 42, 0.04);
 }
 
 .app-content {
@@ -731,23 +736,38 @@ ol {
 }
 
 .topbar-icon-btn {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   border-radius: var(--radius-button);
-  background: none;
-  border: 1px solid var(--color-border);
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   color: var(--color-text-secondary);
-  transition: background var(--duration-fast), color var(--duration-fast);
+  transition: all var(--duration-fast);
   position: relative;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
 .topbar-icon-btn:hover {
-  background: var(--color-surface-2);
+  background: #FFFFFF;
+  border-color: #94A3B8;
   color: var(--color-text-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .topbar-icon-btn {
+  background: #1E293B;
+  border-color: #334155;
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .topbar-icon-btn:hover {
+  background: #334155;
+  border-color: #475569;
+  color: #F8FAFC;
 }
 
 .topbar-notif-badge {
@@ -2578,10 +2598,14 @@ button:active {
 /* 1. Official Tricolor Line */
 .maitri-tricolor-bar {
   display: flex;
-  height: 4px;
+  height: 3px;
   width: 100%;
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1000;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 .maitri-tricolor-saffron {
   flex: 1;

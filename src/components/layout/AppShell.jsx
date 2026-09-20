@@ -1320,47 +1320,22 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
   }, []);
 
   return (
-    <div className="app-shell" style={{ display: 'flex', flexDirection: 'column' }}>
-      {/* 1. Maharashtra MAITRI 2.0 Official Tricolor Line */}
+    <div className="app-shell">
+      {/* Maharashtra MAITRI 2.0 Official Tricolor Line */}
       <div className="maitri-tricolor-bar">
         <div className="maitri-tricolor-saffron" />
         <div className="maitri-tricolor-white" />
         <div className="maitri-tricolor-green" />
       </div>
 
-      {/* 2. Official Government Top Utility Strip */}
-      <div className="gov-utility-strip">
-        <div className="gov-utility-left">
-          <span className="gov-utility-flag-label">
-            <span>🇮🇳</span> भारत सरकार | Government of India
-          </span>
-          <span style={{ opacity: 0.3 }}>|</span>
-          <span className="gov-utility-flag-label">
-            <span>🚩</span> महाराष्ट्र शासन | Govt of Maharashtra
-          </span>
-          <span style={{ opacity: 0.3 }}>|</span>
-          <span style={{ color: 'var(--color-saffron-mid)', fontWeight: 600 }}>
-            उद्योग संचालनालय (Directorate of Industries)
-          </span>
-        </div>
-        <div className="gov-utility-right">
-          <span className="rts-guarantee-chip" style={{ padding: '1px 6px', fontSize: '10px' }}>
-            RTS 2015 SLA Guaranteed
-          </span>
-          <button className="gov-utility-btn" title="Screen Reader Access">Screen Reader</button>
-          <button className="gov-utility-btn" title="Language Switch">मराठी / ENG</button>
-        </div>
-      </div>
-
-      <div style={{ display: 'flex', flex: 1, position: 'relative', width: '100%', overflow: 'hidden' }}>
-        {/* Mobile Sidebar Backdrop Overlay */}
-        {mobileOpen && (
-          <div
-            className="drawer-overlay"
-            style={{ zIndex: 240, position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.5)' }}
-            onClick={() => setMobileOpen(false)}
-          />
-        )}
+      {/* Mobile Sidebar Backdrop Overlay */}
+      {mobileOpen && (
+        <div
+          className="drawer-overlay"
+          style={{ zIndex: 240, position: 'fixed', inset: 0, backgroundColor: 'rgba(15, 23, 42, 0.5)' }}
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
 
       {/* Persistent Left Sidebar */}
       <Sidebar
@@ -1394,7 +1369,6 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
           {children}
         </main>
       </div>
-    </div>
 
       {/* Global Command Palette Modal */}
       <CommandPalette open={commandOpen} onClose={() => setCommandOpen(false)} />
