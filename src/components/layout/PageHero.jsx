@@ -14,14 +14,14 @@ export default function PageHero({
 }) {
   return (
     <div
-      className="blueprint-card"
+      className="card"
       style={{
-        background: 'linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%)',
-        border: '1px solid #CBD5E1',
-        borderTop: '3px solid #0F2E5C',
-        borderRadius: '14px',
+        background: '#FFFFFF',
+        border: '1px solid var(--color-border)',
+        borderTop: '3px solid #B45309',
+        borderRadius: '12px',
         padding: '24px 28px',
-        boxShadow: '0 4px 16px -2px rgba(15, 46, 92, 0.06)',
+        boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
         display: 'flex',
         flexDirection: 'column',
         gap: '18px',
@@ -36,9 +36,9 @@ export default function PageHero({
               style={{
                 fontSize: '11px',
                 fontWeight: 800,
-                color: '#0F2E5C',
-                backgroundColor: '#EFF6FF',
-                border: '1px solid #BFDBFE',
+                color: '#B45309',
+                backgroundColor: '#FFFBEB',
+                border: '1px solid #FDE68A',
                 padding: '3px 8px',
                 borderRadius: '6px',
                 fontFamily: 'var(--font-mono)',

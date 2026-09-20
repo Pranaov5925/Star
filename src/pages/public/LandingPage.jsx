@@ -8,16 +8,19 @@ import {
 } from 'lucide-react';
 
 const C = {
-  dark: '#0A0F1E',
-  accent: '#2563EB',
-  accentLight: '#EFF6FF',
-  green: '#16A34A',
+  dark: '#1C120C',
+  accent: '#D97706',
+  accentLight: '#FFFBEB',
+  saffron: '#D97706',
+  saffronHover: '#B45309',
+  saffronLight: '#FFFBEB',
+  green: '#059669',
   surface: '#FFFFFF',
-  bg: '#F8FAFC',
-  border: '#E2E8F0',
-  text: '#0F172A',
-  textSec: '#475569',
-  textMute: '#94A3B8',
+  bg: '#FAF9F6',
+  border: '#E7E5E4',
+  text: '#1C1917',
+  textSec: '#57534E',
+  textMute: '#78716C',
 };
 
 function Navbar() {
@@ -29,15 +32,17 @@ function Navbar() {
     return () => window.removeEventListener('scroll', h);
   }, []);
   return (
-    <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, height: 64, display: 'flex', alignItems: 'center', background: scrolled ? 'rgba(255,255,255,0.97)' : 'transparent', borderBottom: scrolled ? `1px solid ${C.border}` : 'none', backdropFilter: scrolled ? 'blur(16px)' : 'none', transition: 'all 280ms ease' }}>
-      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+    <nav style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, display: 'flex', flexDirection: 'column', background: scrolled ? 'rgba(255,255,255,0.98)' : 'transparent', borderBottom: scrolled ? `1px solid ${C.border}` : 'none', backdropFilter: scrolled ? 'blur(16px)' : 'none', transition: 'all 280ms ease' }}>
+      {/* Maharashtra Official Gov Tricolor Top Ribbon */}
+      <div style={{ height: 3, width: '100%', background: 'linear-gradient(90deg, #FF9933 33.33%, #FFFFFF 33.33%, #FFFFFF 66.66%, #138808 66.66%)' }} />
+      <div style={{ maxWidth: 1100, margin: '0 auto', padding: '0 24px', width: '100%', height: 62, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 32, height: 32, borderRadius: 8, background: 'linear-gradient(135deg,#1D4ED8,#3B82F6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 32, height: 32, borderRadius: 8, background: 'linear-gradient(135deg, #B45309 0%, #D97706 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 6px rgba(180, 83, 9, 0.35)' }}>
             <Layers size={16} color="#fff" />
           </div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: 14, color: scrolled ? C.text : '#fff', letterSpacing: '-0.01em' }}>Udyam Setu (उद्यम सेतू)</div>
-            <div style={{ fontSize: 8, fontWeight: 600, color: scrolled ? C.textMute : 'rgba(255,255,255,0.4)', letterSpacing: '0.1em', fontFamily: 'monospace' }}>INDUSTRIAL REGULATORY PLATFORM</div>
+            <div style={{ fontWeight: 800, fontSize: 14, color: scrolled ? C.text : '#fff', letterSpacing: '-0.01em' }}>MAITRI 2.0 (मैत्री)</div>
+            <div style={{ fontSize: 8, fontWeight: 700, color: scrolled ? C.saffron : '#FCD34D', letterSpacing: '0.1em', fontFamily: 'monospace' }}>GOVT. OF MAHARASHTRA SINGLE WINDOW</div>
           </div>
         </div>
         <div style={{ display: 'flex', gap: 32 }}>
@@ -48,7 +53,7 @@ function Navbar() {
         <div style={{ display: 'flex', gap: 10 }}>
           <button onClick={() => navigate('/login')} style={{ padding: '8px 16px', fontSize: 13, fontWeight: 600, background: 'transparent', border: `1.5px solid ${scrolled ? C.border : 'rgba(255,255,255,0.25)'}`, borderRadius: 8, cursor: 'pointer', color: scrolled ? C.text : '#fff' }}>Sign In</button>
           <motion.button onClick={() => navigate('/dashboard')} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-            style={{ padding: '8px 18px', fontSize: 13, fontWeight: 700, background: C.accent, color: '#fff', border: 'none', borderRadius: 8, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6 }}>
+            style={{ padding: '8px 18px', fontSize: 13, fontWeight: 700, background: 'linear-gradient(135deg, #D97706 0%, #B45309 100%)', color: '#fff', border: 'none', borderRadius: 8, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 6, boxShadow: '0 2px 8px rgba(217, 119, 6, 0.35)' }}>
             Get Started <ArrowRight size={13} />
           </motion.button>
         </div>
@@ -98,13 +103,13 @@ function Hero() {
         <defs><pattern id="g" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="#93C5FD" strokeWidth="0.5" /></pattern></defs>
         <rect width="100%" height="100%" fill="url(#g)" />
       </svg>
-      <div style={{ position: 'absolute', top: '30%', left: '50%', transform: 'translate(-50%,-50%)', width: 600, height: 400, background: 'radial-gradient(ellipse, rgba(37,99,235,0.22) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
+      <div style={{ position: 'absolute', top: '30%', left: '50%', transform: 'translate(-50%,-50%)', width: 600, height: 400, background: 'radial-gradient(ellipse, rgba(217,119,6,0.18) 0%, transparent 70%)', pointerEvents: 'none', zIndex: 0 }} />
 
       <div style={{ position: 'relative', zIndex: 1, maxWidth: 780, margin: '0 auto', padding: '100px 24px 80px', textAlign: 'center' }}>
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
-          style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(37,99,235,0.15)', border: '1px solid rgba(37,99,235,0.3)', borderRadius: 20, padding: '5px 14px', marginBottom: 28 }}>
-          <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#34D399' }} />
-          <span style={{ color: '#93C5FD', fontSize: 12, fontWeight: 600, letterSpacing: '0.06em' }}>GOVERNMENT OF MAHARASHTRA · SIH 2026</span>
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(217,119,6,0.15)', border: '1px solid rgba(245,158,11,0.4)', borderRadius: 20, padding: '5px 14px', marginBottom: 28 }}>
+          <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#F59E0B' }} />
+          <span style={{ color: '#FDE68A', fontSize: 12, fontWeight: 700, letterSpacing: '0.06em' }}>GOVERNMENT OF MAHARASHTRA · MAITRI 2.0</span>
         </motion.div>
 
         <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }}
@@ -113,17 +118,17 @@ function Hero() {
         </motion.h1>
 
         <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.35 }}
-          style={{ fontSize: 18, lineHeight: 1.7, color: 'rgba(226,232,240,0.68)', margin: '0 auto 40px', maxWidth: 540 }}>
-          One platform to track every industrial approval, manage compliance, and access government schemes across Maharashtra — powered by AI.
+          style={{ fontSize: 18, lineHeight: 1.7, color: 'rgba(226,232,240,0.75)', margin: '0 auto 40px', maxWidth: 540 }}>
+          Maharashtra's official single-window regulatory highway. Track clearances across MIDC, MPCB, DISH, MFES, and MSEDCL with guaranteed RTS 2015 SLAs.
         </motion.p>
 
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
           style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap', marginBottom: 52 }}>
           <motion.button onClick={() => navigate('/dashboard')} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
-            style={{ padding: '14px 28px', fontSize: 15, fontWeight: 700, background: C.accent, color: '#fff', border: 'none', borderRadius: 10, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, boxShadow: '0 8px 28px rgba(37,99,235,0.4)' }}>
+            style={{ padding: '14px 28px', fontSize: 15, fontWeight: 700, background: 'linear-gradient(135deg, #D97706 0%, #B45309 100%)', color: '#fff', border: 'none', borderRadius: 10, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, boxShadow: '0 8px 28px rgba(217,119,6,0.45)' }}>
             Start Your Project <ArrowRight size={16} />
           </motion.button>
-          <a href="#how" style={{ padding: '14px 24px', fontSize: 15, fontWeight: 600, color: 'rgba(255,255,255,0.75)', border: '1.5px solid rgba(255,255,255,0.15)', borderRadius: 10, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8 }}>
+          <a href="#how" style={{ padding: '14px 24px', fontSize: 15, fontWeight: 600, color: 'rgba(255,255,255,0.85)', border: '1.5px solid rgba(255,255,255,0.2)', borderRadius: 10, textDecoration: 'none', display: 'flex', alignItems: 'center', gap: 8 }}>
             See How It Works
           </a>
         </motion.div>
@@ -133,7 +138,7 @@ function Hero() {
           {[['120+', 'Approval Services'], ['15+', 'Govt. Departments'], ['80+', 'Incentive Schemes']].map(([v, l], i) => (
             <div key={i} style={{ textAlign: 'center' }}>
               <div style={{ fontSize: 28, fontWeight: 900, color: '#F8FAFC', letterSpacing: '-0.02em' }}>{v}</div>
-              <div style={{ fontSize: 12, color: '#64748B', marginTop: 2 }}>{l}</div>
+              <div style={{ fontSize: 12, color: '#94A3B8', marginTop: 2 }}>{l}</div>
             </div>
           ))}
         </motion.div>
@@ -142,8 +147,8 @@ function Hero() {
       <motion.div animate={{ y: [0, 8, 0] }} transition={{ duration: 1.8, repeat: Infinity }}
         style={{ position: 'absolute', bottom: 28, left: '50%', transform: 'translateX(-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, cursor: 'pointer', zIndex: 1 }}
         onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}>
-        <span style={{ color: 'rgba(255,255,255,0.3)', fontSize: 10, fontWeight: 600, letterSpacing: '0.1em' }}>SCROLL</span>
-        <ChevronDown size={16} color="rgba(255,255,255,0.25)" />
+        <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: 10, fontWeight: 600, letterSpacing: '0.1em' }}>SCROLL</span>
+        <ChevronDown size={16} color="rgba(255,255,255,0.35)" />
       </motion.div>
     </section>
   );
@@ -153,7 +158,7 @@ function Features() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.15 });
   const features = [
-    { icon: GitBranch, title: 'Approval Navigator', desc: 'See every clearance you need — in the right order. One visual map of your entire approval journey across 15+ departments.', color: '#2563EB' },
+    { icon: GitBranch, title: 'Approval Navigator', desc: 'See every clearance you need — in the right order. One visual map of your entire approval journey across 15+ departments.', color: '#D97706' },
     { icon: ScanLine, title: 'AI Document Check', desc: 'Upload once. Our AI pre-checks documents for errors, expired dates, and missing fields before submission to any department.', color: '#7C3AED' },
     { icon: ShieldCheck, title: 'Compliance Tracker', desc: 'Stay on top of every obligation across Factories Act, Pollution Control, Fire Safety, and Labour laws — all in one place.', color: '#059669' },
     { icon: Zap, title: 'Government Schemes', desc: 'AI matches your project against 80+ Maharashtra incentives like PSI 2024 and instantly calculates your eligible subsidies.', color: '#D97706' },
@@ -316,18 +321,18 @@ function FinalCTA() {
 
 function Footer() {
   return (
-    <footer style={{ background: '#0F172A', padding: '36px 24px', borderTop: '1px solid rgba(255,255,255,0.06)' }}>
+    <footer style={{ background: '#1C120C', padding: '36px 24px', borderTop: '1px solid rgba(217,119,6,0.15)' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 16 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 30, height: 30, borderRadius: 7, background: 'linear-gradient(135deg,#1D4ED8,#3B82F6)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: 30, height: 30, borderRadius: 7, background: 'linear-gradient(135deg, #B45309, #D97706)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Layers size={15} color="#fff" />
           </div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: 13, color: '#F8FAFC' }}>MAITRI</div>
-            <div style={{ fontSize: 10, color: '#475569', letterSpacing: '0.06em', fontFamily: 'monospace' }}>INDUSTRIAL PLATFORM</div>
+            <div style={{ fontWeight: 800, fontSize: 13, color: '#F8FAFC' }}>MAITRI 2.0</div>
+            <div style={{ fontSize: 10, color: '#D97706', letterSpacing: '0.06em', fontFamily: 'monospace' }}>MAHARASHTRA SINGLE WINDOW</div>
           </div>
         </div>
-        <div style={{ fontSize: 12, color: '#475569' }}>© 2026 MAITRI · Government of Maharashtra · Smart India Hackathon 2026</div>
+        <div style={{ fontSize: 12, color: '#A8A29E' }}>© 2026 MAITRI · Government of Maharashtra · Smart India Hackathon 2026</div>
         <div style={{ display: 'flex', gap: 20 }}>
           {['Privacy', 'Terms', 'RTI', 'Support'].map((l, i) => <a key={i} href="#" style={{ fontSize: 12, color: '#475569', textDecoration: 'none' }}>{l}</a>)}
         </div>

@@ -28,7 +28,7 @@ const DEPARTMENTS = [
     id: 'MIDC',
     name: 'Maharashtra Industrial Development Corporation',
     code: 'MIDC',
-    color: '#0F2E5C',
+    color: '#B45309',
     icon: Building,
     role: 'Land Allotment, Cadastral Zoning & Industrial Water Supply',
     status: 'completed',
@@ -79,7 +79,7 @@ const DEPARTMENTS = [
     id: 'DISH',
     name: 'Directorate of Industrial Safety & Health',
     code: 'DISH',
-    color: '#0F2E5C',
+    color: '#D97706',
     icon: ShieldCheck,
     role: 'Factories Act 1948 Section 6 Structural Plan & Form 4 License',
     status: 'review',
@@ -96,7 +96,7 @@ const DEPARTMENTS = [
     id: 'MSEDCL',
     name: 'Maharashtra State Electricity Distribution Co.',
     code: 'MSEDCL',
-    color: '#0F2E5C',
+    color: '#EA580C',
     icon: Zap,
     role: '33kV Dedicated Express Feeder & HT Substation Safety',
     status: 'pending',
@@ -166,9 +166,9 @@ export default function DepartmentPipelinePage(props) {
             }
           ]}
           metrics={[
-            { label: 'CONNECTED DEPTS', value: '6 of 6 Active', color: '#0F2E5C', sub: 'Zero Data Silos' },
+            { label: 'CONNECTED DEPTS', value: '6 of 6 Active', color: '#D97706', sub: 'Zero Data Silos' },
             { label: 'DATA REUSE RATE', value: '64.8% Auto-Filled', color: '#059669', sub: 'Master Project Dossier' },
-            { label: 'CROSS-SYNC STATUS', value: 'HSM Cryptographic', color: '#0F2E5C', sub: 'Real-Time Webhook Bus' },
+            { label: 'CROSS-SYNC STATUS', value: 'HSM Cryptographic', color: '#B45309', sub: 'Real-Time Webhook Bus' },
             { label: 'RTS COMPLIANCE', value: '100% On-Time', color: '#059669', sub: 'Maharashtra RTS Act 2015' }
           ]}
         />
@@ -179,8 +179,8 @@ export default function DepartmentPipelinePage(props) {
             marginTop: '20px',
             marginBottom: '24px',
             padding: '14px 20px',
-            backgroundColor: '#F8FAFC',
-            border: '1px solid #CBD5E1',
+            backgroundColor: '#FFFBEB',
+            border: '1px solid #FCD34D',
             borderRadius: '8px',
             display: 'flex',
             alignItems: 'center',
@@ -190,8 +190,8 @@ export default function DepartmentPipelinePage(props) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Share2 size={18} color="#0F2E5C" />
-            <div style={{ fontSize: '12px', color: '#334155' }}>
+            <Share2 size={18} color="#D97706" />
+            <div style={{ fontSize: '12px', color: '#78350F' }}>
               <strong>Single Source of Truth: </strong>
               <span>
                 Project profile of <strong>{activeProject?.name || 'GreenChem Chemical Plant'}</strong> (₹85.00 Cr, 12.5 Acres, Red ZLD) synchronizes across all departmental scrutiny desks in real time.
@@ -199,26 +199,33 @@ export default function DepartmentPipelinePage(props) {
             </div>
           </div>
           <button
-            onClick={handleSimulateApprove}
-            disabled={testSimulating}
+            onClick={() => navigate('/document-vault')}
             className="btn btn-sm"
             style={{
-              backgroundColor: '#059669',
+              backgroundColor: '#D97706',
               color: '#FFFFFF',
               fontSize: '11px',
               padding: '6px 14px',
               display: 'flex',
               alignItems: 'center',
-              gap: '6px'
+              gap: '6px',
+              boxShadow: '0 2px 6px rgba(217, 119, 6, 0.3)'
             }}
           >
-            <RefreshCw size={13} className={testSimulating ? 'spin' : ''} />
-            <span>{testSimulating ? 'Syncing...' : 'Simulate MPCB Clearance Approval'}</span>
+            <span>Inspect Master Dossier</span>
+            <ArrowRight size={13} />
           </button>
         </div>
 
-        {/* 6-DEPARTMENT INTERCONNECTED CARDS GRID */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '18px' }}>
+        {/* INTERCONNECTED DEPARTMENT GRID */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))',
+            gap: '20px',
+            marginBottom: '28px'
+          }}
+        >
           {DEPARTMENTS.map((dept) => {
             const Icon = dept.icon;
             const isSelected = selectedDept.id === dept.id;
@@ -231,10 +238,10 @@ export default function DepartmentPipelinePage(props) {
                 onClick={() => setSelectedDept(dept)}
                 className="gov-card"
                 style={{
-                  borderTop: `3px solid ${isDone ? '#059669' : isQuery ? '#D97706' : '#0F2E5C'}`,
+                  borderTop: `3px solid ${isDone ? '#059669' : isQuery ? '#D97706' : '#EA580C'}`,
                   cursor: 'pointer',
-                  borderColor: isSelected ? '#0F2E5C' : undefined,
-                  boxShadow: isSelected ? '0 6px 18px rgba(15, 46, 92, 0.12)' : undefined,
+                  borderColor: isSelected ? '#D97706' : undefined,
+                  boxShadow: isSelected ? '0 6px 18px rgba(217, 119, 6, 0.2)' : undefined,
                   transition: 'all 150ms ease'
                 }}
               >
@@ -245,8 +252,9 @@ export default function DepartmentPipelinePage(props) {
                         width: '28px',
                         height: '28px',
                         borderRadius: '6px',
-                        backgroundColor: '#EDF3FA',
-                        color: '#0F2E5C',
+                        backgroundColor: '#FFFBEB',
+                        color: '#D97706',
+                        border: '1px solid #FDE68A',
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center'
@@ -255,7 +263,7 @@ export default function DepartmentPipelinePage(props) {
                       <Icon size={16} />
                     </div>
                     <div>
-                      <strong style={{ fontSize: '13px', color: '#0F2E5C' }}>{dept.code}</strong>
+                      <strong style={{ fontSize: '13px', color: '#92400E' }}>{dept.code}</strong>
                       <span style={{ fontSize: '10px', color: '#64748B', display: 'block' }}>
                         {isDone ? 'Certified' : isQuery ? 'Query Under Review' : 'Active Channel'}
                       </span>
@@ -294,9 +302,9 @@ export default function DepartmentPipelinePage(props) {
                     ))}
                   </div>
 
-                  <div style={{ fontSize: '11px', color: '#64748B', borderTop: '1px solid #E2E8F0', paddingTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                  <div style={{ fontSize: '11px', color: '#78716C', borderTop: '1px solid #E7E5E4', paddingTop: '8px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <span>Pipeline Hand-off:</span>
-                    <strong style={{ color: '#0F2E5C' }}>{dept.dependentClearance.split('&')[0]}</strong>
+                    <strong style={{ color: '#D97706' }}>{dept.dependentClearance.split('&')[0]}</strong>
                   </div>
                 </div>
               </div>

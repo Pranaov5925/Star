@@ -238,9 +238,9 @@ export default function ApprovalNavigatorPage(props) {
           ]}
           metrics={[
             { label: 'COMPLETED', value: '5 Clearances', color: '#059669', sub: 'Phase 1 Fully Certified' },
-            { label: 'ACTIVE PARALLEL', value: '3 Tracks', color: '#0F2E5C', sub: 'MPCB + Fire + DISH' },
+            { label: 'ACTIVE PARALLEL', value: '3 Tracks', color: '#D97706', sub: 'MPCB + Fire + DISH' },
             { label: 'CRITICAL PATH', value: 'MPCB CTE', color: '#DC2626', sub: '4 Days to SLA Limit' },
-            { label: 'TIME SAVED', value: '45 Days', color: '#D97706', sub: 'via Concurrent Scrutiny' }
+            { label: 'TIME SAVED', value: '45 Days', color: '#B45309', sub: 'via Concurrent Scrutiny' }
           ]}
         />
 
@@ -289,13 +289,14 @@ export default function ApprovalNavigatorPage(props) {
             onClick={() => navigate('/dependency-graph')}
             className="btn btn-sm"
             style={{
-              backgroundColor: '#0F2E5C',
+              backgroundColor: '#D97706',
               color: '#FFFFFF',
               fontSize: '11px',
               padding: '6px 14px',
               display: 'flex',
               alignItems: 'center',
-              gap: '6px'
+              gap: '6px',
+              boxShadow: '0 2px 6px rgba(217, 119, 6, 0.3)'
             }}
           >
             <span>View Dependency Topology</span>
@@ -315,16 +316,16 @@ export default function ApprovalNavigatorPage(props) {
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 600, color: '#0F2E5C' }}>Filter by Department:</span>
+            <span style={{ fontSize: '12px', fontWeight: 600, color: '#92400E' }}>Filter by Department:</span>
             {['ALL', 'MPCB', 'DISH', 'MIDC', 'MFES', 'MSEDCL'].map((dept) => (
               <button
                 key={dept}
                 onClick={() => setFilterDept(dept)}
                 className="gov-utility-btn"
                 style={{
-                  backgroundColor: filterDept === dept ? '#0F2E5C' : '#FFFFFF',
-                  color: filterDept === dept ? '#FFFFFF' : '#475569',
-                  border: filterDept === dept ? '1px solid #0F2E5C' : '1px solid #CBD5E1',
+                  backgroundColor: filterDept === dept ? '#D97706' : '#FFFFFF',
+                  color: filterDept === dept ? '#FFFFFF' : '#57534E',
+                  border: filterDept === dept ? '1px solid #D97706' : '1px solid #E7E5E4',
                   fontWeight: filterDept === dept ? 700 : 500
                 }}
               >
@@ -366,16 +367,17 @@ export default function ApprovalNavigatorPage(props) {
                       style={{
                         fontSize: '11px',
                         fontWeight: 800,
-                        backgroundColor: '#0F2E5C',
+                        backgroundColor: '#D97706',
                         color: '#FFFFFF',
                         padding: '2px 8px',
                         borderRadius: '4px',
-                        fontFamily: 'var(--font-mono)'
+                        fontFamily: 'var(--font-mono)',
+                        boxShadow: '0 1px 4px rgba(217, 119, 6, 0.3)'
                       }}
                     >
                       PHASE {phase.phaseId}
                     </span>
-                    <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0F2E5C', margin: 0 }}>
+                    <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#92400E', margin: 0 }}>
                       {phase.name}
                     </h3>
                     {phase.isParallel && (
@@ -395,7 +397,7 @@ export default function ApprovalNavigatorPage(props) {
                     )}
                   </div>
 
-                  <span style={{ fontSize: '11px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>
+                  <span style={{ fontSize: '11px', color: '#78716C', fontFamily: 'var(--font-mono)' }}>
                     {phase.statutoryDays}
                   </span>
                 </div>
@@ -431,8 +433,8 @@ export default function ApprovalNavigatorPage(props) {
                             transition: 'all 150ms ease',
                             boxShadow: '0 1px 3px rgba(0,0,0,0.04)'
                           }}
-                          onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#0F2E5C')}
-                          onMouseLeave={(e) => (e.currentTarget.style.borderColor = isQuery ? '#FCD34D' : isDone ? '#A7F3D0' : '#CBD5E1')}
+                          onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#D97706')}
+                          onMouseLeave={(e) => (e.currentTarget.style.borderColor = isQuery ? '#FCD34D' : isDone ? '#A7F3D0' : '#E7E5E4')}
                         >
                           <div>
                             {/* Top Badges */}
@@ -441,9 +443,10 @@ export default function ApprovalNavigatorPage(props) {
                                 style={{
                                   fontSize: '10px',
                                   fontWeight: 700,
-                                  color: '#0F2E5C',
+                                  color: '#B45309',
                                   fontFamily: 'var(--font-mono)',
-                                  backgroundColor: '#EDF3FA',
+                                  backgroundColor: '#FFFBEB',
+                                  border: '1px solid #FDE68A',
                                   padding: '2px 6px',
                                   borderRadius: '3px'
                                 }}
@@ -454,22 +457,22 @@ export default function ApprovalNavigatorPage(props) {
                             </div>
 
                             {/* Clearance Title */}
-                            <h4 style={{ fontSize: '13px', fontWeight: 600, color: '#0F172A', margin: '0 0 6px 0', lineHeight: 1.4 }}>
+                            <h4 style={{ fontSize: '13px', fontWeight: 600, color: '#1C1917', margin: '0 0 6px 0', lineHeight: 1.4 }}>
                               {clr.name}
                             </h4>
 
-                            <div style={{ fontSize: '11px', color: '#64748B', marginBottom: '8px' }}>
+                            <div style={{ fontSize: '11px', color: '#78716C', marginBottom: '8px' }}>
                               {clr.dept}
                             </div>
 
                             <div
                               style={{
-                                backgroundColor: isQuery ? '#FEF2F2' : '#F8FAFC',
-                                border: `1px solid ${isQuery ? '#FECACA' : '#E2E8F0'}`,
+                                backgroundColor: isQuery ? '#FEF2F2' : '#FAF9F6',
+                                border: `1px solid ${isQuery ? '#FECACA' : '#E7E5E4'}`,
                                 borderRadius: '5px',
                                 padding: '6px 10px',
                                 fontSize: '11px',
-                                color: isQuery ? '#991B1B' : '#475569',
+                                color: isQuery ? '#991B1B' : '#57534E',
                                 display: 'flex',
                                 alignItems: 'center',
                                 gap: '6px'
@@ -483,7 +486,7 @@ export default function ApprovalNavigatorPage(props) {
                           {/* Footer Action */}
                           <div
                             style={{
-                              borderTop: '1px solid #E2E8F0',
+                              borderTop: '1px solid #E7E5E4',
                               paddingTop: '10px',
                               display: 'flex',
                               alignItems: 'center',
@@ -491,8 +494,8 @@ export default function ApprovalNavigatorPage(props) {
                               fontSize: '11px'
                             }}
                           >
-                            <span style={{ color: '#64748B' }}>Law: {clr.law.split('(')[0]}</span>
-                            <span style={{ color: '#0F2E5C', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
+                            <span style={{ color: '#78716C' }}>Law: {clr.law.split('(')[0]}</span>
+                            <span style={{ color: '#D97706', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '3px' }}>
                               <span>Dossier</span>
                               <ChevronRight size={13} />
                             </span>
@@ -513,7 +516,7 @@ export default function ApprovalNavigatorPage(props) {
             style={{
               position: 'fixed',
               inset: 0,
-              backgroundColor: 'rgba(10, 25, 47, 0.6)',
+              backgroundColor: 'rgba(28, 18, 12, 0.6)',
               backdropFilter: 'blur(3px)',
               zIndex: 9999,
               display: 'flex',
@@ -529,7 +532,7 @@ export default function ApprovalNavigatorPage(props) {
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
-                boxShadow: '-10px 0 30px rgba(0,0,0,0.25)',
+                boxShadow: '-10px 0 30px rgba(67, 20, 7, 0.25)',
                 overflowY: 'auto'
               }}
               onClick={(e) => e.stopPropagation()}
@@ -538,11 +541,12 @@ export default function ApprovalNavigatorPage(props) {
               <div
                 style={{
                   padding: '16px 20px',
-                  backgroundColor: '#0F2E5C',
+                  background: 'linear-gradient(135deg, #B45309 0%, #D97706 100%)',
                   color: '#FFFFFF',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: 'space-between'
+                  justifyContent: 'space-between',
+                  boxShadow: '0 2px 8px rgba(180, 83, 9, 0.3)'
                 }}
               >
                 <div>
@@ -568,33 +572,33 @@ export default function ApprovalNavigatorPage(props) {
                   <span className="rts-guarantee-chip">RTS 2015 SLA Guaranteed</span>
                 </div>
 
-                <div style={{ backgroundColor: '#F8FAFC', padding: '12px', borderRadius: '6px', border: '1px solid #E2E8F0', fontSize: '12px' }}>
-                  <strong style={{ display: 'block', color: '#0F2E5C', marginBottom: '4px' }}>Statutory Scope & Notes:</strong>
-                  <p style={{ margin: 0, color: '#334155', lineHeight: 1.4 }}>{selectedClearance.note}</p>
+                <div style={{ backgroundColor: '#FFFBEB', padding: '12px', borderRadius: '6px', border: '1px solid #FCD34D', fontSize: '12px' }}>
+                  <strong style={{ display: 'block', color: '#92400E', marginBottom: '4px' }}>Statutory Scope & Notes:</strong>
+                  <p style={{ margin: 0, color: '#78350F', lineHeight: 1.4 }}>{selectedClearance.note}</p>
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E2E8F0', paddingBottom: '6px' }}>
-                    <span style={{ color: '#64748B' }}>Competent Authority:</span>
-                    <strong style={{ color: '#0F172A' }}>{selectedClearance.dept}</strong>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E7E5E4', paddingBottom: '6px' }}>
+                    <span style={{ color: '#78716C' }}>Competent Authority:</span>
+                    <strong style={{ color: '#1C1917' }}>{selectedClearance.dept}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E2E8F0', paddingBottom: '6px' }}>
-                    <span style={{ color: '#64748B' }}>Jurisdictional Officer:</span>
-                    <strong style={{ color: '#0F172A' }}>{selectedClearance.officer}</strong>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E7E5E4', paddingBottom: '6px' }}>
+                    <span style={{ color: '#78716C' }}>Jurisdictional Officer:</span>
+                    <strong style={{ color: '#1C1917' }}>{selectedClearance.officer}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E2E8F0', paddingBottom: '6px' }}>
-                    <span style={{ color: '#64748B' }}>Governing Legislation:</span>
-                    <strong style={{ color: '#0F2E5C' }}>{selectedClearance.law}</strong>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E7E5E4', paddingBottom: '6px' }}>
+                    <span style={{ color: '#78716C' }}>Governing Legislation:</span>
+                    <strong style={{ color: '#D97706' }}>{selectedClearance.law}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E2E8F0', paddingBottom: '6px' }}>
-                    <span style={{ color: '#64748B' }}>Statutory Fee:</span>
-                    <strong style={{ color: '#0F172A' }}>{selectedClearance.fee}</strong>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #E7E5E4', paddingBottom: '6px' }}>
+                    <span style={{ color: '#78716C' }}>Statutory Fee:</span>
+                    <strong style={{ color: '#1C1917' }}>{selectedClearance.fee}</strong>
                   </div>
                 </div>
 
                 {/* Mandatory Dossier Attachments */}
                 <div>
-                  <span style={{ fontSize: '12px', fontWeight: 600, color: '#0F2E5C', display: 'block', marginBottom: '8px' }}>
+                  <span style={{ fontSize: '12px', fontWeight: 600, color: '#92400E', display: 'block', marginBottom: '8px' }}>
                     Verified Dossier Attachments ({selectedClearance.docs?.length || 0}):
                   </span>
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>

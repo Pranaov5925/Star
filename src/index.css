@@ -9,32 +9,32 @@
    CSS CUSTOM PROPERTIES — DESIGN TOKENS
    ============================================================ */
 :root {
-  /* Maharashtra MAITRI 2.0 GovTech Color System */
-  --color-bg: #F4F6F9;
+  /* Maharashtra MAITRI Gentle GovTech Color System */
+  --color-bg: #FFFFFF;
   --color-surface: #FFFFFF;
-  --color-surface-2: #EAEFF5;
-  --color-border: #DDE3EA;
-  --color-border-strong: #BDC9D6;
-  --color-text-primary: #0A192F;
-  --color-text-secondary: #4A5B70;
-  --color-text-tertiary: #7E8FA4;
+  --color-surface-2: #F8FAFC;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-text-tertiary: #64748B;
   --color-text-inverse: #FFFFFF;
 
-  /* Maharashtra Secretariat Navy & Shivaji Maharaj Golden Saffron */
-  --color-gov-navy: #0A2540;
-  --color-gov-navy-dark: #06182B;
-  --color-gov-navy-light: #163A63;
-  --color-accent: #0A2540;
-  --color-accent-light: #EDF3FA;
-  --color-accent-mid: #CADAF0;
-  --color-accent-hover: #163A63;
+  /* Official Government Slate & Heritage Amber */
+  --color-gov-navy: #1E293B;
+  --color-gov-navy-dark: #0F172A;
+  --color-gov-navy-light: #334155;
+  --color-accent: #B45309;
+  --color-accent-light: #FFFBEB;
+  --color-accent-mid: #FEF3C7;
+  --color-accent-hover: #92400E;
 
-  /* Saffron Gold Accent */
-  --color-saffron: #D97706;
-  --color-saffron-hover: #B45309;
+  /* Saffron Gold Accent - Dignified & Professional */
+  --color-saffron: #B45309;
+  --color-saffron-hover: #92400E;
   --color-saffron-light: #FFFBEB;
-  --color-saffron-mid: #FDE68A;
-  --color-saffron-border: #F59E0B;
+  --color-saffron-mid: #FEF3C7;
+  --color-saffron-border: #FCD34D;
 
   /* National Tricolor */
   --color-flag-saffron: #FF9933;
@@ -141,10 +141,10 @@
   --color-text-tertiary: #64748B;
   --color-text-inverse: #0F172A;
 
-  --color-accent: #3B82F6;
-  --color-accent-light: rgba(59, 130, 246, 0.18);
-  --color-accent-mid: rgba(59, 130, 246, 0.35);
-  --color-accent-hover: #60A5FA;
+  --color-accent: #F59E0B;
+  --color-accent-light: rgba(245, 158, 11, 0.15);
+  --color-accent-mid: rgba(245, 158, 11, 0.28);
+  --color-accent-hover: #D97706;
 
   --color-success: #10B981;
   --color-success-light: rgba(16, 185, 129, 0.18);
@@ -193,15 +193,49 @@ html {
 
 [data-theme="dark"] .blueprint-bg {
   background-color: var(--color-bg);
-  background-image:
-    linear-gradient(rgba(59, 130, 246, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+  background-image: none;
 }
 
 [data-theme="dark"] .app-sidebar,
 [data-theme="dark"] .app-topbar {
   background-color: var(--color-surface);
   border-color: var(--color-border);
+}
+
+[data-theme="dark"] .sidebar-header {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+}
+
+[data-theme="dark"] .sidebar-logo-text {
+  color: #F8FAFC !important;
+}
+
+[data-theme="dark"] .sidebar-logo-sub {
+  color: #94A3B8 !important;
+}
+
+[data-theme="dark"] .sidebar-group-label {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .sidebar-item {
+  color: #94A3B8;
+}
+
+[data-theme="dark"] .sidebar-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #F8FAFC;
+}
+
+[data-theme="dark"] .sidebar-item.active {
+  background: rgba(180, 83, 9, 0.2);
+  color: #FDE68A;
+  border-left-color: #F59E0B;
+}
+
+[data-theme="dark"] .sidebar-item.active .sidebar-item-icon {
+  color: #FDE68A;
 }
 
 [data-theme="dark"] .topbar-search {
@@ -350,14 +384,11 @@ ol {
 }
 
 /* ============================================================
-   BLUEPRINT GRID BACKGROUND
+   BACKGROUND SURFACE (NO GRIDS - PURE WHITE)
    ============================================================ */
 .blueprint-bg {
   background-color: var(--color-bg);
-  background-image:
-    linear-gradient(rgba(37, 99, 235, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(37, 99, 235, 0.04) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-image: none !important;
 }
 
 /* ============================================================
@@ -366,13 +397,14 @@ ol {
 .app-shell {
   display: flex;
   min-height: 100vh;
+  background-color: var(--color-bg);
 }
 
 .app-sidebar {
   width: var(--sidebar-width);
   height: 100vh;
-  background: #0A2540;
-  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  background: #FFFFFF;
+  border-right: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
   position: fixed;
@@ -383,7 +415,7 @@ ol {
   transition: width var(--duration-slow) var(--ease-standard);
   overflow-y: auto;
   overflow-x: hidden;
-  box-shadow: 4px 0 24px rgba(10, 37, 64, 0.2);
+  box-shadow: 1px 0 3px rgba(0, 0, 0, 0.04);
 }
 
 .app-sidebar.collapsed {
@@ -517,10 +549,10 @@ ol {
 }
 
 .sidebar-group-label {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  color: #94A3B8;
-  letter-spacing: 0.08em;
+  color: #64748B;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
   padding: 0 var(--space-2);
@@ -537,7 +569,7 @@ ol {
   cursor: pointer;
   position: relative;
   transition: all 150ms ease;
-  color: #CBD5E1;
+  color: #334155;
   font-size: var(--text-sm);
   font-weight: 500;
   white-space: nowrap;
@@ -550,15 +582,19 @@ ol {
 }
 
 .sidebar-item:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #FFFFFF;
+  background: #F1F5F9;
+  color: #0F172A;
 }
 
 .sidebar-item.active {
-  background: rgba(217, 119, 6, 0.18);
-  color: #FFFFFF;
+  background: #FFFBEB;
+  color: #92400E;
   font-weight: 600;
-  border-left: 3px solid #F59E0B;
+  border-left: 3px solid #B45309;
+}
+
+.sidebar-item.active .sidebar-item-icon {
+  color: #B45309;
 }
 
 .sidebar-item.active::before {
@@ -993,7 +1029,7 @@ ol {
 
 .btn-primary:hover {
   background: var(--color-accent-hover);
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 2px 8px rgba(15, 46, 92, 0.25);
 }
 
 .btn-secondary {

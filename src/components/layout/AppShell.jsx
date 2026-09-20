@@ -225,24 +225,24 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
 
   return (
     <aside className={`app-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
-      {/* 1. Header: Maharashtra MAITRI 2.0 Platform Logo */}
-      <div className="sidebar-header" style={{ backgroundColor: '#0A2540', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+      {/* 1. Header: Maharashtra MAITRI 2.0 Platform Logo (Clean Govt White, No Blue) */}
+      <div className="sidebar-header" style={{ backgroundColor: '#FFFFFF', borderBottom: '1px solid var(--color-border)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflow: 'hidden' }}>
           <div
             className="maitri-crest-circle"
             onClick={collapsed ? onToggle : undefined}
             title={collapsed ? 'Click to expand sidebar' : 'MAITRI 2.0 • Govt. of Maharashtra'}
-            style={{ cursor: collapsed ? 'pointer' : 'default', width: 34, height: 34 }}
+            style={{ cursor: collapsed ? 'pointer' : 'default', width: 34, height: 34, backgroundColor: '#FFFBEB', borderColor: '#FCD34D' }}
           >
-            <span style={{ color: '#D97706', fontWeight: 800, fontSize: '13px', fontFamily: 'var(--font-mono)' }}>M2</span>
+            <span style={{ color: '#B45309', fontWeight: 800, fontSize: '13px', fontFamily: 'var(--font-mono)' }}>M2</span>
           </div>
           {!collapsed && (
             <div>
-              <div className="sidebar-logo-text" style={{ color: '#FFFFFF', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span>MAITRI 2.0</span>
-                <span className="maitri-version-tag">GOV</span>
+              <div className="sidebar-logo-text" style={{ color: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <span style={{ fontWeight: 700, letterSpacing: '-0.01em' }}>MAITRI 2.0</span>
+                <span className="maitri-version-tag" style={{ backgroundColor: '#B45309', color: '#FFFFFF', fontSize: '9px', padding: '1px 5px' }}>GOV</span>
               </div>
-              <div className="sidebar-logo-sub" style={{ color: '#CBD5E1', fontSize: '10px' }}>मैत्री २.० • उद्योग संचालनालय</div>
+              <div className="sidebar-logo-sub" style={{ color: '#64748B', fontSize: '10px', fontWeight: 500 }}>मैत्री २.० • उद्योग संचालनालय</div>
             </div>
           )}
         </div>
@@ -250,7 +250,7 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
         <button
           onClick={onToggle}
           className="btn btn-ghost btn-icon btn-sm"
-          style={collapsed ? { width: '28px', height: '28px', borderRadius: '6px' } : { marginLeft: 'auto', borderRadius: '6px' }}
+          style={collapsed ? { width: '28px', height: '28px', borderRadius: '6px', color: '#64748B' } : { marginLeft: 'auto', borderRadius: '6px', color: '#64748B' }}
           title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
         >
           {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={16} />}
@@ -291,8 +291,8 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
                           fontFamily: 'var(--font-mono)',
                           padding: '1px 6px',
                           borderRadius: '4px',
-                          backgroundColor: isActive ? 'var(--color-accent)' : 'var(--color-surface-2)',
-                          color: isActive ? '#FFFFFF' : 'var(--color-text-secondary)'
+                          backgroundColor: isActive ? '#B45309' : '#F1F5F9',
+                          color: isActive ? '#FFFFFF' : '#475569'
                         }}
                       >
                         {item.badge}
@@ -306,17 +306,14 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
         ))}
       </nav>
 
-      {/* 5. Footer: RTS Compliance Status */}
+      {/* 3. Footer: Official Portal Metadata (RTS Active removed) */}
       {!collapsed && (
-        <div style={{ padding: '14px 20px', borderTop: '1px solid var(--color-border)', backgroundColor: '#FFFFFF' }}>
+        <div style={{ padding: '12px 18px', borderTop: '1px solid var(--color-border)', backgroundColor: '#FFFFFF' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ width: 8, height: 8, borderRadius: '50%', backgroundColor: 'var(--color-success)', display: 'inline-block' }} />
-              <span style={{ fontSize: '11px', fontWeight: 600, color: 'var(--color-text-secondary)', fontFamily: 'var(--font-mono)' }}>
-                RTS SYNC ACTIVE
-              </span>
-            </div>
-            <span style={{ fontSize: '10px', color: 'var(--color-text-tertiary)', fontFamily: 'var(--font-mono)' }}>
+            <span style={{ fontSize: '11px', color: '#64748B', fontWeight: 500 }}>
+              Govt. of Maharashtra
+            </span>
+            <span style={{ fontSize: '10px', color: '#94A3B8', fontFamily: 'var(--font-mono)' }}>
               v2.4.0
             </span>
           </div>
@@ -645,29 +642,8 @@ export function TopNav({
         <Menu size={18} />
       </button>
 
-      {/* 1. Left: Portal Badge & Unit / Project Switcher (Clean, Modern, Uncluttered) */}
+      {/* 1. Left: Unit / Project Switcher & Breadcrumbs (Clean, Modern, Uncluttered) */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1 }}>
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            backgroundColor: '#0F2E5C',
-            color: '#FFFFFF',
-            padding: '4px 10px',
-            borderRadius: '6px',
-            fontWeight: 800,
-            fontSize: '11px',
-            letterSpacing: '0.04em',
-            flexShrink: 0,
-            boxShadow: '0 2px 6px rgba(15, 46, 92, 0.25)'
-          }}
-          title="MAITRI 2.0 (Maharashtra Single Window Portal)"
-        >
-          <Building2 size={13} color="#F59E0B" />
-          <span>मैत्री २.०</span>
-        </div>
-
         {/* TOPNAV UNIT & PROJECT SWITCHER */}
         {portal === 'entrepreneur' ? (
           <div style={{ position: 'relative' }}>
@@ -678,11 +654,11 @@ export function TopNav({
                 alignItems: 'center',
                 gap: '8px',
                 backgroundColor: '#FFFFFF',
-                border: '1px solid #CBD5E1',
+                border: '1px solid #E7E5E4',
                 padding: '4px 10px',
                 borderRadius: '8px',
                 cursor: 'pointer',
-                boxShadow: '0 1px 3px rgba(15, 46, 92, 0.06)',
+                boxShadow: '0 1px 3px rgba(217, 119, 6, 0.08)',
                 transition: 'all 150ms ease'
               }}
               title="Click to Switch Industrial Unit / Project"
@@ -692,8 +668,9 @@ export function TopNav({
                   width: 22,
                   height: 22,
                   borderRadius: '5px',
-                  backgroundColor: '#0F2E5C',
-                  color: '#F59E0B',
+                  backgroundColor: '#FFFBEB',
+                  color: '#D97706',
+                  border: '1px solid #FCD34D',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
@@ -704,16 +681,16 @@ export function TopNav({
                 <Building2 size={12} />
               </div>
               <div style={{ textAlign: 'left', lineHeight: 1.15 }}>
-                <div style={{ fontSize: '12px', fontWeight: 700, color: '#0F2E5C', maxWidth: '210px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                <div style={{ fontSize: '12px', fontWeight: 700, color: '#9A3412', maxWidth: '210px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                   {activeProject?.name || 'GreenChem Plant (Phase 1)'}
                 </div>
-                <div style={{ fontSize: '9px', color: '#64748B', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <div style={{ fontSize: '9px', color: '#78716C', display: 'flex', alignItems: 'center', gap: '4px' }}>
                   <span>{activeProject?.district || 'Nagpur MIDC'}</span>
                   <span>•</span>
                   <span style={{ color: '#16A34A', fontWeight: 700 }}>{activeProject?.health || 92}% Health</span>
                 </div>
               </div>
-              <ChevronDown size={12} color="#64748B" />
+              <ChevronDown size={13} color="#78716C" />
             </button>
 
             {projMenuOpen && (
@@ -725,9 +702,9 @@ export function TopNav({
                   marginTop: '6px',
                   width: '320px',
                   backgroundColor: '#FFFFFF',
-                  border: '1px solid #CBD5E1',
+                  border: '1px solid #E7E5E4',
                   borderRadius: '10px',
-                  boxShadow: '0 12px 30px rgba(15, 46, 92, 0.18)',
+                  boxShadow: '0 12px 30px rgba(217, 119, 6, 0.15)',
                   zIndex: 350,
                   padding: '8px'
                 }}
@@ -735,8 +712,8 @@ export function TopNav({
                 {/* Organization subheader & switcher */}
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '6px 8px', borderBottom: '1px solid #F1F5F9', marginBottom: '6px' }}>
                   <div>
-                    <div style={{ fontSize: '9px', fontWeight: 700, color: '#64748B', fontFamily: 'var(--font-mono)' }}>ORGANIZATION</div>
-                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#0F2E5C' }}>{selectedOrg?.name || 'GreenChem Industries'}</div>
+                    <div style={{ fontSize: '9px', fontWeight: 700, color: '#78716C', fontFamily: 'var(--font-mono)' }}>ORGANIZATION</div>
+                    <div style={{ fontSize: '12px', fontWeight: 700, color: '#9A3412' }}>{selectedOrg?.name || 'GreenChem Industries'}</div>
                   </div>
                   <button
                     onClick={(e) => { e.stopPropagation(); setOrgMenuOpen(!orgMenuOpen); }}
@@ -747,7 +724,7 @@ export function TopNav({
                 </div>
 
                 {orgMenuOpen && (
-                  <div style={{ backgroundColor: '#F8FAFC', padding: '6px', borderRadius: '6px', marginBottom: '8px', border: '1px solid #E2E8F0' }}>
+                  <div style={{ backgroundColor: '#FAF9F6', padding: '6px', borderRadius: '6px', marginBottom: '8px', border: '1px solid #E7E5E4' }}>
                     {organizations.map((org) => (
                       <div
                         key={org.id}
@@ -758,8 +735,8 @@ export function TopNav({
                           cursor: 'pointer',
                           fontSize: '11px',
                           fontWeight: selectedOrg?.id === org.id ? 700 : 500,
-                          backgroundColor: selectedOrg?.id === org.id ? '#EFF6FF' : 'transparent',
-                          color: selectedOrg?.id === org.id ? '#0F2E5C' : '#334155'
+                          backgroundColor: selectedOrg?.id === org.id ? '#FFFBEB' : 'transparent',
+                          color: selectedOrg?.id === org.id ? '#D97706' : '#44403C'
                         }}
                       >
                         {org.name} ({org.division})
@@ -768,7 +745,7 @@ export function TopNav({
                   </div>
                 )}
 
-                <div style={{ padding: '4px 8px', fontSize: '10px', fontWeight: 700, color: '#64748B', fontFamily: 'var(--font-mono)' }}>
+                <div style={{ padding: '4px 8px', fontSize: '10px', fontWeight: 700, color: '#78716C', fontFamily: 'var(--font-mono)' }}>
                   MANUFACTURING UNITS & SITES
                 </div>
 
@@ -783,15 +760,15 @@ export function TopNav({
                           padding: '8px 10px',
                           borderRadius: '6px',
                           cursor: 'pointer',
-                          backgroundColor: isSelected ? '#EFF6FF' : '#F8FAFC',
-                          border: isSelected ? '1px solid #93C5FD' : '1px solid #E2E8F0',
+                          backgroundColor: isSelected ? '#FFFBEB' : '#FAF9F6',
+                          border: isSelected ? '1px solid #FCD34D' : '1px solid #E7E5E4',
                           transition: 'all 150ms ease'
                         }}
-                        onMouseEnter={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = '#F1F5F9'; }}
-                        onMouseLeave={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = '#F8FAFC'; }}
+                        onMouseEnter={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = '#FFF7ED'; }}
+                        onMouseLeave={(e) => { if (!isSelected) e.currentTarget.style.backgroundColor = '#FAF9F6'; }}
                       >
                         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 700, color: isSelected ? '#0F2E5C' : '#0F172A' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 700, color: isSelected ? '#D97706' : '#1C1917' }}>
                             {proj.name}
                           </span>
                           <span style={{ fontSize: '10px', fontWeight: 700, color: '#16A34A', backgroundColor: '#DCFCE7', padding: '1px 5px', borderRadius: '4px' }}>
@@ -813,7 +790,7 @@ export function TopNav({
                     marginTop: '8px',
                     padding: '7px',
                     borderRadius: '6px',
-                    backgroundColor: '#0F2E5C',
+                    backgroundColor: '#1E293B',
                     color: '#FFFFFF',
                     border: 'none',
                     fontSize: '11px',
@@ -825,7 +802,7 @@ export function TopNav({
                     gap: '6px'
                   }}
                 >
-                  <Plus size={12} color="#F59E0B" />
+                  <Plus size={12} color="#CBD5E1" />
                   <span>Register New Manufacturing Unit</span>
                 </button>
               </div>
@@ -843,10 +820,10 @@ export function TopNav({
               borderRadius: '6px',
               fontSize: '11px',
               fontWeight: 600,
-              color: '#0F2E5C'
+              color: '#0F172A'
             }}
           >
-            <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#D97706' }} />
+            <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#B45309' }} />
             <span>Vidarbha Industrial Region (Nagpur MIDC)</span>
           </div>
         )}
@@ -860,7 +837,7 @@ export function TopNav({
                 style={{
                   fontSize: '12px',
                   fontWeight: i === displayCrumbs.length - 1 ? 700 : 500,
-                  color: i === displayCrumbs.length - 1 ? '#0F2E5C' : 'var(--color-text-secondary)'
+                  color: i === displayCrumbs.length - 1 ? '#B45309' : 'var(--color-text-secondary)'
                 }}
               >
                 {crumb}
@@ -870,60 +847,17 @@ export function TopNav({
         </nav>
       </div>
 
-      {/* 2. Center: Command Palette Trigger */}
-      <button
-        className="topbar-search"
-        onClick={onCommandOpen}
-        style={{
-          width: '380px',
-          maxWidth: '420px',
-          backgroundColor: '#F8FAFC',
-          border: '1px solid #CBD5E1',
-          borderRadius: '8px',
-          padding: '6px 14px',
-          boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.04)'
-        }}
-      >
-        <Search size={14} color="#64748B" strokeWidth={2} />
-        <span style={{ color: '#64748B', fontSize: '12px' }}>Search approvals, acts, regulations, RTS rules...</span>
-        <span
-          className="topbar-kbd"
-          style={{
-            backgroundColor: '#FFFFFF',
-            border: '1px solid #CBD5E1',
-            borderRadius: '4px',
-            fontSize: '10px',
-            fontWeight: 700,
-            color: '#475569',
-            padding: '1px 5px'
-          }}
-        >
-          Ctrl K
-        </span>
-      </button>
-
-      {/* 3. Right: RTS SLA Status, Fast Role Switcher, Simulator, Notifications & Profile */}
+      {/* 2. Right: Search Icon, Role Switcher, Simulator, Notifications & Profile */}
       <div className="topbar-actions" style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-        {/* Real-time RTS Act 2015 SLA Pulse Badge */}
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            backgroundColor: '#F0FDF4',
-            border: '1px solid #BBF7D0',
-            padding: '4px 8px',
-            borderRadius: '6px',
-            fontSize: '11px',
-            fontWeight: 600,
-            color: '#15803D'
-          }}
-          className="hidden md:flex"
-          title="Maharashtra Right to Public Services Act 2015 SLA Tracking Active"
+        {/* Compact Search & Command Palette Icon Button */}
+        <button
+          className="topbar-icon-btn"
+          onClick={onCommandOpen}
+          title="Search approvals, acts, regulations & shortcuts (Ctrl+K)"
+          style={{ width: '32px', height: '32px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
         >
-          <span style={{ width: 7, height: 7, borderRadius: '50%', backgroundColor: '#16A34A', display: 'inline-block', boxShadow: '0 0 0 2px rgba(22, 163, 74, 0.2)' }} />
-          <span>RTS SLA Active</span>
-        </div>
+          <Search size={15} strokeWidth={1.75} />
+        </button>
 
         {/* Quick Portal Persona Dropdown for Judges */}
         <div style={{ position: 'relative' }}>
@@ -933,19 +867,20 @@ export function TopNav({
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              backgroundColor: '#0F2E5C',
+              backgroundColor: '#B45309',
               color: '#FFFFFF',
-              border: '1px solid #1E3A8A',
+              border: '1px solid #92400E',
               padding: '5px 10px',
               borderRadius: '6px',
               fontSize: '11px',
               fontWeight: 600,
               cursor: 'pointer',
-              transition: 'all 150ms ease'
+              transition: 'all 150ms ease',
+              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.08)'
             }}
             title="Switch Demo Role (Judge Convenience)"
           >
-            <Users size={12} color="#F59E0B" />
+            <Users size={12} color="#FFFFFF" />
             <span>Role: {activeRoleConfig.label}</span>
             <ChevronDown size={12} />
           </button>
@@ -985,8 +920,8 @@ export function TopNav({
                       cursor: 'pointer',
                       fontSize: '12px',
                       fontWeight: isCur ? 700 : 500,
-                      backgroundColor: isCur ? '#EFF6FF' : 'transparent',
-                      color: isCur ? '#0F2E5C' : '#334155',
+                      backgroundColor: isCur ? '#FFFBEB' : 'transparent',
+                      color: isCur ? '#92400E' : '#334155',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between'
@@ -995,7 +930,7 @@ export function TopNav({
                     onMouseLeave={(e) => { if (!isCur) e.currentTarget.style.backgroundColor = 'transparent'; }}
                   >
                     <span>{r.fullLabel}</span>
-                    {isCur && <Check size={13} color="#0F2E5C" />}
+                    {isCur && <Check size={13} color="#B45309" />}
                   </div>
                 );
               })}
@@ -1090,16 +1025,16 @@ export function TopNav({
                 width: 26,
                 height: 26,
                 fontSize: 10,
-                backgroundColor: '#0F2E5C',
+                backgroundColor: '#1E293B',
                 color: '#FFFFFF',
                 fontWeight: 700,
-                border: '1px solid #D97706'
+                border: '1px solid #CBD5E1'
               }}
             >
               {activeRoleConfig.avatar}
             </div>
             <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: '#0F2E5C', lineHeight: 1.1 }}>
+              <span style={{ fontSize: '12px', fontWeight: 700, color: '#0F172A', lineHeight: 1.1 }}>
                 {activeRoleConfig.title}
               </span>
               <span style={{ fontSize: '9px', color: '#64748B', fontFamily: 'var(--font-mono)' }}>
@@ -1126,7 +1061,7 @@ export function TopNav({
               }}
             >
               <div style={{ padding: '8px 10px', borderBottom: '1px solid #F1F5F9' }}>
-                <div style={{ fontSize: '13px', fontWeight: 700, color: '#0F2E5C' }}>
+                <div style={{ fontSize: '13px', fontWeight: 700, color: '#0F172A' }}>
                   {activeRoleConfig.title}
                 </div>
                 <div style={{ fontSize: '11px', color: '#475569', marginTop: 2 }}>
@@ -1385,7 +1320,7 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
   }, []);
 
   return (
-    <div className="app-shell blueprint-bg" style={{ display: 'flex', flexDirection: 'column' }}>
+    <div className="app-shell" style={{ display: 'flex', flexDirection: 'column' }}>
       {/* 1. Maharashtra MAITRI 2.0 Official Tricolor Line */}
       <div className="maitri-tricolor-bar">
         <div className="maitri-tricolor-saffron" />
@@ -1451,8 +1386,8 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
           onThemeToggle={toggleTheme}
         />
 
-        {/* Guided Hackathon Stepper Bar */}
-        <GuidedStepperBar onPortalChange={onPortalChange} />
+        {/* Guided Hackathon Stepper Bar (Hidden as requested) */}
+        {/* <GuidedStepperBar onPortalChange={onPortalChange} /> */}
 
         {/* Content Workspace */}
         <main className="app-content page-enter">
@@ -1473,8 +1408,8 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
       {/* AI What-If Regulatory Simulator Modal */}
       <WhatIfSimulatorModal isOpen={whatIfOpen} onClose={() => setWhatIfOpen(false)} />
 
-      {/* Dedicated SIH 2026 Live Demo Persona Dock */}
-      <SIHDemoDock currentPortal={portal} onPortalChange={onPortalChange} />
+      {/* Dedicated SIH 2026 Live Demo Persona Dock (Hidden as requested) */}
+      {/* <SIHDemoDock currentPortal={portal} onPortalChange={onPortalChange} /> */}
     </div>
   );
 }

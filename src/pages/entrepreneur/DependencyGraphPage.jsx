@@ -171,8 +171,8 @@ export default function DependencyGraphPage(props) {
                     key={node.id}
                     onClick={() => setSelectedNode(node)}
                     style={{
-                      border: `2px solid ${isSelected ? '#D97706' : isActive ? '#3B82F6' : '#E2E8F0'}`,
-                      backgroundColor: isSelected ? '#FFFBEB' : isActive ? '#F8FAFC' : '#FFFFFF',
+                      border: `2px solid ${isSelected ? '#B45309' : isActive ? '#D97706' : '#E7E5E4'}`,
+                      backgroundColor: isSelected ? '#FFFBEB' : isActive ? '#FFFDF8' : '#FFFFFF',
                       borderRadius: '8px',
                       padding: '14px',
                       cursor: 'pointer',

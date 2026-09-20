@@ -37,10 +37,10 @@ import QueryResolutionModal from '../../components/ui/QueryResolutionModal';
 import StatutoryCertificateModal from '../../components/ui/StatutoryCertificateModal';
 
 const KANBAN_COLUMNS = [
-  { id: 'submitted', title: 'Submitted', count: 1, color: '#64748B' },
-  { id: 'review', title: 'In Scrutiny', count: 2, color: '#0F2E5C' },
-  { id: 'query', title: 'Query Raised', count: 1, color: '#D97706' },
-  { id: 'inspection', title: 'Inspection Due', count: 1, color: '#0F2E5C' },
+  { id: 'submitted', title: 'Submitted', count: 1, color: '#78716C' },
+  { id: 'review', title: 'In Scrutiny', count: 2, color: '#D97706' },
+  { id: 'query', title: 'Query Raised', count: 1, color: '#B45309' },
+  { id: 'inspection', title: 'Inspection Due', count: 1, color: '#EA580C' },
   { id: 'approved', title: 'Approved', count: 2, color: '#16A34A' }
 ];
 
@@ -190,7 +190,7 @@ export default function ApplicationsPage(props) {
       width: '150px',
       render: (val, row) => (
         <div>
-          <div style={{ fontWeight: 700, color: row.status === 'approved' ? '#16A34A' : val <= 5 ? '#DC2626' : '#0F2E5C', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
+          <div style={{ fontWeight: 700, color: row.status === 'approved' ? '#16A34A' : val <= 5 ? '#DC2626' : '#D97706', fontFamily: 'var(--font-mono)', fontSize: '12px' }}>
             {row.status === 'approved' ? '✓ Clearance Issued' : `⏱️ ${val} Days Remaining`}
           </div>
           <div style={{ fontSize: '10px', color: '#64748B' }}>Statutory SLA: {row.statutorySla}d</div>

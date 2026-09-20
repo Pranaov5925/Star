@@ -220,7 +220,7 @@ export default function OfficerDashboard(props) {
       width: '140px',
       render: (val, row) => (
         <div>
-          <div style={{ fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>{val}</div>
+          <div style={{ fontWeight: 700, color: '#D97706', fontFamily: 'var(--font-mono)' }}>{val}</div>
           <span
             style={{
               fontSize: '10px',
@@ -228,23 +228,24 @@ export default function OfficerDashboard(props) {
               padding: '1px 6px',
               borderRadius: 4,
               fontFamily: 'var(--font-mono)',
-              backgroundColor: row.priority === 'Critical' ? '#FEF2F2' : row.priority === 'High' ? '#FFFBEB' : '#F0FDF4',
-              color: row.priority === 'Critical' ? '#DC2626' : row.priority === 'High' ? '#D97706' : '#16A34A'
+              backgroundColor: '#FFFBEB',
+              color: '#B45309',
+              border: '1px solid #FDE68A'
             }}
           >
-            {row.priority}
+            {row.dept}
           </span>
         </div>
       )
     },
     {
-      key: 'applicant',
-      label: 'Applicant & Manufacturing Unit',
+      key: 'org',
+      label: 'Manufacturing Unit & Entity',
+      width: '240px',
       render: (val, row) => (
         <div>
-          <div style={{ fontWeight: 600, color: '#0F172A' }}>{val}</div>
-          <div style={{ fontSize: '11px', color: '#64748B' }}>{row.org}</div>
-          <div style={{ fontSize: '10px', color: '#94A3B8', fontFamily: 'var(--font-mono)' }}>{row.project}</div>
+          <div style={{ fontWeight: 600, color: '#1C1917', fontSize: '13px' }}>{val}</div>
+          <div style={{ fontSize: '11px', color: '#78716C' }}>{row.approvalType}</div>
         </div>
       )
     },
@@ -312,13 +313,14 @@ export default function OfficerDashboard(props) {
             }}
             className="btn btn-sm"
             style={{
-              backgroundColor: '#0F2E5C',
+              backgroundColor: '#D97706',
               color: '#FFFFFF',
               fontSize: '11px',
               padding: '4px 10px',
               display: 'flex',
               alignItems: 'center',
-              gap: '4px'
+              gap: '4px',
+              boxShadow: '0 2px 6px rgba(217, 119, 6, 0.3)'
             }}
             title="Open Statutory Online Scrutiny Checklist"
           >
@@ -422,10 +424,10 @@ export default function OfficerDashboard(props) {
             }
           ]}
           metrics={[
-            { label: 'PENDING SCRUTINY', value: '3 Applications', color: '#0F2E5C', sub: '1 Critical Priority' },
+            { label: 'PENDING SCRUTINY', value: '3 Applications', color: '#D97706', sub: '1 Critical Priority' },
             { label: 'RTS SLA TIMELINE', value: '4 Days to Next Limit', color: '#EA580C', sub: 'Zero Breached This Month' },
             { label: 'DISPOSED YTD', value: '48 Clearances', color: '#16A34A', sub: 'Avg 14.2 Days Turnaround' },
-            { label: 'AI PRE-VERIFICATION', value: '98.2% Accuracy', color: '#0F172A', sub: 'Automated OCR Verification' }
+            { label: 'AI PRE-VERIFICATION', value: '98.2% Accuracy', color: '#B45309', sub: 'Automated OCR Verification' }
           ]}
         />
 
@@ -482,14 +484,14 @@ export default function OfficerDashboard(props) {
           onTabChange={(tab) => setDrawerTab(tab)}
           footer={
             <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
-              <span style={{ fontSize: '12px', fontWeight: 700, color: selectedApp?.slaDaysRemaining <= 5 ? '#DC2626' : '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
+              <span style={{ fontSize: '12px', fontWeight: 700, color: selectedApp?.slaDaysRemaining <= 5 ? '#DC2626' : '#D97706', fontFamily: 'var(--font-mono)' }}>
                 RTS SLA: {selectedApp?.slaDaysRemaining} Days Remaining
               </span>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button
                   onClick={() => setChecklistApp(selectedApp)}
                   className="btn btn-sm"
-                  style={{ backgroundColor: '#0F2E5C', color: '#FFF', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px' }}
+                  style={{ backgroundColor: '#D97706', color: '#FFF', fontSize: '11px', display: 'flex', alignItems: 'center', gap: '4px', boxShadow: '0 2px 6px rgba(217, 119, 6, 0.3)' }}
                 >
                   <ClipboardList size={13} color="#F59E0B" />
                   <span>Full Checklist Modal</span>

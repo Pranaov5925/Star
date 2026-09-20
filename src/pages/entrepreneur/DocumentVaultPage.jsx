@@ -231,12 +231,12 @@ export default function DocumentVaultPage(props) {
           onClick={handleUploadSim}
           style={{
             backgroundColor: '#FFFFFF',
-            border: '2px dashed #0F2E5C',
+            border: '2px dashed #D97706',
             borderRadius: '14px',
             padding: '24px 20px',
             textAlign: 'center',
             cursor: 'pointer',
-            boxShadow: '0 1px 4px rgba(15, 46, 92, 0.04)',
+            boxShadow: '0 1px 4px rgba(217, 119, 6, 0.06)',
             marginBottom: '20px',
             position: 'relative',
             overflow: 'hidden',
@@ -250,8 +250,9 @@ export default function DocumentVaultPage(props) {
                 width: 44,
                 height: 44,
                 borderRadius: 10,
-                backgroundColor: 'rgba(15, 46, 92, 0.08)',
-                color: '#0F2E5C',
+                backgroundColor: '#FFFBEB',
+                color: '#D97706',
+                border: '1px solid #FDE68A',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -370,20 +371,20 @@ export default function DocumentVaultPage(props) {
                     style={{
                       padding: '14px 16px',
                       borderRadius: '10px',
-                      border: isSelected ? '2px solid #0F2E5C' : '1px solid #E2E8F0',
-                      backgroundColor: isSelected ? '#F8FAFC' : '#FFFFFF',
+                      border: isSelected ? '2px solid #D97706' : '1px solid #E7E5E4',
+                      backgroundColor: isSelected ? '#FFFBEB' : '#FFFFFF',
                       cursor: 'pointer',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
                       gap: '12px',
-                      boxShadow: isSelected ? '0 2px 8px rgba(15, 46, 92, 0.08)' : 'none',
+                      boxShadow: isSelected ? '0 2px 8px rgba(217, 119, 6, 0.12)' : 'none',
                       transition: 'all 150ms ease'
                     }}
                   >
                     <div style={{ flex: 1, minWidth: 0 }}>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#0F2E5C', fontFamily: 'var(--font-mono)' }}>
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#D97706', fontFamily: 'var(--font-mono)' }}>
                           {doc.id}
                         </span>
                         <StatusChip status={doc.status} size="sm" />
@@ -704,7 +705,7 @@ export default function DocumentVaultPage(props) {
                     })}
                     className="btn"
                     style={{
-                      backgroundColor: '#0F2E5C',
+                      backgroundColor: '#D97706',
                       color: '#FFFFFF',
                       width: '100%',
                       display: 'flex',
@@ -715,11 +716,11 @@ export default function DocumentVaultPage(props) {
                       fontWeight: 600,
                       padding: '10px 14px',
                       borderRadius: '8px',
-                      boxShadow: '0 2px 8px rgba(15, 46, 92, 0.2)',
+                      boxShadow: '0 2px 8px rgba(217, 119, 6, 0.3)',
                       cursor: 'pointer'
                     }}
                   >
-                    <FileCheck size={14} color="#F59E0B" />
+                    <FileCheck size={14} color="#FFFFFF" />
                     <span>View QR-Verified Sanction Certificate</span>
                   </button>
                 )}

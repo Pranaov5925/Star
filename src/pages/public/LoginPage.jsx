@@ -28,32 +28,27 @@ export default function LoginPage() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', background: 'var(--color-bg)' }}>
 
-      {/* Left panel — blueprint */}
+      {/* Left panel — institutional branding */}
       <div style={{
         flex: 1, background: '#0F172A', position: 'relative', overflow: 'hidden',
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 'var(--space-12)',
       }}>
-        <div style={{
-          position: 'absolute', inset: 0,
-          backgroundImage: 'linear-gradient(rgba(37,99,235,0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(37,99,235,0.08) 1px, transparent 1px)',
-          backgroundSize: '32px 32px',
-        }} />
         <div style={{ position: 'relative', zIndex: 1, textAlign: 'center', maxWidth: 420 }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12, marginBottom: 'var(--space-8)' }}>
-            <div style={{ width: 40, height: 40, background: 'var(--color-accent)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: 40, height: 40, background: 'linear-gradient(135deg, #B45309, #D97706)', borderRadius: 8, display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: '0 2px 8px rgba(217,119,6,0.4)' }}>
               <Building2 size={20} color="white" strokeWidth={1.75} />
             </div>
             <div style={{ textAlign: 'left' }}>
-              <div style={{ color: '#F8FAFC', fontWeight: 600, fontSize: 'var(--text-base)' }}>IACP Maharashtra</div>
-              <div style={{ color: '#64748B', fontSize: 'var(--text-xs)' }}>Industrial Approval & Compliance Platform</div>
+              <div style={{ color: '#F8FAFC', fontWeight: 700, fontSize: 'var(--text-base)' }}>MAITRI 2.0 (मैत्री)</div>
+              <div style={{ color: '#D97706', fontSize: 'var(--text-xs)', fontWeight: 600 }}>Govt. of Maharashtra Single Window</div>
             </div>
           </div>
 
           <h2 style={{ fontSize: 'var(--text-2xl)', fontWeight: 700, color: '#F8FAFC', letterSpacing: '-0.02em', lineHeight: 1.2, marginBottom: 'var(--space-4)' }}>
             One platform for every<br />industrial approval in Maharashtra.
           </h2>
-          <p style={{ fontSize: 'var(--text-sm)', color: '#64748B', lineHeight: 1.7 }}>
-            Integrated with MAITRI 2.0 and the National Single Window System.
+          <p style={{ fontSize: 'var(--text-sm)', color: '#A8A29E', lineHeight: 1.7 }}>
+            Official single-window regulatory highway for industrial clearances & RTS 2015 guarantees.
           </p>
 
           <div style={{ marginTop: 'var(--space-10)', display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
