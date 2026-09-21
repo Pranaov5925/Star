@@ -99,7 +99,7 @@ export default function DependencyGraphPage(props) {
     <AppShell {...props}>
       <PageContainer>
         <PageHero
-          badge="MAITRI 2.0 • DAG Approval Engine"
+          badge="UDYAMSETU • DAG Approval Engine"
           badgeIcon={GitBranch}
           title="Approval Dependency Graph & Critical Path"
           subtitle="Visualize multi-department clearance dependencies (DAG). Identifies concurrent parallel-processing tracks to eliminate sequential waiting and compress project gestation by up to 45 days."

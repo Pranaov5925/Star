@@ -41,7 +41,7 @@ function Navbar() {
             <Layers size={16} color="#fff" />
           </div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: 14, color: scrolled ? C.text : '#fff', letterSpacing: '-0.01em' }}>MAITRI 2.0 (मैत्री)</div>
+            <div style={{ fontWeight: 800, fontSize: 14, color: scrolled ? C.text : '#fff', letterSpacing: '-0.01em' }}>UdyamSetu (उद्यमसेतू)</div>
             <div style={{ fontSize: 8, fontWeight: 700, color: scrolled ? C.saffron : '#FCD34D', letterSpacing: '0.1em', fontFamily: 'monospace' }}>GOVT. OF MAHARASHTRA SINGLE WINDOW</div>
           </div>
         </div>
@@ -109,7 +109,7 @@ function Hero() {
         <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
           style={{ display: 'inline-flex', alignItems: 'center', gap: 8, background: 'rgba(217,119,6,0.15)', border: '1px solid rgba(245,158,11,0.4)', borderRadius: 20, padding: '5px 14px', marginBottom: 28 }}>
           <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#F59E0B' }} />
-          <span style={{ color: '#FDE68A', fontSize: 12, fontWeight: 700, letterSpacing: '0.06em' }}>GOVERNMENT OF MAHARASHTRA · MAITRI 2.0</span>
+          <span style={{ color: '#FDE68A', fontSize: 12, fontWeight: 700, letterSpacing: '0.06em' }}>GOVERNMENT OF MAHARASHTRA · UDYAMSETU</span>
         </motion.div>
 
         <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.7 }}
@@ -264,12 +264,12 @@ function Why() {
     <section ref={ref} style={{ background: C.dark, padding: '88px 24px' }}>
       <div style={{ maxWidth: 1100, margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 64, alignItems: 'center' }}>
         <motion.div initial={{ opacity: 0, x: -24 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.6 }}>
-          <div style={{ fontSize: 12, fontWeight: 700, color: '#60A5FA', letterSpacing: '0.1em', marginBottom: 16, fontFamily: 'monospace' }}>WHY MAITRI</div>
+          <div style={{ fontSize: 12, fontWeight: 700, color: '#60A5FA', letterSpacing: '0.1em', marginBottom: 16, fontFamily: 'monospace' }}>WHY UDYAMSETU</div>
           <h2 style={{ fontSize: 'clamp(24px,3.5vw,38px)', fontWeight: 800, color: '#F8FAFC', letterSpacing: '-0.025em', margin: '0 0 16px', lineHeight: 1.2 }}>
             Built for the realities of Indian industrial approvals
           </h2>
           <p style={{ fontSize: 15, color: 'rgba(226,232,240,0.6)', lineHeight: 1.7, margin: 0 }}>
-            Setting up a factory in Maharashtra touches 15+ departments, 120+ clearances, and hundreds of compliance obligations. MAITRI connects all of them.
+            Setting up a factory in Maharashtra touches 15+ departments, 120+ clearances, and hundreds of compliance obligations. UdyamSetu connects all of them.
           </p>
         </motion.div>
         <motion.div initial={{ opacity: 0, x: 24 }} animate={inView ? { opacity: 1, x: 0 } : {}} transition={{ duration: 0.6, delay: 0.15 }}>
@@ -300,7 +300,7 @@ function FinalCTA() {
             Ready to get your industry started?
           </h2>
           <p style={{ fontSize: 16, color: C.textSec, lineHeight: 1.7, marginBottom: 36 }}>
-            Create your project and let MAITRI guide you through every approval, compliance, and government scheme you're eligible for.
+            Create your project and let UdyamSetu guide you through every approval, compliance, and government scheme you're eligible for.
           </p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
             <motion.button onClick={() => navigate('/dashboard')} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }}
@@ -328,11 +328,11 @@ function Footer() {
             <Layers size={15} color="#fff" />
           </div>
           <div>
-            <div style={{ fontWeight: 800, fontSize: 13, color: '#F8FAFC' }}>MAITRI 2.0</div>
+            <div style={{ fontWeight: 800, fontSize: 13, color: '#F8FAFC' }}>UdyamSetu</div>
             <div style={{ fontSize: 10, color: '#D97706', letterSpacing: '0.06em', fontFamily: 'monospace' }}>MAHARASHTRA SINGLE WINDOW</div>
           </div>
         </div>
-        <div style={{ fontSize: 12, color: '#A8A29E' }}>© 2026 MAITRI · Government of Maharashtra · Smart India Hackathon 2026</div>
+        <div style={{ fontSize: 12, color: '#A8A29E' }}>© 2026 UdyamSetu · Government of Maharashtra · Smart India Hackathon 2026</div>
         <div style={{ display: 'flex', gap: 20 }}>
           {['Privacy', 'Terms', 'RTI', 'Support'].map((l, i) => <a key={i} href="#" style={{ fontSize: 12, color: '#475569', textDecoration: 'none' }}>{l}</a>)}
         </div>

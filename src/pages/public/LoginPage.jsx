@@ -39,7 +39,7 @@ export default function LoginPage() {
               <Building2 size={20} color="white" strokeWidth={1.75} />
             </div>
             <div style={{ textAlign: 'left' }}>
-              <div style={{ color: '#F8FAFC', fontWeight: 700, fontSize: 'var(--text-base)' }}>MAITRI 2.0 (मैत्री)</div>
+              <div style={{ color: '#F8FAFC', fontWeight: 700, fontSize: 'var(--text-base)' }}>UdyamSetu (उद्यमसेतू)</div>
               <div style={{ color: '#D97706', fontSize: 'var(--text-xs)', fontWeight: 600 }}>Govt. of Maharashtra Single Window</div>
             </div>
           </div>

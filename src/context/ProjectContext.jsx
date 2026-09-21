@@ -537,7 +537,7 @@ export function ProjectProvider({ children }) {
         { id: 9, name: 'PSI 2024 Incentives', status: 'pending', approvals: ['Incentive Claim'] }
       ],
       recentActivities: [
-        { id: `act-${Date.now()}`, title: 'Project Created', desc: 'Initiated statutory clearance registration on MAITRI 2.0+ platform.', time: 'Just now', type: 'info', badge: 'PORTAL' }
+        { id: `act-${Date.now()}`, title: 'Project Created', desc: 'Initiated statutory clearance registration on UdyamSetu platform.', time: 'Just now', type: 'info', badge: 'PORTAL' }
       ],
       aiInsights: [
         { type: 'suggestion', text: 'Complete Industrial DPR to fast-track in-principle approval.', sub: 'Upload required documents in Document Vault.', action: 'Open Vault' }

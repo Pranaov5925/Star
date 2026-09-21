@@ -691,7 +691,7 @@ export default function DocumentVaultPage(props) {
                         : 'Directorate of Industrial Safety & Health (DISH)',
                       deptMarathi: 'महाराष्ट्र शासन - अधिकृत मंजुरी आदेश',
                       applicationId: selectedDoc.id,
-                      ackNo: `MAITRI-VAULT-${selectedDoc.id}`,
+                      ackNo: `UDYAMSETU-VAULT-${selectedDoc.id}`,
                       status: 'Approved',
                       approvedDate: selectedDoc.uploadedDate || '18 Sep 2026',
                       signedBy: 'Competent Authority, Maharashtra Single Window Secretariat',

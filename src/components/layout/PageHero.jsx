@@ -53,7 +53,7 @@ export default function PageHero({
         </div>
 
         {actions.length > 0 && (
-          <div style={{ display: 'flex', gap: '8px' }}>
+          <div className="page-hero-actions" style={{ display: 'flex', gap: '8px' }}>
             {actions.map((act, i) => (
               <button
                 key={i}
@@ -84,6 +84,7 @@ export default function PageHero({
       {/* Context-Specific Metrics Strip */}
       {metrics.length > 0 && (
         <div
+          className="page-hero-metrics"
           style={{
             display: 'grid',
             gridTemplateColumns: `repeat(auto-fit, minmax(180px, 1fr))`,

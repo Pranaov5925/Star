@@ -423,7 +423,7 @@ export default function OfficerScrutinyChecklistModal({
           }}
         >
           <div style={{ fontSize: '11px', color: '#64748B' }}>
-            Officer: <strong>Rajendra Joshi (Joint Director)</strong> • MAITRI Digital Scrutiny Desk
+            Officer: <strong>Rajendra Joshi (Joint Director)</strong> • UdyamSetu Digital Scrutiny Desk
           </div>
 
           <div style={{ display: 'flex', gap: '10px' }}>

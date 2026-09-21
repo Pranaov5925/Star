@@ -142,7 +142,7 @@ export default function StatutoryCertificateModal({
                 fontFamily: 'var(--font-mono)'
               }}
             >
-              MAHARASHTRA MAITRI 2.0
+              MAHARASHTRA UDYAMSETU
             </div>
 
             {/* Certificate Header Strip */}
@@ -282,7 +282,7 @@ export default function StatutoryCertificateModal({
                 </div>
                 <div>
                   <div style={{ fontSize: '10px', fontWeight: 700, color: '#0F2E5C' }}>
-                    MAITRI 2.0 QR VERIFICATION
+                    UDYAMSETU QR VERIFICATION
                   </div>
                   <div style={{ fontSize: '9px', color: '#64748B', maxWidth: '160px', marginTop: 2 }}>
                     Scan with any smartphone or state enforcement app to verify DSC authenticity.

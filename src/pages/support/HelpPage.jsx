@@ -26,7 +26,7 @@ const FAQS = [
   },
   {
     q: 'How does deemed approval work if an SLA is breached?',
-    a: 'Under Section 8 of the RTS Act and the MAITRI 2.0+ framework, if no formal query or decision is rendered within the statutory timeline, the system triggers an automated red flag to the Department Secretary and Appellate Commissioner. Deemed NOC certificates with cryptographic verification can be issued under notified gazette rules.'
+    a: 'Under Section 8 of the RTS Act and the UdyamSetu framework, if no formal query or decision is rendered within the statutory timeline, the system triggers an automated red flag to the Department Secretary and Appellate Commissioner. Deemed NOC certificates with cryptographic verification can be issued under notified gazette rules.'
   },
   {
     q: 'What documents are universally required in the Document Vault?',
@@ -48,7 +48,7 @@ const RTS_OFFICERS = [
     name: 'Shri S. V. Gaikwad, IAS',
     dept: 'Joint Director of Industries (HQ)',
     phone: '022-2202-8601',
-    email: 'appellate-rts@maitri.gov.in',
+    email: 'appellate-rts@udyamsetu.gov.in',
     slaEscalation: 'Level 1 (Day 46+)'
   },
   {

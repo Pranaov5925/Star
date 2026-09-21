@@ -35,7 +35,7 @@ const ROUTE_CONTEXT_PROMPTS = {
     { label: 'Hazardous Waste Manifest', query: 'Explain the digital manifest procedure (Form 10) for hazardous waste handover to MEPL.' }
   ],
   '/inspections': [
-    { label: 'Joint Inspection Protocol', query: 'How does MAITRI 2.0 schedule synchronized joint audits between MPCB and DISH?' },
+    { label: 'Joint Inspection Protocol', query: 'How does UdyamSetu schedule synchronized joint audits between MPCB and DISH?' },
     { label: 'DISH Chemical Checklist', query: 'What high-priority safety safeguards do DISH inspectors check in reactor halls and solvent stores?' },
     { label: 'Reschedule Audit', query: 'Under what statutory conditions can an entrepreneur request inspection date postponement?' }
   ],
@@ -64,7 +64,7 @@ const KNOWLEDGE_RESPONSES = {
   },
   'power': {
     text: 'A 15-day delay on the MIDC 33kV Power Infrastructure Hookup shifts the critical path forward, deferring trial operations from 15 Nov 2026 to 30 Nov 2026. However, because DISH Machinery Erection and Fire Hydrant Hydro-testing can proceed concurrently on generator power, the net commercial launch slippage can be compressed to only 6 calendar days.',
-    citation: 'Critical Path Method (CPM) DAG Engine & MAITRI Guidelines'
+    citation: 'Critical Path Method (CPM) DAG Engine & UdyamSetu Guidelines'
   },
   'psi': {
     text: 'Under the **Maharashtra Package Scheme of Incentives (PSI 2024)**, an eligible unit in Zone B+ (Butibori / Nagpur) qualifies for:\n• **45% Capital Investment Subsidy** disbursed over 7 years.\n• **5% Interest Subvention** on term loans up to ₹10 Cr.\n• **100% Electricity Duty Exemption** for 7 operating years.\n• **100% Stamp Duty Waiver** on MIDC land lease deed.',
@@ -75,7 +75,7 @@ const KNOWLEDGE_RESPONSES = {
     citation: 'Maharashtra Factories Rules 1963, Rule 3 & 3-A'
   },
   'parallel': {
-    text: 'Yes! Under MAITRI single-window guidelines, **MPCB Consent to Establish (CTE)** and **Tree Authority Felling/Transplantation NOC** run in parallel tracks. Tree Authority clearance does not depend on MPCB issuance, though both must be fully secured before starting physical excavation and civil foundation pouring.',
+    text: 'Yes! Under UdyamSetu single-window guidelines, **MPCB Consent to Establish (CTE)** and **Tree Authority Felling/Transplantation NOC** run in parallel tracks. Tree Authority clearance does not depend on MPCB issuance, though both must be fully secured before starting physical excavation and civil foundation pouring.',
     citation: 'Ease of Doing Business (EoDB) State Mandate 2024'
   },
   'fire': {
@@ -91,11 +91,11 @@ const KNOWLEDGE_RESPONSES = {
     citation: 'Environment (Protection) Rules 1986, Rule 14'
   },
   'joint': {
-    text: 'Under the **MAITRI Integrated Inspection System**, field audits by MPCB, DISH, and the Directorate of Steam Boilers are synchronized onto a single inspection date. The entrepreneur is provided a computerized 48-hour prior SMS/email notice, and the joint inspection team must upload the geo-tagged report within 48 hours of visit completion.',
+    text: 'Under the **UdyamSetu Integrated Inspection System**, field audits by MPCB, DISH, and the Directorate of Steam Boilers are synchronized onto a single inspection date. The entrepreneur is provided a computerized 48-hour prior SMS/email notice, and the joint inspection team must upload the geo-tagged report within 48 hours of visit completion.',
     citation: 'Maharashtra Inspection Reform Enactment 2021'
   },
   'appeal': {
-    text: 'To lodge a **First Appeal under Section 8 of the Maharashtra RTS Act 2015**:\n1. Appeal must be lodged within 30 days of statutory SLA breach or adverse order.\n2. Forum: Regional Officer / Sub-Divisional Officer (First Appellate Authority).\n3. Prescribed Form: Form VII via MAITRI appellate docket.\n4. Disposal SLA: The Appellate Authority must pronounce reasoned order within 30 working days.',
+    text: 'To lodge a **First Appeal under Section 8 of the Maharashtra RTS Act 2015**:\n1. Appeal must be lodged within 30 days of statutory SLA breach or adverse order.\n2. Forum: Regional Officer / Sub-Divisional Officer (First Appellate Authority).\n3. Prescribed Form: Form VII via UdyamSetu appellate docket.\n4. Disposal SLA: The Appellate Authority must pronounce reasoned order within 30 working days.',
     citation: 'Maharashtra Right to Public Services Act 2015, Section 8'
   },
   'penalty': {
@@ -138,7 +138,7 @@ export default function FloatingAIAssistant() {
     // Fallback grounded answer
     return {
       text: `Based on Maharashtra Industrial Regulatory Norms for "${userQuery}":\nClearance processing is governed by single-window timelines under the Maharashtra RTS Act 2015. Applications are scrutinized within 15 working days, and joint field inspections require computerized 48-hour notice. All approvals are cryptographically sealed with SHA-256 digital signatures.`,
-      citation: 'MAITRI EoDB Consolidated Single Window Enactment 2024'
+      citation: 'UdyamSetu EoDB Consolidated Single Window Enactment 2024'
     };
   };
 

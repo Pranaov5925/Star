@@ -148,7 +148,7 @@ export default function DepartmentPipelinePage(props) {
     <AppShell breadcrumbs={['System Connectivity', 'Interconnected Pipeline']} portal="entrepreneur" {...props}>
       <PageContainer>
         <PageHero
-          badge="MAITRI 2.0 • INTERCONNECTED REGULATORY ECOSYSTEM"
+          badge="UDYAMSETU • INTERCONNECTED REGULATORY ECOSYSTEM"
           badgeIcon={Layers}
           title="End-to-End Department Interconnection Pipeline"
           subtitle="Verifies the end-to-end data flow across all 6 statutory departments: MIDC, MPCB, MFES, DISH, MSEDCL, and Directorate of Industries. Demonstrates single-window data reuse cutting duplicate entries by 60%."

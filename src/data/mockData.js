@@ -469,7 +469,7 @@ export const MOCK_ANALYTICS = {
     totalProjects: 16480,
     totalInvestmentCr: 248500,
     totalEmployment: 924000,
-    avgApprovalDays: 26.4, // Down from 58 days on MAITRI legacy
+    avgApprovalDays: 26.4, // Down from 58 days on legacy single-window portal
     slaCompliance: 88.4,
     totalIncentivesDisbursedCr: 14200
   }

@@ -42,7 +42,7 @@ const SLA_DATA = [
     risk: 'High',
     status: 'sla-breach',
     milestones: [
-      { date: '12 Aug 2026', title: 'Filing Acknowledged', note: 'MAITRI unique reference generated.' },
+      { date: '12 Aug 2026', title: 'Filing Acknowledged', note: 'UdyamSetu unique reference generated.' },
       { date: '18 Aug 2026', title: 'Desk Scrutiny Initiated', note: 'Assigned to Desk Officer S. Patil.' },
       { date: '28 Aug 2026', title: 'Engineering Query Raised', note: 'Mass balance calculation requested.' },
       { date: '03 Sep 2026', title: 'RTS 5-Day Breach Trigger', note: 'Automated notification dispatched to Regional Officer.' }

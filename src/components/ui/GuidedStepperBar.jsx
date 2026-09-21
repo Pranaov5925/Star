@@ -52,7 +52,7 @@ export default function GuidedStepperBar({ onPortalChange }) {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <Sparkles size={12} color="#F59E0B" />
-          <span style={{ fontWeight: 600, color: '#FFFFFF' }}>MAITRI 2.0 Guided SIH 2026 Evaluation Workflow</span>
+          <span style={{ fontWeight: 600, color: '#FFFFFF' }}>UdyamSetu Guided SIH 2026 Evaluation Workflow</span>
           <span style={{ color: '#94A3B8' }}>• 7-Stage End-to-End Statutory Pipeline</span>
         </div>
         <button

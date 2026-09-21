@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Settings,
@@ -141,7 +141,7 @@ const APPROVAL_RULES = [
 
 const WORKFLOW_STEPS = [
   { id: 'step1', name: '1. Single-Window Dossier Filing', actor: 'Entrepreneur', sla: 'Day 0', ai: 'AI Laser OCR Pre-Scrutiny' },
-  { id: 'step2', name: '2. Multi-Department Parallel Routing', actor: 'MAITRI Orchestration Engine', sla: 'Instant (~0.4s)', ai: 'Automated DAG Dependency Engine' },
+  { id: 'step2', name: '2. Multi-Department Parallel Routing', actor: 'UdyamSetu Orchestration Engine', sla: 'Instant (~0.4s)', ai: 'Automated DAG Dependency Engine' },
   { id: 'step3', name: '3. Technical Officer Scrutiny', actor: 'Scrutiny Desk Officer', sla: '15 Days Target', ai: 'Vector Anomaly Verification' },
   { id: 'step4', name: '4. Joint Field Safety & Pollution Audit', actor: 'Inspector Taskforce', sla: '7 Days Window', ai: 'GPS Geofenced Evidence Logging' },
   { id: 'step5', name: '5. Digital NOC & Form 4 Grant', actor: 'Regional Director / Competent Authority', sla: '3 Days SLA', ai: 'HSM Cryptographic SHA-256 Seal' }
@@ -161,7 +161,7 @@ export default function AdminDashboard(props) {
             1. ADMIN COMMAND HERO
             ============================================================ */}
         <PageHero
-          badge="MAITRI 2.0+ STATE ENTERPRISE ADMINISTRATION"
+          badge="UDYAMSETU • STATE ENTERPRISE ADMINISTRATION"
           title="Government Platform Administration & Rules Engine"
           subtitle="Configure multi-department regulatory catalogs, automated DAG workflow routing, statutory SLA escalation matrices, and AI scrutiny thresholds."
           status="completed"
@@ -629,7 +629,7 @@ export default function AdminDashboard(props) {
               </button>
               <button
                 onClick={() => {
-                  alert('Statutory Rule compiled and deployed to MAITRI 2.0+ engine!');
+                  alert('Statutory Rule compiled and deployed to UdyamSetu engine!');
                   setNewRuleModalOpen(false);
                 }}
                 className="btn btn-primary btn-sm"

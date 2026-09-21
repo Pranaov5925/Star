@@ -123,7 +123,7 @@ export default function ZeroDefectAuditModal({ isOpen, onClose, onApplyFix }) {
                 Zero-Defect Pre-Submission AI Scrutinizer
               </h3>
               <span style={{ fontSize: '11px', color: '#CBD5E1' }}>
-                Cross-Department Consistency & Statutory Verification (MAITRI 2.0 Core)
+                Cross-Department Consistency & Statutory Verification (UdyamSetu Core)
               </span>
             </div>
           </div>

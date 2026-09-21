@@ -172,7 +172,7 @@ export default function InspectorReportPage(props) {
             </div>
             <div style={{ textAlign: 'right', fontSize: '12px', color: '#16A34A', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '6px' }}>
               <ShieldCheck size={16} />
-              <span>Digitally Sealed via MAITRI 2.0+ HSM Key</span>
+              <span>Digitally Sealed via UdyamSetu HSM Key</span>
             </div>
           </div>
 

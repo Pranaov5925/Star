@@ -14,7 +14,7 @@ import {
    ================================================================ */
 
 const STAGES = [
-  { id: 'applied', label: 'Applied', desc: 'Application submitted via MAITRI portal', done: true },
+  { id: 'applied', label: 'Applied', desc: 'Application submitted via UdyamSetu portal', done: true },
   { id: 'verification', label: 'Under Verification', desc: 'Documents being verified by dept. officer', done: false },
   { id: 'sanctioned', label: 'Sanctioned', desc: 'Scheme benefit order issued by authority', done: false },
   { id: 'disbursed', label: 'DBT Disbursed', desc: 'Amount credited directly to bank account', done: false },
@@ -278,7 +278,7 @@ export default function SchemeApplicationModal({ scheme, onClose }) {
               </div>
 
               <div style={{ padding: '14px', borderRadius: '10px', backgroundColor: '#F0FDF4', border: '1px solid #BBF7D0', fontSize: '12px', color: '#166534' }}>
-                📧 Confirmation SMS & email sent to registered mobile/email. Track status on MAITRI dashboard under <strong>Applications → Government Schemes</strong>.
+                📧 Confirmation SMS & email sent to registered mobile/email. Track status on UdyamSetu dashboard under <strong>Applications → Government Schemes</strong>.
               </div>
             </div>
           )}

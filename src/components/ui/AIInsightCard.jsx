@@ -14,7 +14,7 @@ export default function AIInsightCard({ insights = [], title = 'AI Regulatory In
           </div>
           <div style={{ flex: 1 }}>
             <div className="card-title">{title}</div>
-            <div className="card-subtitle">Powered by MAITRI AI Engine</div>
+            <div className="card-subtitle">Powered by UdyamSetu AI Engine</div>
           </div>
           <span className="ai-badge">
             <span style={{ width: 6, height: 6, background: 'var(--color-ai)', borderRadius: '50%', display: 'inline-block' }} />

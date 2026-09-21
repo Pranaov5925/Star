@@ -261,7 +261,7 @@ export default function EntrepreneurDashboard(props) {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="pulse-dot" />
-            <span style={{ fontWeight: 600, color: '#0F172A' }}>MAITRI 2.0+ Gateway Live</span>
+            <span style={{ fontWeight: 600, color: '#0F172A' }}>UdyamSetu Gateway Live</span>
             <span>• Cryptographic HSM SHA-256 Validated</span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontFamily: 'var(--font-mono)', fontSize: '11px' }}>

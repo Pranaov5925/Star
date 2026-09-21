@@ -209,7 +209,7 @@ export default function ApprovalNavigatorPage(props) {
     <AppShell breadcrumbs={['Project Roadmap', 'Approval Navigator']} portal="entrepreneur" {...props}>
       <PageContainer>
         <PageHero
-          badge="MAITRI 2.0 • APPROVAL HIGHWAY & CRITICAL PATH"
+          badge="UDYAMSETU • APPROVAL HIGHWAY & CRITICAL PATH"
           badgeIcon={GitBranch}
           title="Approval Navigator & Regulatory Highway"
           subtitle="Sequential and parallel approval roadmap for Maharashtra industrial units. Explicitly highlights parallel processing tracks that eliminate idle waiting and compress gestation by up to 45 days."
@@ -281,7 +281,7 @@ export default function ApprovalNavigatorPage(props) {
                 Parallel Processing Advantage (Phase 2): 45 Days Compressed
               </strong>
               <p style={{ fontSize: '12px', color: '#78350F', margin: '2px 0 0 0' }}>
-                Under MAITRI 2.0 regulations, <strong>MPCB Consent to Establish</strong>, <strong>Provisional Fire NOC</strong>, and <strong>DISH Factory Plan</strong> are evaluated concurrently rather than sequentially.
+                Under UdyamSetu regulations, <strong>MPCB Consent to Establish</strong>, <strong>Provisional Fire NOC</strong>, and <strong>DISH Factory Plan</strong> are evaluated concurrently rather than sequentially.
               </p>
             </div>
           </div>

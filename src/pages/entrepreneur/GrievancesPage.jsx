@@ -47,7 +47,7 @@ const INITIAL_GRIEVANCES = [
     reliefClaimed: 'Directions for immediate clearance issuance and disciplinary review under Section 10(2) of RTS Act.',
     hearingDate: '10 Sep 2026, 11:30 AM (Collectorate Hall B / VC)',
     timeline: [
-      { date: '28 Aug 2026', title: 'Statutory Appeal Registered', note: 'Appealed under Section 8(1) with MAITRI acknowledgment receipt.' },
+      { date: '28 Aug 2026', title: 'Statutory Appeal Registered', note: 'Appealed under Section 8(1) with UdyamSetu acknowledgment receipt.' },
       { date: '30 Aug 2026', title: 'Form VII Notice Issued', note: 'Appellate Authority issued notice to Sub-Regional Office Nagpur.' },
       { date: '02 Sep 2026', title: 'Desk Response Received', note: 'Desk officer cited zero liquid discharge RO recovery calculation verification.' },
       { date: '05 Sep 2026', title: 'Hearing Scheduled', note: 'Formal virtual hearing notice dispatched to applicant and MPCB desk officer.' }
@@ -457,7 +457,7 @@ export default function GrievancesPage(props) {
                   {selectedGrv.status !== 'completed' && selectedGrv.tier.includes('Tier 1') && (
                     <button
                       onClick={() => {
-                        showToast(`🚨 Case ${selectedGrv.id} escalated to Second Appellate Authority (Directorate/Commissioner). Statutory notice dispatched via MAITRI.`);
+                        showToast(`🚨 Case ${selectedGrv.id} escalated to Second Appellate Authority (Directorate/Commissioner). Statutory notice dispatched via UdyamSetu.`);
                       }}
                       style={{
                         display: 'flex', alignItems: 'center', gap: '6px',
@@ -726,7 +726,7 @@ export default function GrievancesPage(props) {
                 <div style={{ fontSize: '12px', color: '#0F172A', marginTop: '6px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <CheckCircle2 size={13} color="#10B981" />
-                    <span>MAITRI Application Acknowledgment Receipt ({formData.applicationId})</span>
+                    <span>UdyamSetu Application Acknowledgment Receipt ({formData.applicationId})</span>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <CheckCircle2 size={13} color="#10B981" />

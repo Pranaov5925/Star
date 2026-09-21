@@ -61,7 +61,7 @@ const PORTAL_ROLES = [
   { role: 'inspector', label: 'Field Inspector', fullLabel: 'Field Safety Inspector', title: 'Er. Rajesh Shinde', roleTitle: 'Joint Field Inspector', sub: 'DISH / MPCB Industrial Safety', avatar: 'RS', defaultPath: '/inspector' },
   { role: 'department', label: 'Department Head', fullLabel: 'Department Head (MPCB / DISH)', title: 'Dr. Anita Kulkarni', roleTitle: 'Regional Officer MPCB', sub: 'Vidarbha Division Oversight', avatar: 'AK', defaultPath: '/department' },
   { role: 'policy', label: 'Policy Maker', fullLabel: 'State Policy Maker / Sec.', title: 'Shri A. K. Mehta', roleTitle: 'Principal Secretary Industries', sub: 'Govt. of Maharashtra', avatar: 'AM', defaultPath: '/policy' },
-  { role: 'admin', label: 'System Admin', fullLabel: 'Platform Administrator', title: 'State IT Director', roleTitle: 'System Administrator', sub: 'MAITRI 2.0+ OS Infrastructure', avatar: 'AD', defaultPath: '/admin' }
+  { role: 'admin', label: 'System Admin', fullLabel: 'Platform Administrator', title: 'State IT Director', roleTitle: 'System Administrator', sub: 'UdyamSetu OS Infrastructure', avatar: 'AD', defaultPath: '/admin' }
 ];
 
 /* ============================================================
@@ -225,24 +225,24 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
 
   return (
     <aside className={`app-sidebar ${collapsed ? 'collapsed' : ''} ${mobileOpen ? 'mobile-open' : ''}`}>
-      {/* 1. Header: Maharashtra MAITRI 2.0 Platform Logo (Clean Govt White, No Blue) */}
+      {/* 1. Header: Maharashtra UdyamSetu Platform Logo (Clean Govt White, No Blue) */}
       <div className="sidebar-header" style={{ backgroundColor: '#FFFFFF', borderBottom: '1px solid var(--color-border)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', overflow: 'hidden' }}>
           <div
             className="maitri-crest-circle"
             onClick={collapsed ? onToggle : undefined}
-            title={collapsed ? 'Click to expand sidebar' : 'MAITRI 2.0 • Govt. of Maharashtra'}
+            title={collapsed ? 'Click to expand sidebar' : 'UdyamSetu • Govt. of Maharashtra'}
             style={{ cursor: collapsed ? 'pointer' : 'default', width: 34, height: 34, backgroundColor: '#FFF7ED', borderColor: '#FDBA74', borderRadius: '6px' }}
           >
-            <span style={{ color: '#C2410C', fontWeight: 800, fontSize: '13px', fontFamily: 'var(--font-mono)' }}>M2</span>
+            <span style={{ color: '#C2410C', fontWeight: 800, fontSize: '13px', fontFamily: 'var(--font-mono)' }}>US</span>
           </div>
           {!collapsed && (
             <div>
               <div className="sidebar-logo-text" style={{ color: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span style={{ fontWeight: 700, letterSpacing: '-0.01em' }}>MAITRI 2.0</span>
+                <span style={{ fontWeight: 700, letterSpacing: '-0.01em' }}>UdyamSetu</span>
                 <span className="maitri-version-tag" style={{ backgroundColor: '#C2410C', color: '#FFFFFF', fontSize: '9px', padding: '1px 5px', borderRadius: '3px' }}>GOV</span>
               </div>
-              <div className="sidebar-logo-sub" style={{ color: '#64748B', fontSize: '10px', fontWeight: 500 }}>मैत्री २.० • उद्योग संचालनालय</div>
+              <div className="sidebar-logo-sub" style={{ color: '#64748B', fontSize: '10px', fontWeight: 500 }}>उद्यमसेतू • उद्योग संचालनालय</div>
             </div>
           )}
         </div>
@@ -646,7 +646,7 @@ export function TopNav({
       <div style={{ display: 'flex', alignItems: 'center', gap: '10px', minWidth: 0, flex: 1 }}>
         {/* TOPNAV UNIT & PROJECT SWITCHER */}
         {portal === 'entrepreneur' ? (
-          <div style={{ position: 'relative' }}>
+          <div style={{ position: 'relative' }} className="topnav-unit-switcher">
             <button
               onClick={() => { setProjMenuOpen(!projMenuOpen); setOrgMenuOpen(false); }}
               style={{
@@ -860,9 +860,10 @@ export function TopNav({
         </button>
 
         {/* Quick Portal Persona Dropdown for Judges */}
-        <div style={{ position: 'relative' }}>
+        <div style={{ position: 'relative' }} className="topnav-role-dropdown">
           <button
             onClick={() => setRoleSwitcherOpen(!roleSwitcherOpen)}
+            className="topbar-role-btn"
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -881,7 +882,7 @@ export function TopNav({
             title="Switch Demo Role (Judge Convenience)"
           >
             <Users size={12} color="#FFFFFF" />
-            <span>Role: {activeRoleConfig.label}</span>
+            <span className="topbar-role-label">Role: {activeRoleConfig.label}</span>
             <ChevronDown size={12} />
           </button>
 
@@ -941,7 +942,7 @@ export function TopNav({
         {/* AI What-If Simulator Trigger */}
         <button
           onClick={onWhatIfOpen}
-          className="btn btn-sm"
+          className="btn btn-sm topnav-whatif-btn"
           style={{
             display: 'flex',
             alignItems: 'center',
@@ -957,7 +958,7 @@ export function TopNav({
           title="Launch AI What-If Regulatory Simulator"
         >
           <Sparkles size={13} color="#EA580C" />
-          <span className="hidden lg:inline">What-If Simulator</span>
+          <span className="hidden lg:inline topnav-whatif-label">What-If Simulator</span>
         </button>
 
         {/* Theme Toggle Button (Dark / Light Mode) */}
@@ -1321,7 +1322,7 @@ export function AppShell({ children, breadcrumbs = [], portal = 'entrepreneur', 
 
   return (
     <div className="app-shell">
-      {/* Maharashtra MAITRI 2.0 Official Tricolor Line */}
+      {/* Maharashtra UdyamSetu Official Tricolor Line */}
       <div className="maitri-tricolor-bar">
         <div className="maitri-tricolor-saffron" />
         <div className="maitri-tricolor-white" />

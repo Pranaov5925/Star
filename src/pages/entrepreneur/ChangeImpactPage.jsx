@@ -121,7 +121,7 @@ export default function ChangeImpactPage(props) {
     <AppShell {...props}>
       <PageContainer>
         <PageHero
-          badge="MAITRI 2.0 • AI Change-Impact Engine"
+          badge="UDYAMSETU • AI Change-Impact Engine"
           badgeIcon={Sparkles}
           title="Change Impact Simulator"
           subtitle="Explore regulatory and statutory ripple effects before altering project design parameters. Predicts approval reclassifications, additional fees, and SLA timeline shifts deterministically."
@@ -148,7 +148,7 @@ export default function ChangeImpactPage(props) {
                 <strong>Simulation Baseline Committed:</strong> GreenChem Project Fact model updated with revised Red Category ZLD parameters.
               </span>
             </div>
-            <span style={{ fontSize: '11px', color: '#047857', fontWeight: 600 }}>SYNCED WITH MAITRI CORE</span>
+            <span style={{ fontSize: '11px', color: '#047857', fontWeight: 600 }}>SYNCED WITH UDYAMSETU CORE</span>
           </div>
         )}
 
