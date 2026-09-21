@@ -18,10 +18,10 @@ export default function PageHero({
       style={{
         background: '#FFFFFF',
         border: '1px solid var(--color-border)',
-        borderTop: '3px solid #B45309',
-        borderRadius: '12px',
+        borderTop: '3px solid #C2410C',
+        borderRadius: '6px',
         padding: '24px 28px',
-        boxShadow: '0 1px 3px rgba(0, 0, 0, 0.05)',
+        boxShadow: '0 1px 3px rgba(15, 23, 42, 0.07), 0 1px 2px rgba(15, 23, 42, 0.04)',
         display: 'flex',
         flexDirection: 'column',
         gap: '18px',
@@ -36,11 +36,11 @@ export default function PageHero({
               style={{
                 fontSize: '11px',
                 fontWeight: 800,
-                color: '#B45309',
-                backgroundColor: '#FFFBEB',
-                border: '1px solid #FDE68A',
+                color: '#C2410C',
+                backgroundColor: '#FFF7ED',
+                border: '1px solid #FDBA74',
                 padding: '3px 8px',
-                borderRadius: '6px',
+                borderRadius: '4px',
                 fontFamily: 'var(--font-mono)',
                 textTransform: 'uppercase',
                 letterSpacing: '0.06em'
@@ -59,7 +59,7 @@ export default function PageHero({
                 key={i}
                 onClick={act.onClick}
                 className={`btn ${act.primary ? 'btn-primary' : 'btn-secondary'} btn-sm`}
-                style={{ display: 'flex', alignItems: 'center', gap: '6px' }}
+                style={{ display: 'flex', alignItems: 'center', gap: '6px', borderRadius: '5px' }}
               >
                 {act.icon && <act.icon size={13} />}
                 <span>{act.label}</span>
@@ -89,7 +89,7 @@ export default function PageHero({
             gridTemplateColumns: `repeat(auto-fit, minmax(180px, 1fr))`,
             gap: '16px',
             paddingTop: '16px',
-            borderTop: '1px solid #E2E8F0'
+            borderTop: '1px solid var(--color-border)'
           }}
         >
           {metrics.map((m, idx) => (
@@ -115,7 +115,7 @@ export default function PageHero({
         <div
           style={{
             padding: '12px 16px',
-            borderRadius: '12px',
+            borderRadius: '5px',
             backgroundColor: '#EEF2FF',
             border: '1px solid #C7D2FE',
             display: 'flex',

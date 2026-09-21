@@ -100,8 +100,8 @@ export default function SLAPredictionGauge({
             justifyContent: 'space-between',
             width: '100%',
             backgroundColor: '#F8FAFC',
-            border: '1px solid #E2E8F0',
-            borderRadius: '8px',
+            border: '1px solid var(--color-border)',
+            borderRadius: '5px',
             padding: '8px 12px',
             marginTop: '8px'
           }}
@@ -129,7 +129,7 @@ export default function SLAPredictionGauge({
             padding: '10px 12px',
             backgroundColor: '#FEF2F2',
             border: '1px solid #FECACA',
-            borderRadius: '6px',
+            borderRadius: '5px',
             width: '100%',
             fontSize: '12px',
             color: '#991B1B',
@@ -138,10 +138,9 @@ export default function SLAPredictionGauge({
             gap: '8px'
           }}
         >
-          <AlertTriangle size={15} style={{ flexShrink: 0, marginTop: '2px' }} />
-          <div>
-            <strong>Bottleneck Alert: </strong>
-            <span>{bottleneckAuthority} backlog trigger. RO Permeate mass-balance query pending response.</span>
+          <AlertTriangle size={15} color="#DC2626" style={{ flexShrink: 0, marginTop: '2px' }} />
+          <div style={{ lineHeight: 1.45 }}>
+            <strong style={{ color: '#7F1D1D' }}>High SLA Risk Alert:</strong> Historical clearance queue at MPCB Nagpur for Red Category units currently exhibits a 12-day scrutiny backlog.
           </div>
         </div>
 
@@ -153,15 +152,17 @@ export default function SLAPredictionGauge({
             style={{
               marginTop: '12px',
               width: '100%',
-              backgroundColor: '#0A2540',
+              backgroundColor: '#0F2E5C',
               color: '#FFFFFF',
+              borderRadius: '5px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               gap: '6px',
               fontSize: '12px',
               fontWeight: 600,
-              padding: '8px'
+              padding: '8px',
+              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.1)'
             }}
           >
             <span>Resolve Blocker Pre-emptively</span>

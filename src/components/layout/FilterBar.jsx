@@ -24,13 +24,13 @@ export default function FilterBar({
     <div
       style={{
         backgroundColor: '#FFFFFF',
-        border: '1px solid #E2E8F0',
-        borderRadius: '16px',
+        border: '1px solid var(--color-border)',
+        borderRadius: '6px',
         padding: '16px 20px',
         display: 'flex',
         flexDirection: 'column',
         gap: '12px',
-        boxShadow: '0 1px 2px rgba(15, 23, 42, 0.03)'
+        boxShadow: '0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03)'
       }}
     >
       {/* Top Filter Controls */}
@@ -47,8 +47,8 @@ export default function FilterBar({
               width: '100%',
               padding: '8px 12px 8px 36px',
               fontSize: '13px',
-              borderRadius: '8px',
-              border: '1px solid #CBD5E1',
+              borderRadius: '5px',
+              border: '1px solid var(--color-border)',
               backgroundColor: '#FFFFFF',
               color: '#0F172A',
               outline: 'none',

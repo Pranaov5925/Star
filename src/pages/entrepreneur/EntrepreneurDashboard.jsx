@@ -249,13 +249,14 @@ export default function EntrepreneurDashboard(props) {
             justifyContent: 'space-between',
             padding: '8px 16px',
             backgroundColor: '#FFFFFF',
-            border: '1px solid #E2E8F0',
-            borderRadius: '10px',
+            border: '1px solid var(--color-border)',
+            borderRadius: '6px',
             marginTop: '16px',
             fontSize: '12px',
             color: '#64748B',
             flexWrap: 'wrap',
-            gap: '8px'
+            gap: '8px',
+            boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)'
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -278,7 +279,7 @@ export default function EntrepreneurDashboard(props) {
             display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            borderBottom: '1px solid #E2E8F0',
+            borderBottom: '1px solid var(--color-border)',
             marginTop: '20px',
             marginBottom: '20px',
             overflowX: 'auto',
@@ -308,7 +309,7 @@ export default function EntrepreneurDashboard(props) {
               style={{
                 fontSize: '11px',
                 padding: '1px 6px',
-                borderRadius: 9999,
+                borderRadius: '4px',
                 backgroundColor: activeTab === 'clearances' ? '#EDF3FA' : '#F1F5F9',
                 color: activeTab === 'clearances' ? '#0F2E5C' : '#64748B',
                 fontWeight: 700,
@@ -363,7 +364,7 @@ export default function EntrepreneurDashboard(props) {
               style={{
                 fontSize: '11px',
                 padding: '1px 6px',
-                borderRadius: 9999,
+                borderRadius: '4px',
                 backgroundColor: '#F1F5F9',
                 color: '#475569',
                 fontWeight: 600,
@@ -397,7 +398,7 @@ export default function EntrepreneurDashboard(props) {
               style={{
                 fontSize: '11px',
                 padding: '1px 6px',
-                borderRadius: 9999,
+                borderRadius: '4px',
                 backgroundColor: '#ECFDF5',
                 color: '#16A34A',
                 fontWeight: 700,
@@ -442,10 +443,10 @@ export default function EntrepreneurDashboard(props) {
               <section
               style={{
                 backgroundColor: '#FFFFFF',
-                border: '1px solid #E2E8F0',
-                borderRadius: '16px',
+                border: '1px solid var(--color-border)',
+                borderRadius: '6px',
                 padding: '24px',
-                boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+                boxShadow: '0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03)',
                 display: 'flex',
                 flexDirection: 'column',
                 gap: '16px'
@@ -476,8 +477,8 @@ export default function EntrepreneurDashboard(props) {
                     key={item.id}
                     style={{
                       padding: '16px',
-                      borderRadius: '12px',
-                      border: item.status === 'query' ? '1px solid #FED7AA' : '1px solid #E2E8F0',
+                      borderRadius: '6px',
+                      border: item.status === 'query' ? '1px solid #FDBA74' : '1px solid var(--color-border)',
                       backgroundColor: item.status === 'query' ? '#FFFDF8' : '#FFFFFF',
                       display: 'flex',
                       flexDirection: 'column',
@@ -515,18 +516,21 @@ export default function EntrepreneurDashboard(props) {
                     <div
                       style={{
                         padding: '10px 12px',
-                        borderRadius: '8px',
+                        borderRadius: '5px',
                         backgroundColor: item.status === 'query' ? '#FFFBEB' : '#F8FAFC',
-                        border: item.status === 'query' ? '1px solid #FDE68A' : '1px solid #E2E8F0',
+                        border: item.status === 'query' ? '1px solid #FDE68A' : '1px solid var(--color-border)',
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        gap: '8px',
                         fontSize: '12px',
-                        color: item.status === 'query' ? '#92400E' : '#475569',
-                        lineHeight: 1.45
+                        color: item.status === 'query' ? '#92400E' : '#475569'
                       }}
                     >
-                      {item.note}
+                      <Info size={14} style={{ flexShrink: 0, marginTop: '2px', color: item.status === 'query' ? '#D97706' : '#64748B' }} />
+                      <span style={{ lineHeight: 1.4 }}>{item.note}</span>
                     </div>
 
-                    <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', paddingTop: '4px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
                       <button
                         onClick={() => navigate('/applications')}
                         className="btn btn-secondary btn-sm"
@@ -536,18 +540,19 @@ export default function EntrepreneurDashboard(props) {
                       </button>
                       {item.status === 'query' && (
                         <button
-                          onClick={() => setQueryModalClearance(item)}
+                          onClick={() => setQueryModalOpen(true)}
                           className="btn btn-sm"
                           style={{
                             fontSize: '11px',
                             padding: '5px 12px',
-                            backgroundColor: '#D97706',
+                            backgroundColor: '#C2410C',
                             color: '#FFFFFF',
                             fontWeight: 700,
+                            borderRadius: '5px',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
-                            boxShadow: '0 2px 6px rgba(217, 119, 6, 0.3)'
+                            boxShadow: '0 2px 6px rgba(194, 65, 12, 0.3)'
                           }}
                         >
                           <AlertTriangle size={12} />
@@ -564,6 +569,7 @@ export default function EntrepreneurDashboard(props) {
                             backgroundColor: '#059669',
                             color: '#FFFFFF',
                             fontWeight: 700,
+                            borderRadius: '5px',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '4px',
@@ -583,9 +589,9 @@ export default function EntrepreneurDashboard(props) {
               <div
                 style={{
                   padding: '12px 14px',
-                  borderRadius: '10px',
+                  borderRadius: '6px',
                   backgroundColor: '#F8FAFC',
-                  border: '1px solid #E2E8F0',
+                  border: '1px solid var(--color-border)',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'space-between',
@@ -619,15 +625,15 @@ export default function EntrepreneurDashboard(props) {
                   onClick={() => navigate('/compliance')}
                   style={{
                     padding: '14px 16px',
-                    borderRadius: '12px',
+                    borderRadius: '6px',
                     backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--color-border)',
                     cursor: 'pointer',
-                    boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+                    boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
                     transition: 'border-color 150ms ease'
                   }}
                   onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#2563EB')}
-                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#E2E8F0')}
+                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--color-border)')}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                     <ShieldCheck size={18} color="#16A34A" />
@@ -643,15 +649,15 @@ export default function EntrepreneurDashboard(props) {
                   onClick={() => navigate('/document-vault')}
                   style={{
                     padding: '14px 16px',
-                    borderRadius: '12px',
+                    borderRadius: '6px',
                     backgroundColor: '#FFFFFF',
-                    border: '1px solid #E2E8F0',
+                    border: '1px solid var(--color-border)',
                     cursor: 'pointer',
-                    boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)',
+                    boxShadow: '0 1px 3px rgba(15, 23, 42, 0.05)',
                     transition: 'border-color 150ms ease'
                   }}
                   onMouseEnter={(e) => (e.currentTarget.style.borderColor = '#2563EB')}
-                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = '#E2E8F0')}
+                  onMouseLeave={(e) => (e.currentTarget.style.borderColor = 'var(--color-border)')}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                     <FileCheck size={18} color="#2563EB" />
@@ -668,10 +674,10 @@ export default function EntrepreneurDashboard(props) {
               <section
                 style={{
                   backgroundColor: '#FFFFFF',
-                  border: '1px solid #E2E8F0',
-                  borderRadius: '16px',
+                  border: '1px solid var(--color-border)',
+                  borderRadius: '6px',
                   padding: '20px',
-                  boxShadow: '0 1px 3px rgba(15, 23, 42, 0.04)'
+                  boxShadow: '0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.03)'
                 }}
               >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px' }}>

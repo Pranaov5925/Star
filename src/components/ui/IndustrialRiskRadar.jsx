@@ -23,10 +23,10 @@ export default function IndustrialRiskRadar({ data = DEFAULT_RISK_DATA, overallR
   const avgScore = Math.round(data.reduce((acc, curr) => acc + curr.score, 0) / data.length);
 
   return (
-    <div className="gov-card" style={{ borderTop: '3px solid #D97706', height: '100%' }}>
+    <div className="gov-card" style={{ borderTop: '3px solid #C2410C', height: '100%' }}>
       <div className="gov-card-header">
         <div className="gov-card-title">
-          <ShieldCheck size={16} color="#D97706" />
+          <ShieldCheck size={16} color="#C2410C" />
           <span>Industrial Risk Matrix</span>
         </div>
         <span
@@ -35,9 +35,9 @@ export default function IndustrialRiskRadar({ data = DEFAULT_RISK_DATA, overallR
             fontWeight: 700,
             padding: '2px 8px',
             borderRadius: '4px',
-            backgroundColor: '#FFFBEB',
-            color: '#B45309',
-            border: '1px solid #FDE68A'
+            backgroundColor: '#FFF7ED',
+            color: '#C2410C',
+            border: '1px solid #FDBA74'
           }}
         >
           INDEX: {avgScore}/100

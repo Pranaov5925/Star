@@ -232,15 +232,15 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
             className="maitri-crest-circle"
             onClick={collapsed ? onToggle : undefined}
             title={collapsed ? 'Click to expand sidebar' : 'MAITRI 2.0 • Govt. of Maharashtra'}
-            style={{ cursor: collapsed ? 'pointer' : 'default', width: 34, height: 34, backgroundColor: '#FFFBEB', borderColor: '#FCD34D' }}
+            style={{ cursor: collapsed ? 'pointer' : 'default', width: 34, height: 34, backgroundColor: '#FFF7ED', borderColor: '#FDBA74', borderRadius: '6px' }}
           >
-            <span style={{ color: '#B45309', fontWeight: 800, fontSize: '13px', fontFamily: 'var(--font-mono)' }}>M2</span>
+            <span style={{ color: '#C2410C', fontWeight: 800, fontSize: '13px', fontFamily: 'var(--font-mono)' }}>M2</span>
           </div>
           {!collapsed && (
             <div>
               <div className="sidebar-logo-text" style={{ color: '#0F172A', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <span style={{ fontWeight: 700, letterSpacing: '-0.01em' }}>MAITRI 2.0</span>
-                <span className="maitri-version-tag" style={{ backgroundColor: '#B45309', color: '#FFFFFF', fontSize: '9px', padding: '1px 5px' }}>GOV</span>
+                <span className="maitri-version-tag" style={{ backgroundColor: '#C2410C', color: '#FFFFFF', fontSize: '9px', padding: '1px 5px', borderRadius: '3px' }}>GOV</span>
               </div>
               <div className="sidebar-logo-sub" style={{ color: '#64748B', fontSize: '10px', fontWeight: 500 }}>मैत्री २.० • उद्योग संचालनालय</div>
             </div>
@@ -250,7 +250,7 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
         <button
           onClick={onToggle}
           className="btn btn-ghost btn-icon btn-sm"
-          style={collapsed ? { width: '28px', height: '28px', borderRadius: '6px', color: '#64748B' } : { marginLeft: 'auto', borderRadius: '6px', color: '#64748B' }}
+          style={collapsed ? { width: '28px', height: '28px', borderRadius: '4px', color: '#64748B' } : { marginLeft: 'auto', borderRadius: '4px', color: '#64748B' }}
           title={collapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
         >
           {collapsed ? <ChevronRight size={14} /> : <ChevronLeft size={16} />}
@@ -291,8 +291,8 @@ export function Sidebar({ portal = 'entrepreneur', collapsed, onToggle, mobileOp
                           fontFamily: 'var(--font-mono)',
                           padding: '1px 6px',
                           borderRadius: '4px',
-                          backgroundColor: isActive ? '#B45309' : '#F1F5F9',
-                          color: isActive ? '#FFFFFF' : '#475569'
+                          backgroundColor: isActive ? '#EA580C' : '#E2E8F0',
+                          color: isActive ? '#FFFFFF' : '#334155'
                         }}
                       >
                         {item.badge}
@@ -823,7 +823,7 @@ export function TopNav({
               color: '#0F172A'
             }}
           >
-            <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#B45309' }} />
+            <span style={{ width: 6, height: 6, borderRadius: '50%', backgroundColor: '#EA580C' }} />
             <span>Vidarbha Industrial Region (Nagpur MIDC)</span>
           </div>
         )}
@@ -837,7 +837,7 @@ export function TopNav({
                 style={{
                   fontSize: '12px',
                   fontWeight: i === displayCrumbs.length - 1 ? 700 : 500,
-                  color: i === displayCrumbs.length - 1 ? '#B45309' : 'var(--color-text-secondary)'
+                  color: i === displayCrumbs.length - 1 ? '#C2410C' : 'var(--color-text-secondary)'
                 }}
               >
                 {crumb}
@@ -867,16 +867,16 @@ export function TopNav({
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              backgroundColor: '#B45309',
+              backgroundColor: '#0F2E5C',
               color: '#FFFFFF',
-              border: '1px solid #92400E',
+              border: '1px solid #0A1E3F',
               padding: '5px 10px',
-              borderRadius: '6px',
+              borderRadius: '5px',
               fontSize: '11px',
               fontWeight: 600,
               cursor: 'pointer',
               transition: 'all 150ms ease',
-              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.08)'
+              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.1)'
             }}
             title="Switch Demo Role (Judge Convenience)"
           >
@@ -895,7 +895,7 @@ export function TopNav({
                 width: '260px',
                 backgroundColor: '#FFFFFF',
                 border: '1px solid #CBD5E1',
-                borderRadius: '8px',
+                borderRadius: '6px',
                 boxShadow: '0 10px 25px rgba(0,0,0,0.15)',
                 zIndex: 300,
                 padding: '6px'
@@ -916,12 +916,12 @@ export function TopNav({
                     }}
                     style={{
                       padding: '7px 10px',
-                      borderRadius: '6px',
+                      borderRadius: '4px',
                       cursor: 'pointer',
                       fontSize: '12px',
                       fontWeight: isCur ? 700 : 500,
-                      backgroundColor: isCur ? '#FFFBEB' : 'transparent',
-                      color: isCur ? '#92400E' : '#334155',
+                      backgroundColor: isCur ? '#FFF7ED' : 'transparent',
+                      color: isCur ? '#C2410C' : '#334155',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between'
@@ -930,7 +930,7 @@ export function TopNav({
                     onMouseLeave={(e) => { if (!isCur) e.currentTarget.style.backgroundColor = 'transparent'; }}
                   >
                     <span>{r.fullLabel}</span>
-                    {isCur && <Check size={13} color="#B45309" />}
+                    {isCur && <Check size={13} color="#C2410C" />}
                   </div>
                 );
               })}
@@ -946,17 +946,17 @@ export function TopNav({
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            backgroundColor: '#FFFBEB',
-            color: '#B45309',
-            border: '1px solid #FCD34D',
+            backgroundColor: '#FFF7ED',
+            color: '#C2410C',
+            border: '1px solid #FDBA74',
             fontSize: '11px',
             fontWeight: 700,
             padding: '5px 10px',
-            borderRadius: '6px'
+            borderRadius: '5px'
           }}
           title="Launch AI What-If Regulatory Simulator"
         >
-          <Sparkles size={13} color="#D97706" />
+          <Sparkles size={13} color="#EA580C" />
           <span className="hidden lg:inline">What-If Simulator</span>
         </button>
 
